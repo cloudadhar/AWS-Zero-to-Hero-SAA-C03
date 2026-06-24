@@ -17,3 +17,6 @@ credentials
 __pycache__/
 *.pyc
 .venv/
+
+# Local study material - official AWS PDFs are copyrighted; keep private
+docs/reference/*.pdf

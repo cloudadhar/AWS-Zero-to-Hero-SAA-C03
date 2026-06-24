@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/aws-saa-badge.png" width="120" alt="AWS Certified Solutions Architect - Associate"/>
+
 # AWS Zero-to-Hero (SAA-C03)
 
 ### CloudAdhar x TrainWithShubham &middot; Weekend Batch &middot; Complete Study Repo
@@ -75,6 +77,8 @@ AWS-Zero-to-Hero-SAA-C03/
   projects/             4 projects + capstone
   mock-tests/           Score tracker + go/no-go rule
   docs/                 Study guides + reference (trigger words, exam overview)
+  updates/              Weekly community + service-change digests (auto-updated)
+  assets/               Logo / badge images
 ```
 
 ## Start here
@@ -83,7 +87,7 @@ AWS-Zero-to-Hero-SAA-C03/
 3. Do every [LAB] and push [projects](projects/README.md) to your GitHub.
 4. Track readiness in [mock-tests](mock-tests/README.md) - book at 80%+ x2.
 
-##  Disclaimer
+## Disclaimer
 Community study material, **not** affiliated with AWS. All questions are original and exam-style - **no dumps**. AWS and related marks belong to Amazon.com, Inc.
 
 ---
