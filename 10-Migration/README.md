@@ -1,6 +1,7 @@
 # Module 10: Migration, Transfer & Hybrid
 
-> **CloudAdhar - AWS SAA-C03 Weekend Batch** | Live session(s): **S9** | Exam area: **Domain 2/4** | Difficulty: ** | Study time: 3-4 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> Live session(s): **S9** | Exam area: **Domain 2/4** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
 DR strategies (RTO/RPO), AWS Backup, Snow family, DataSync, DMS, Storage Gateway and hybrid connectivity.

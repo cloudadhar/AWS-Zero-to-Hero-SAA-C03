@@ -1,6 +1,7 @@
 # Module 02: Identity & Access Management
 
-> **CloudAdhar - AWS SAA-C03 Weekend Batch** | Live session(s): **S1-S2** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: ** | Study time: 4-5 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> Live session(s): **S1-S2** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: ** | Study time: 4-5 hrs
 
 ## Overview
 Users, groups, roles, policies, MFA, STS, identity federation, AWS Organizations and SCPs. The single most exam-heavy security topic.

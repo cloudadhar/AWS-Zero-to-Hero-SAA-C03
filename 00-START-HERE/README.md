@@ -1,4 +1,6 @@
-# Start Here - CloudAdhar AWS SAA-C03 Weekend Batch
+# Start Here - AWS Zero-to-Hero (SAA-C03)
+
+### CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar
 
 ## How this batch works
 - **Format:** 13 live sessions, Sat + Sun, 3 hrs each (final mock day 4 hrs) = **40 hours**.

@@ -1,6 +1,7 @@
 # Module 12: Architecture Patterns
 
-> **CloudAdhar - AWS SAA-C03 Weekend Batch** | Live session(s): **S5, S8, capstone** | Exam area: **All Domains** | Difficulty: *** | Study time: 4-6 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> Live session(s): **S5, S8, capstone** | Exam area: **All Domains** | Difficulty: *** | Study time: 4-6 hrs
 
 ## Overview
 Reference architectures: 3-tier, serverless, microservices, event-driven and multi-Region - how the services combine on the exam.

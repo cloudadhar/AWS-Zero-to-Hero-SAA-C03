@@ -1,6 +1,7 @@
 # Module 09: Monitoring & Observability
 
-> **CloudAdhar - AWS SAA-C03 Weekend Batch** | Live session(s): **S13** | Exam area: **Domain 2 - Resilient (26%)** | Difficulty: ** | Study time: 3-4 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> Live session(s): **S13** | Exam area: **Domain 2 - Resilient (26%)** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
 CloudWatch metrics/alarms/logs, CloudTrail, AWS Config and X-Ray - how you operate and recover systems.

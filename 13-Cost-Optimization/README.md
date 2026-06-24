@@ -1,6 +1,7 @@
 # Module 13: Cost Optimization & FinOps
 
-> **CloudAdhar - AWS SAA-C03 Weekend Batch** | Live session(s): **S13** | Exam area: **Domain 4 - Cost (20%)** | Difficulty: ** | Study time: 3-4 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> Live session(s): **S13** | Exam area: **Domain 4 - Cost (20%)** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
 Pricing models, right-sizing, S3 lifecycle, Savings Plans, Cost Explorer, Budgets and the Well-Architected cost pillar.

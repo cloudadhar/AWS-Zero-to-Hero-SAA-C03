@@ -1,6 +1,7 @@
 # Module 03: Compute (EC2, Lambda, Containers)
 
-> **CloudAdhar - AWS SAA-C03 Weekend Batch** | Live session(s): **S4, S10, S11** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 8-10 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> Live session(s): **S4, S10, S11** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 8-10 hrs
 
 ## Overview
 EC2 families & pricing, EBS/instance store, Auto Scaling, ELB, Lambda & serverless, and containers (ECS/EKS/Fargate). The compute core.

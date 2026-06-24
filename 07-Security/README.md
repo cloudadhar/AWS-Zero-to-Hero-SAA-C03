@@ -1,6 +1,7 @@
 # Module 07: Security & Encryption
 
-> **CloudAdhar - AWS SAA-C03 Weekend Batch** | Live session(s): **S2, S11** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: *** | Study time: 5-7 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> Live session(s): **S2, S11** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: *** | Study time: 5-7 hrs
 
 ## Overview
 KMS & encryption, Secrets Manager, GuardDuty, Macie, Inspector, Security Hub, WAF & Shield. The highest-weighted exam domain.

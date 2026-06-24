@@ -1,6 +1,7 @@
 # Module 05: Databases (RDS, Aurora, DynamoDB)
 
-> **CloudAdhar - AWS SAA-C03 Weekend Batch** | Live session(s): **S7** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 6-8 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> Live session(s): **S7** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 6-8 hrs
 
 ## Overview
 RDS Multi-AZ vs read replicas, Aurora, DynamoDB, ElastiCache and when to pick relational vs NoSQL vs cache.

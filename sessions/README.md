@@ -1,6 +1,7 @@
 # 13 Live Weekend Sessions - Module Map
 
-> CloudAdhar AWS SAA-C03 - 40 hours - Sat + Sun - 3 hrs each (final mock day 4 hrs).
+> AWS Zero-to-Hero (SAA-C03) - CloudAdhar Weekend Batch (TrainWithShubham x CloudAdhar)  
+> 40 hours - Sat + Sun - 3 hrs each (final mock day 4 hrs).
 
 Each session: **Concept -> Live Demo (LAB.md) -> Exam patterns -> 10-MCQ mock -> homework.**
 

@@ -1,6 +1,7 @@
 # Module 14: Practice & Exam Prep
 
-> **CloudAdhar - AWS SAA-C03 Weekend Batch** | Live session(s): **S5, S8, S13** | Exam area: **All Domains** | Difficulty: *** | Study time: Ongoing
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> Live session(s): **S5, S8, S13** | Exam area: **All Domains** | Difficulty: *** | Study time: Ongoing
 
 ## Overview
 The mock-test engine: per-session 10 MCQs, weekly domain quizzes, mini-mocks, the full timed mock and the exam-day strategy.

@@ -1,5 +1,6 @@
-# AWS Certified Solutions Architect - Associate (SAA-C03)
+# AWS Zero-to-Hero (SAA-C03)
 ## CloudAdhar Weekend Batch - Complete Study Repo
+### TrainWithShubham x CloudAdhar
 
 > Live, hands-on, project-driven prep by **Gangadhar Ure** (AWS SAA + SAP + CKA - 12+ yrs - 100+ production apps).  
 > **Understand -> Build -> Practice -> Certify -> Apply**
@@ -47,7 +48,7 @@ Domains: **Secure 30% - Resilient 26% - High-Performing 24% - Cost 20%**
 
 ## Repo Map
 ```
-CloudAdhar-AWS-SAA-C03/
+AWS-Zero-to-Hero-SAA-C03/
   00-START-HERE/        Orientation + how the batch runs
   01..14/               14 modules x 6 files (README, Ultra, Fast, Diagrams, Q, Lab)
   sessions/             13 live weekend sessions mapped to modules
@@ -66,4 +67,5 @@ CloudAdhar-AWS-SAA-C03/
 Community study material, **not** affiliated with AWS. All questions are original and exam-style - **no dumps**. AWS and related marks belong to Amazon.com, Inc.
 
 ---
+**AWS Zero-to-Hero (SAA-C03)** - TrainWithShubham x CloudAdhar  
 Made with care by CloudAdhar - trainwithcloudadhar.com - generated 24 Jun 2026.
