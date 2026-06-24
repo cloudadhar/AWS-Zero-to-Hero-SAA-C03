@@ -1,0 +1,73 @@
+# Module 02: Identity & Access Management
+
+> **CloudAdhar - AWS SAA-C03 Weekend Batch** | Live session(s): **S1-S2** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: ** | Study time: 4-5 hrs
+
+## Overview
+Users, groups, roles, policies, MFA, STS, identity federation, AWS Organizations and SCPs. The single most exam-heavy security topic.
+
+**Exam weight signal:** High
+
+## Key Services
+- **IAM User** - Long-term identity for a person/app; avoid for workloads.
+- **IAM Group** - Collection of users sharing permissions.
+- **IAM Role** - Temporary credentials assumed by services/users/federated identities.
+- **IAM Policy** - JSON document (Effect/Action/Resource/Condition) granting/denying access.
+- **STS** - Issues short-lived credentials via AssumeRole.
+- **AWS Organizations** - Multi-account management, OUs, consolidated billing.
+- **Service Control Policy (SCP)** - Guardrail that sets the MAX permissions for accounts/OUs.
+- **IAM Identity Center** - SSO + centralised permission sets (was AWS SSO).
+
+### Users vs Roles
+|  | IAM User | IAM Role |
+|---|---|---|
+| Credentials | Long-term keys/password | Temporary (STS) |
+| Best for | Humans | Workloads, cross-account, federation |
+| Rotation | Manual | Automatic |
+
+### Policy types
+| Type | Attached to | Purpose |
+|---|---|---|
+| Identity-based | User/Group/Role | What the principal can do |
+| Resource-based | S3/SQS/KMS/etc. | Who can access the resource |
+| SCP | Org/OU/Account | Max permission ceiling |
+| Permissions boundary | User/Role | Max for that identity |
+
+## Exam Decision Tree
+```
+Granting access?
++- App on EC2/Lambda needs AWS access -> IAM Role (instance/exec role), NO keys
++- Another AWS account needs access    -> Role + trust policy (cross-account)
++- Corporate users (AD/Okta)           -> Federation via IAM Identity Center / SAML
++- Restrict ALL accounts in an OU      -> Service Control Policy (SCP)
++- Mobile/web app users                -> Cognito identity pools
+```
+
+## Common Scenarios
+| If the question says... | Lean toward... |
+|---|---|
+| EC2 app needs S3 access | Attach an IAM role to the instance (no access keys) |
+| Block a Region across all accounts | SCP at the OU/Org root |
+| Give temp cross-account access | AssumeRole with a trust policy |
+| Federate company logins | IAM Identity Center / SAML federation |
+| Find publicly shared resources | IAM Access Analyzer |
+| Audit who can do what | IAM Access Advisor + Credential Report |
+
+## Key Points to Remember
+- Roles, not keys - the #1 IAM exam reflex.
+- SCPs restrict, never grant.
+- Explicit deny always wins.
+- Root user: MFA + lock away; create an admin IAM user instead.
+
+## CloudAdhar 6-Pillar Lens
+In class we map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it live (see **LAB.md**).
+
+## Files in this module
+- `README.md` - this comprehensive guide
+- `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
+- `FAST-LEARN.md` - 45-minute condensed essentials
+- `DIAGRAMS.md` - architecture diagrams (Mermaid)
+- `PRACTICE-QUESTIONS.md` - exam-style questions + explanations
+- `LAB.md` - the hands-on lab for this module
+
+---
+[<- Previous: AWS Fundamentals](../01-AWS-Fundamentals/README.md)  |  [Main](../README.md)  |  [Next: Compute (EC2, Lambda, Containers) ->](../03-Compute/README.md)
