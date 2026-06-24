@@ -94,4 +94,4 @@ D. Transit Gateway
 
 ---
 
-**Score:** ___ / 5   ·   Log it in `mock-tests/score-log.md`.
+**Score:** ___ / 5   -   Log it in `mock-tests/score-log.md`.
