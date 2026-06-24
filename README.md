@@ -1,23 +1,40 @@
-# AWS Zero-to-Hero (SAA-C03)
-## CloudAdhar x TrainWithShubham Weekend Batch - Complete Study Repo
-### TrainWithShubham x CloudAdhar
+<div align="center">
 
-> Live, hands-on, project-driven prep by **Gangadhar Ure** (AWS SAA + SAP + CKA - 12+ yrs - 100+ production apps) x **Shubham** (TrainWithShubham).  
-> **Understand -> Build -> Practice -> Certify -> Apply**
+# ☁️ AWS Zero-to-Hero (SAA-C03)
 
-**CloudAdhar:** [Website](https://trainwithcloudadhar.com) - [YouTube](https://youtube.com/@cloudadhar) - [Instagram](https://instagram.com/cloudadhar)  
-**TrainWithShubham:** [Website](https://trainwithshubham.com) - [YouTube](https://youtube.com/@TrainWithShubham) - [Instagram](https://instagram.com/trainwithshubham__)
+### CloudAdhar x TrainWithShubham &middot; Weekend Batch &middot; Complete Study Repo
+
+[![AWS SAA-C03](https://img.shields.io/badge/AWS-SAA--C03-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)](https://trainwithcloudadhar.com)
+[![Course](https://img.shields.io/badge/Course-Zero%20to%20Hero-2EA44F?style=for-the-badge&logo=amazon&logoColor=white)](https://trainwithcloudadhar.com)
+![Live](https://img.shields.io/badge/Live-40%20Hours-1E90FF?style=for-the-badge)
+![Modules](https://img.shields.io/badge/Modules-14-8A2BE2?style=for-the-badge)
+![Projects](https://img.shields.io/badge/Projects-4%20%2B%20Capstone-FF1493?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-FFD93D?style=for-the-badge)
+
+[![CloudAdhar Website](https://img.shields.io/badge/CloudAdhar-Website-0A66C2?style=flat-square&logo=googlechrome&logoColor=white)](https://trainwithcloudadhar.com)
+[![CloudAdhar YouTube](https://img.shields.io/badge/YouTube-cloudadhar-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@cloudadhar)
+[![CloudAdhar Instagram](https://img.shields.io/badge/Instagram-cloudadhar-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/cloudadhar)
+
+[![TrainWithShubham Website](https://img.shields.io/badge/TrainWithShubham-Website-FF6F00?style=flat-square&logo=googlechrome&logoColor=white)](https://trainwithshubham.com)
+[![TrainWithShubham YouTube](https://img.shields.io/badge/YouTube-TrainWithShubham-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@TrainWithShubham)
+[![TrainWithShubham Instagram](https://img.shields.io/badge/Instagram-trainwithshubham-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/trainwithshubham__)
+
+**Understand -> Build -> Practice -> Certify -> Apply**
+
+</div>
+
+> Live, hands-on, project-driven prep by **Gangadhar Ure** (AWS SAA + SAP + CKA - 12+ yrs - 100+ production apps) x **Shubham** (TrainWithShubham).
 
 ---
 
-## What makes this batch different
+## 🚀 What makes this batch different
 - **40 hours live** (Sat + Sun, 3 hrs) - more guided time than most self-paced courses.
 - **Hands-on lab every session** - you build it, not just watch it (see each module's `LAB.md`).
 - **4 portfolio projects + a capstone** - real architecture on your GitHub.
 - **Per-session 10-MCQ mocks** + mini-mocks + a full timed mock.
 - **Resume + interview prep** and enterprise war-stories.
 
-## Exam at a glance
+## 📋 Exam at a glance
 | Item | Detail |
 |---|---|
 | Code | SAA-C03 |
@@ -27,9 +44,11 @@
 | Cost | $150 |
 | Validity | 3 years |
 
-Domains: **Secure 30% - Resilient 26% - High-Performing 24% - Cost 20%**
+### 🎯 Exam Domains
 
-## 14 Study Modules
+![Secure](https://img.shields.io/badge/Secure-30%25-D13212?style=flat-square) ![Resilient](https://img.shields.io/badge/Resilient-26%25-EC7211?style=flat-square) ![High-Performing](https://img.shields.io/badge/High--Performing-24%25-1E90FF?style=flat-square) ![Cost](https://img.shields.io/badge/Cost-20%25-2EA44F?style=flat-square)
+
+## 📚 14 Study Modules
 | # | Module | Live session | Files |
 |---|--------|-------------|-------|
 | 01 | [AWS Fundamentals](01-AWS-Fundamentals/README.md) | S1 | [Ultra](01-AWS-Fundamentals/ULTRA-FAST-LEARN.md) · [Fast](01-AWS-Fundamentals/FAST-LEARN.md) · [Diagrams](01-AWS-Fundamentals/DIAGRAMS.md) · [Q](01-AWS-Fundamentals/PRACTICE-QUESTIONS.md) · [Lab](01-AWS-Fundamentals/LAB.md) |
@@ -47,7 +66,7 @@ Domains: **Secure 30% - Resilient 26% - High-Performing 24% - Cost 20%**
 | 13 | [Cost Optimization & FinOps](13-Cost-Optimization/README.md) | S13 | [Ultra](13-Cost-Optimization/ULTRA-FAST-LEARN.md) · [Fast](13-Cost-Optimization/FAST-LEARN.md) · [Diagrams](13-Cost-Optimization/DIAGRAMS.md) · [Q](13-Cost-Optimization/PRACTICE-QUESTIONS.md) · [Lab](13-Cost-Optimization/LAB.md) |
 | 14 | [Practice & Exam Prep](14-Practice/README.md) | S5, S8, S13 | [Ultra](14-Practice/ULTRA-FAST-LEARN.md) · [Fast](14-Practice/FAST-LEARN.md) · [Diagrams](14-Practice/DIAGRAMS.md) · [Q](14-Practice/PRACTICE-QUESTIONS.md) · [Lab](14-Practice/LAB.md) |
 
-## Repo Map
+## 🗺️ Repo Map
 ```
 AWS-Zero-to-Hero-SAA-C03/
   00-START-HERE/        Orientation + how the batch runs
@@ -58,15 +77,24 @@ AWS-Zero-to-Hero-SAA-C03/
   docs/                 Study guides + reference (trigger words, exam overview)
 ```
 
-## Start here
+## ▶️ Start here
 1. Read [00-START-HERE/README.md](00-START-HERE/README.md).
 2. Follow the [session map](sessions/README.md).
 3. Do every [LAB] and push [projects](projects/README.md) to your GitHub.
 4. Track readiness in [mock-tests](mock-tests/README.md) - book at 80%+ x2.
 
-## Disclaimer
+## ⚠️ Disclaimer
 Community study material, **not** affiliated with AWS. All questions are original and exam-style - **no dumps**. AWS and related marks belong to Amazon.com, Inc.
 
 ---
-**AWS Zero-to-Hero (SAA-C03)** - TrainWithShubham x CloudAdhar  
-Made with care by CloudAdhar x TrainWithShubham - trainwithcloudadhar.com - trainwithshubham.com - generated 24 Jun 2026.
+<div align="center">
+
+### ⭐ AWS Zero-to-Hero (SAA-C03)
+**TrainWithShubham x CloudAdhar**
+
+[![Star this repo](https://img.shields.io/badge/Star_this_repo-on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/cloudadhar/AWS-Zero-to-Hero-SAA-C03)
+
+Made with care by **CloudAdhar x TrainWithShubham** &middot; trainwithcloudadhar.com &middot; trainwithshubham.com  
+_Generated 24 Jun 2026._
+
+</div>
