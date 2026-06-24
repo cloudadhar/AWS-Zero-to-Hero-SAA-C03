@@ -1,6 +1,6 @@
 <div align="center">
 
-# ☁️ AWS Zero-to-Hero (SAA-C03)
+# AWS Zero-to-Hero (SAA-C03)
 
 ### CloudAdhar x TrainWithShubham &middot; Weekend Batch &middot; Complete Study Repo
 
@@ -27,14 +27,14 @@
 
 ---
 
-## 🚀 What makes this batch different
+## What makes this batch different
 - **40 hours live** (Sat + Sun, 3 hrs) - more guided time than most self-paced courses.
 - **Hands-on lab every session** - you build it, not just watch it (see each module's `LAB.md`).
 - **4 portfolio projects + a capstone** - real architecture on your GitHub.
 - **Per-session 10-MCQ mocks** + mini-mocks + a full timed mock.
 - **Resume + interview prep** and enterprise war-stories.
 
-## 📋 Exam at a glance
+## Exam at a glance
 | Item | Detail |
 |---|---|
 | Code | SAA-C03 |
@@ -44,11 +44,11 @@
 | Cost | $150 |
 | Validity | 3 years |
 
-### 🎯 Exam Domains
+### Exam Domains
 
 ![Secure](https://img.shields.io/badge/Secure-30%25-D13212?style=flat-square) ![Resilient](https://img.shields.io/badge/Resilient-26%25-EC7211?style=flat-square) ![High-Performing](https://img.shields.io/badge/High--Performing-24%25-1E90FF?style=flat-square) ![Cost](https://img.shields.io/badge/Cost-20%25-2EA44F?style=flat-square)
 
-## 📚 14 Study Modules
+## 14 Study Modules
 | # | Module | Live session | Files |
 |---|--------|-------------|-------|
 | 01 | [AWS Fundamentals](01-AWS-Fundamentals/README.md) | S1 | [Ultra](01-AWS-Fundamentals/ULTRA-FAST-LEARN.md) · [Fast](01-AWS-Fundamentals/FAST-LEARN.md) · [Diagrams](01-AWS-Fundamentals/DIAGRAMS.md) · [Q](01-AWS-Fundamentals/PRACTICE-QUESTIONS.md) · [Lab](01-AWS-Fundamentals/LAB.md) |
@@ -66,7 +66,7 @@
 | 13 | [Cost Optimization & FinOps](13-Cost-Optimization/README.md) | S13 | [Ultra](13-Cost-Optimization/ULTRA-FAST-LEARN.md) · [Fast](13-Cost-Optimization/FAST-LEARN.md) · [Diagrams](13-Cost-Optimization/DIAGRAMS.md) · [Q](13-Cost-Optimization/PRACTICE-QUESTIONS.md) · [Lab](13-Cost-Optimization/LAB.md) |
 | 14 | [Practice & Exam Prep](14-Practice/README.md) | S5, S8, S13 | [Ultra](14-Practice/ULTRA-FAST-LEARN.md) · [Fast](14-Practice/FAST-LEARN.md) · [Diagrams](14-Practice/DIAGRAMS.md) · [Q](14-Practice/PRACTICE-QUESTIONS.md) · [Lab](14-Practice/LAB.md) |
 
-## 🗺️ Repo Map
+## Repo Map
 ```
 AWS-Zero-to-Hero-SAA-C03/
   00-START-HERE/        Orientation + how the batch runs
@@ -77,19 +77,19 @@ AWS-Zero-to-Hero-SAA-C03/
   docs/                 Study guides + reference (trigger words, exam overview)
 ```
 
-## ▶️ Start here
+## Start here
 1. Read [00-START-HERE/README.md](00-START-HERE/README.md).
 2. Follow the [session map](sessions/README.md).
 3. Do every [LAB] and push [projects](projects/README.md) to your GitHub.
 4. Track readiness in [mock-tests](mock-tests/README.md) - book at 80%+ x2.
 
-## ⚠️ Disclaimer
+##  Disclaimer
 Community study material, **not** affiliated with AWS. All questions are original and exam-style - **no dumps**. AWS and related marks belong to Amazon.com, Inc.
 
 ---
 <div align="center">
 
-### ⭐ AWS Zero-to-Hero (SAA-C03)
+### AWS Zero-to-Hero (SAA-C03)
 **TrainWithShubham x CloudAdhar**
 
 [![Star this repo](https://img.shields.io/badge/Star_this_repo-on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/cloudadhar/AWS-Zero-to-Hero-SAA-C03)
