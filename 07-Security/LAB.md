@@ -1,6 +1,6 @@
 # 07: Security & Encryption - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S2, S11**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S2, S11**.
 
 ## Goal
 Encrypt with KMS, store a rotating secret, and enable GuardDuty.

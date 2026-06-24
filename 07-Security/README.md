@@ -1,6 +1,6 @@
 # Module 07: Security & Encryption
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
 > Live session(s): **S2, S11** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: *** | Study time: 5-7 hrs
 
 ## Overview
@@ -59,7 +59,7 @@ Security need?
 - WAF = L7 rules; Shield Advanced = managed DDoS + cost protection.
 
 ## CloudAdhar 6-Pillar Lens
-In class we map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it live (see **LAB.md**).
+Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 
 ## Files in this module
 - `README.md` - this comprehensive guide

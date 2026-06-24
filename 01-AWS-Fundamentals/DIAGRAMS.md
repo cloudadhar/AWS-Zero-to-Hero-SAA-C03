@@ -1,6 +1,6 @@
 # 01: AWS Fundamentals - Diagrams
 
-> Architecture visuals for CloudAdhar session **S1**. Rendered by GitHub's Mermaid support.
+> Architecture visuals for Module **01**. Rendered by GitHub's Mermaid support.
 
 ## Reference architecture
 ```mermaid
@@ -14,7 +14,7 @@ graph TD
     AZ2 --> S2[Subnet + EC2]
 ```
 
-## How to use in class
-- Trainer draws this live, then students rebuild it in the console (see LAB.md).
+## How to use this diagram
+- Rebuild it yourself in the AWS console (see LAB.md).
 - Map each node to a Well-Architected pillar.
 - Ask: what fails if this node dies? (resilience lens)

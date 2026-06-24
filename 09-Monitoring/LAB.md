@@ -1,6 +1,6 @@
 # 09: Monitoring & Observability - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S13**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S13**.
 
 ## Goal
 Wire metrics, an alarm, an audit trail and a config rule.

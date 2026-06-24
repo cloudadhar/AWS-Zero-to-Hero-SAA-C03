@@ -1,6 +1,6 @@
 # 08: Application Integration & Serverless - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S10**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S10**.
 
 ## Goal
 Build a decoupled, event-driven mini-pipeline.

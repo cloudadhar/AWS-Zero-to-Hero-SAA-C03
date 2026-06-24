@@ -1,6 +1,6 @@
 # Module 09: Monitoring & Observability
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
 > Live session(s): **S13** | Exam area: **Domain 2 - Resilient (26%)** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
@@ -48,7 +48,7 @@ Observability need?
 - X-Ray is the microservices latency answer.
 
 ## CloudAdhar 6-Pillar Lens
-In class we map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it live (see **LAB.md**).
+Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 
 ## Files in this module
 - `README.md` - this comprehensive guide

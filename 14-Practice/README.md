@@ -1,6 +1,6 @@
 # Module 14: Practice & Exam Prep
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
 > Live session(s): **S5, S8, S13** | Exam area: **All Domains** | Difficulty: *** | Study time: Ongoing
 
 ## Overview
@@ -48,7 +48,7 @@ Ready to book?
 - No dumps - protect your certification.
 
 ## CloudAdhar 6-Pillar Lens
-In class we map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it live (see **LAB.md**).
+Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 
 ## Files in this module
 - `README.md` - this comprehensive guide

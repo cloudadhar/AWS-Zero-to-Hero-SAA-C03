@@ -1,6 +1,6 @@
 # 11: Analytics & AI/ML - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S12**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S12**.
 
 ## Goal
 Query a data lake with Athena and visualise it.

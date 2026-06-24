@@ -1,6 +1,6 @@
 # Module 01: AWS Fundamentals
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
 > Live session(s): **S1** | Exam area: **Foundational** | Difficulty: * | Study time: 3-4 hrs
 
 ## Overview
@@ -58,7 +58,7 @@ Where does this exam question live?
 - Free Tier is your lab - build everything you learn.
 
 ## CloudAdhar 6-Pillar Lens
-In class we map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it live (see **LAB.md**).
+Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 
 ## Files in this module
 - `README.md` - this comprehensive guide

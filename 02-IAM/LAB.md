@@ -1,6 +1,6 @@
 # 02: Identity & Access Management - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S1-S2**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S1-S2**.
 
 ## Goal
 Give EC2 access to S3 with a role (no keys) and set an Org SCP guardrail.

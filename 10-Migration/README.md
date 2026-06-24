@@ -1,6 +1,6 @@
 # Module 10: Migration, Transfer & Hybrid
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
 > Live session(s): **S9** | Exam area: **Domain 2/4** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
@@ -59,7 +59,7 @@ Move/protect data?
 - Direct Connect for consistent private bandwidth; VPN as backup.
 
 ## CloudAdhar 6-Pillar Lens
-In class we map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it live (see **LAB.md**).
+Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 
 ## Files in this module
 - `README.md` - this comprehensive guide

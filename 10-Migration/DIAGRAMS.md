@@ -1,6 +1,6 @@
 # 10: Migration, Transfer & Hybrid - Diagrams
 
-> Architecture visuals for CloudAdhar session **S9**. Rendered by GitHub's Mermaid support.
+> Architecture visuals for Module **10**. Rendered by GitHub's Mermaid support.
 
 ## Reference architecture
 ```mermaid
@@ -11,7 +11,7 @@ graph LR
     DB[(Source DB)] -->|DMS+SCT| Aurora[(Aurora)]
 ```
 
-## How to use in class
-- Trainer draws this live, then students rebuild it in the console (see LAB.md).
+## How to use this diagram
+- Rebuild it yourself in the AWS console (see LAB.md).
 - Map each node to a Well-Architected pillar.
 - Ask: what fails if this node dies? (resilience lens)

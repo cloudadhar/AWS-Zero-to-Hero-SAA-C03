@@ -1,6 +1,6 @@
 # 14: Practice & Exam Prep - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S5, S8, S13**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S5, S8, S13**.
 
 ## Goal
 Run a full timed mock and a structured review.

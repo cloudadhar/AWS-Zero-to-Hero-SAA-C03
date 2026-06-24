@@ -1,6 +1,6 @@
 # Module 04: Storage (S3, EBS, EFS, FSx)
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
 > Live session(s): **S4, S6** | Exam area: **Domain 1/2/4** | Difficulty: *** | Study time: 6-8 hrs
 
 ## Overview
@@ -60,7 +60,7 @@ Storage choice?
 - Encrypt with SSE-KMS when you need audit + key control.
 
 ## CloudAdhar 6-Pillar Lens
-In class we map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it live (see **LAB.md**).
+Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 
 ## Files in this module
 - `README.md` - this comprehensive guide

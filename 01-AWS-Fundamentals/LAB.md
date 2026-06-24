@@ -1,6 +1,6 @@
 # 01: AWS Fundamentals - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S1**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S1**.
 
 ## Goal
 Create and secure a Free Tier account and read the 6 Pillars in practice.

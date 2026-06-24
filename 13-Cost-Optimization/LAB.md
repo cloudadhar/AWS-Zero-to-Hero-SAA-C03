@@ -1,6 +1,6 @@
 # 13: Cost Optimization & FinOps - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S13**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S13**.
 
 ## Goal
 Find and remove waste; set guardrails.

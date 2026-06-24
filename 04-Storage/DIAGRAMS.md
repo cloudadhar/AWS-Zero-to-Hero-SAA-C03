@@ -1,6 +1,6 @@
 # 04: Storage (S3, EBS, EFS, FSx) - Diagrams
 
-> Architecture visuals for CloudAdhar session **S4, S6**. Rendered by GitHub's Mermaid support.
+> Architecture visuals for Module **04**. Rendered by GitHub's Mermaid support.
 
 ## Reference architecture
 ```mermaid
@@ -12,7 +12,7 @@ graph TD
     Fleet[Linux fleet] --> EFS[(EFS multi-AZ)]
 ```
 
-## How to use in class
-- Trainer draws this live, then students rebuild it in the console (see LAB.md).
+## How to use this diagram
+- Rebuild it yourself in the AWS console (see LAB.md).
 - Map each node to a Well-Architected pillar.
 - Ask: what fails if this node dies? (resilience lens)

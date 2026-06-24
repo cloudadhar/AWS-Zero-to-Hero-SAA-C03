@@ -1,6 +1,6 @@
 # 04: Storage (S3, EBS, EFS, FSx) - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S4, S6**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S4, S6**.
 
 ## Goal
 Host a static site on S3 and prove lifecycle + security.

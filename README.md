@@ -1,11 +1,12 @@
 # AWS Zero-to-Hero (SAA-C03)
-## CloudAdhar Weekend Batch - Complete Study Repo
+## CloudAdhar x TrainWithShubham Weekend Batch - Complete Study Repo
 ### TrainWithShubham x CloudAdhar
 
-> Live, hands-on, project-driven prep by **Gangadhar Ure** (AWS SAA + SAP + CKA - 12+ yrs - 100+ production apps).  
+> Live, hands-on, project-driven prep by **Gangadhar Ure** (AWS SAA + SAP + CKA - 12+ yrs - 100+ production apps) x **Shubham** (TrainWithShubham).  
 > **Understand -> Build -> Practice -> Certify -> Apply**
 
-[Website](https://trainwithcloudadhar.com) - [YouTube](https://youtube.com/@cloudadhar) - [Instagram](https://instagram.com/cloudadhar)
+**CloudAdhar:** [Website](https://trainwithcloudadhar.com) - [YouTube](https://youtube.com/@cloudadhar) - [Instagram](https://instagram.com/cloudadhar)  
+**TrainWithShubham:** [Website](https://trainwithshubham.com) - [YouTube](https://youtube.com/@TrainWithShubham) - [Instagram](https://instagram.com/trainwithshubham__)
 
 ---
 
@@ -68,4 +69,4 @@ Community study material, **not** affiliated with AWS. All questions are origina
 
 ---
 **AWS Zero-to-Hero (SAA-C03)** - TrainWithShubham x CloudAdhar  
-Made with care by CloudAdhar - trainwithcloudadhar.com - generated 24 Jun 2026.
+Made with care by CloudAdhar x TrainWithShubham - trainwithcloudadhar.com - trainwithshubham.com - generated 24 Jun 2026.

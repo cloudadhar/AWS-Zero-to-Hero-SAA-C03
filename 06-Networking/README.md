@@ -1,6 +1,6 @@
 # Module 06: Networking (VPC, Route 53, CloudFront)
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar Weekend Batch | TrainWithShubham x CloudAdhar  
+> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
 > Live session(s): **S3, S8, S9** | Exam area: **Domain 1/3** | Difficulty: *** | Study time: 8-10 hrs
 
 ## Overview
@@ -61,7 +61,7 @@ Networking question?
 - CloudFront OAC = the modern way to keep S3 origins private.
 
 ## CloudAdhar 6-Pillar Lens
-In class we map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it live (see **LAB.md**).
+Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 
 ## Files in this module
 - `README.md` - this comprehensive guide

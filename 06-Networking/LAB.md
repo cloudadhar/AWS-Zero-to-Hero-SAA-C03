@@ -1,6 +1,6 @@
 # 06: Networking (VPC, Route 53, CloudFront) - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S3, S8, S9**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S3, S8, S9**.
 
 ## Goal
 Build a 2-AZ VPC with public/private subnets and a private S3 path.

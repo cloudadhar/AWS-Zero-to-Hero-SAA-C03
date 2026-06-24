@@ -1,6 +1,6 @@
 # 05: Databases (RDS, Aurora, DynamoDB) - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S7**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S7**.
 
 ## Goal
 Demonstrate RDS Multi-AZ failover and a DynamoDB table.

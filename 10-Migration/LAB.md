@@ -1,6 +1,6 @@
 # 10: Migration, Transfer & Hybrid - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S9**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S9**.
 
 ## Goal
 Design a Pilot Light DR and centralise backups.

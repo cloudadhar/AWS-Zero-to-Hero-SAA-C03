@@ -2,7 +2,7 @@
 
 > **DISCLAIMER:** Original practice questions for education, modelled on the SAA-C03 style. **Not** real exam questions. No dumps.
 
-These are the kind of 10 MCQs we run live at the end of the session.
+Test yourself with these 10 exam-style MCQs for this module.
 
 ### Question 1
 A team must auto-rotate database credentials every 30 days. Best service?

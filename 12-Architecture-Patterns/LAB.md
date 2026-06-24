@@ -1,6 +1,6 @@
 # 12: Architecture Patterns - Hands-On Lab
 
-> CloudAdhar's differentiator: every concept is built live. Session **S5, S8, capstone**.
+> The CloudAdhar way: build every concept yourself, hands-on. Session **S5, S8, capstone**.
 
 ## Goal
 Build the serverless reference architecture end-to-end.
