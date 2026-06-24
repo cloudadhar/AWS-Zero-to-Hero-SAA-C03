@@ -12,7 +12,6 @@ Always study against the **official, free** AWS sources - they are the source of
 ## Stay current (what changed recently)
 - [AWS What's New](https://aws.amazon.com/about-aws/whats-new/recent/)
 - [AWS News Blog](https://aws.amazon.com/blogs/aws/)
-- Our auto-updated [weekly digest](../../updates/README.md) of service changes + community questions.
 
 > The official AWS sample-questions PDF is AWS copyrighted material. Download it directly from AWS (link above) for personal study; this repo does **not** redistribute it.
 

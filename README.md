@@ -77,7 +77,6 @@ AWS-Zero-to-Hero-SAA-C03/
   projects/             4 projects + capstone
   mock-tests/           Score tracker + go/no-go rule
   docs/                 Study guides + reference (trigger words, exam overview)
-  updates/              Weekly community + service-change digests (auto-updated)
   assets/               Logo / badge images
 ```
 
