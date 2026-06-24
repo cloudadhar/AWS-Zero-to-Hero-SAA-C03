@@ -4,7 +4,7 @@
 
 ## How this batch works
 - **Format:** 13 live sessions, Sat + Sun, 3 hrs each (final mock day 4 hrs) = **40 hours**.
-- **Every session:** Concept -> Live Demo -> Exam patterns -> 10-MCQ mock -> homework.
+- **Every session:** Concept -> Live Demo -> Exam patterns -> 10-MCQ mock -> LAB assignment.
 - **You build everything** (each module has a `LAB.md`).
 - **Projects:** 4 + capstone, pushed to your GitHub.
 
@@ -13,7 +13,6 @@
 2. Set a $1 billing alarm.
 3. Install AWS CLI v2 + VS Code.
 4. Create a GitHub account for your projects.
-5. Join the batch Telegram + bookmark the LMS.
 
 ## The CloudAdhar method
 **Understand -> Build -> Practice -> Certify -> Apply** - ask *why, when, where, how* for every service.
