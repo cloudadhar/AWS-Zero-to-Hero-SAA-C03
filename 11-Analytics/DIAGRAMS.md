@@ -20,6 +20,7 @@ graph LR
     class KDS2,KDF2 stream
     class Sensors compute
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -42,6 +43,7 @@ flowchart LR
     class Ath,Red,Gl,QSb ans
     class KFH stream
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

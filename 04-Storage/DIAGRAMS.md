@@ -16,6 +16,7 @@ graph TD
     class S3std,S3ia,EBS,EFS,FSx storage
     class GDA archive
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -38,6 +39,7 @@ flowchart LR
     class EFS2,FSx2,EBS2,S3b ans
     class IS,GDA2 cold
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

@@ -20,6 +20,7 @@ graph TD
     class EC2,Lambda,ASG compute
     class S3logs,SNS2 storage
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -40,6 +41,7 @@ flowchart LR
     class Metric,Audit,Trace,Comply,CostA q
     class CWm,CTb,XRb,Cfg,Bud ans
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

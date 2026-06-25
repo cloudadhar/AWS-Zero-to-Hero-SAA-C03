@@ -18,6 +18,7 @@ graph LR
     class S3 storage
     class OrgRoot,OU,Acct1,Acct2 org
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -39,6 +40,7 @@ flowchart TD
     class Role2,AsR,IdC ans
     class SCP,Ceiling deny
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

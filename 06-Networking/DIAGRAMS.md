@@ -22,6 +22,7 @@ graph TD
     class EC2p compute
     class S3 storage
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -43,6 +44,7 @@ flowchart LR
     class NAT2,Peer,TGW,R53b ans
     class Wrong wrong
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

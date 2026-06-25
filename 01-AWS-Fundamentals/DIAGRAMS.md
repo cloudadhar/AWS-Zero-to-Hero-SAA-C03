@@ -18,6 +18,7 @@ graph TD
     class EC2a,EC2b compute
     class S3 storage
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -37,6 +38,7 @@ flowchart LR
     class HA,SRM,Cost,Globe q
     class AZ,You,AWSr,FT,CDN ans
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

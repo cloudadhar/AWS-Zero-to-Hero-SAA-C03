@@ -19,6 +19,7 @@ graph TD
     class ASG,EC2a,EC2b,Lambda compute
     class Aurora,DDB database
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -42,6 +43,7 @@ flowchart LR
     class ALBG,RI,Lam,Fargate,ALBH,NLB ans
     class Spot spot
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

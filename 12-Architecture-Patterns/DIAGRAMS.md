@@ -21,6 +21,7 @@ graph TD
     class S3web storage
     class DDB3,Aur database
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -44,6 +45,7 @@ flowchart LR
     class SQSc,ASGc,Static,SQSd ans
     class PS,WS,MM dr
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

@@ -16,6 +16,7 @@ graph TD
     class Primary,Standby,RR,DDB,RS database
     class DAX cache
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -40,6 +41,7 @@ flowchart LR
     class Aurora2,RDS2,DDB2,RS2,RR2 ans
     class EC,DAX2 fast
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

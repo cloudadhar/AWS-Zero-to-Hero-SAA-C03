@@ -18,6 +18,7 @@ graph TD
     class Data,DataKey,EC2,CF2 compute
     class RDS,S3Data storage
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -42,6 +43,7 @@ flowchart LR
     class SSE,SecMgr,ParamStore,GD2,Mac,WAF2 ans
     class CMK2 kms
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

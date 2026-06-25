@@ -16,11 +16,12 @@ graph TD
     LCpol -->|30d| IA2[S3 Standard-IA]
     IA2 -->|90d| GDA3[Glacier Deep Archive]
     Lambda4[Lambda] --> Bill[Zero idle cost - pay per invoke]
-    class CE,Budget,CO monitoring
+    class CostData,CE,Budget,CO monitoring
     class EC2fleet,Lambda4 compute
     class S3all,IA2,GDA3 storage
     class RI2,Bill,SNSa,LCpol savings
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -44,6 +45,7 @@ flowchart LR
     class RI3,SP,IA3,Srvless,CEb ans
     class Spotb spot
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips

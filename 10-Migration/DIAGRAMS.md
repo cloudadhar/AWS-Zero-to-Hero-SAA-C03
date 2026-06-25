@@ -20,6 +20,7 @@ graph LR
     class OldDB,AuroraNew database
     class EC2fleet migration
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
@@ -43,6 +44,7 @@ flowchart TD
     class DS,DMS2,SCT2,DX,VPN2,MGN ans
     class Snow offline
     linkStyle default stroke:#ffffff
+    classDef default fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
 ```
 
 ## Study tips
