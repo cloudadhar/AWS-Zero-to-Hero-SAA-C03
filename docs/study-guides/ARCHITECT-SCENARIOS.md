@@ -233,6 +233,85 @@ They need: real-time alerting, 90-day queryable history, ML model retraining mon
 
 ---
 
+## Domain 2.4 - Enterprise CI/CD Pipeline on AWS (Resilience + Security)
+> **Bonus:** Real-world DevOps architecture from CloudAdhar production
+
+**Business problem:**
+Enterprise has Jenkins, Nexus (artifact repo), SonarQube (code quality), GitLab (HA),
+with multi-region Kubernetes (EKS) deployments. Need zero-downtime deployments,
+source code scanning, artifact governance, and audit trail for compliance.
+
+**CloudAdhar production architecture:**
+- **Code Repo (Secure):** GitLab HA across 3 EC2 instances (Multi-AZ ASG, NLB) backed by Multi-AZ RDS PostgreSQL.
+  Directory Service integration: LDAP/AD for enterprise auth. All repos on EFS for shared storage.
+- **Jenkins Master + Agents:** Jenkins master on EC2 (Auto Scaling, health checks via ALB).
+  Agents auto-scale on Fargate when build queue grows - no idle VMs.
+  Jenkins pulls code from GitLab, triggers SonarQube analysis.
+- **Code Quality:** SonarQube on RDS (PostgreSQL) + Elasticsearch for search.
+  Enforces security gates: fail builds if critical bugs/SAST findings detected.
+- **Artifact Repository:** Nexus on EC2 (Multi-AZ ASG) backed by S3 storage.
+  All dependencies scanned for CVEs before artifacts published.
+- **Container Registry:** ECR (private) in each Region. Image scanning on push via ECR Inspector.
+- **Blue-Green Deployments:** ALB + NLB route traffic between two EKS clusters (Blue/Green).
+  Old cluster stays live; new cluster gets new build. Instant rollback by ALB target group switch.
+- **Monitoring Stack:**
+  - Prometheus Alertmanager for metrics collection from EKS pods.
+  - Grafana dashboards for real-time visibility (auto-scaling metrics, build times, error rates).
+  - Alloy (previously Grafana Agent) for log aggregation.
+  - Loki for log storage + query (integrates with Grafana).
+- **Network Security:** NLB for Layer 4 (TCP/UDP) traffic. WAF on ALB for Layer 7 rules.
+  All databases in private subnets, accessed only via security groups.
+
+**Exam alignment (Domain 2 - Resilience):**
+- Multi-AZ deployment (ASG with health checks) = automatic failover.
+- RDS Multi-AZ for PostgreSQL = automatic database failover.
+- Blue-Green via ALB target groups = zero-downtime deployment.
+- EKS Fargate auto-scaling = no infrastructure management.
+- NLB for EKS = Layer 4 load balancing for non-HTTP services.
+
+**Exam trigger words:** 'zero-downtime deployment' -> Blue-Green + ALB target switch.
+'auto-scale build agents' -> Fargate + EC2 ASG. 'secure multi-tier CI/CD' -> private subnets + IAM roles.
+
+**Real-world production additions:**
+- Cassandra clustering (3 instances, Multi-AZ) for high-throughput caching/session store behind DynamoDB.
+- Nginx reverse proxy on EC2 (ALB backed) for SSL termination + rate limiting.
+- S3 lifecycle policies: build logs -> Glacier after 90 days (audit trail retention).
+- CloudTrail + AWS Config: log all IAM + resource changes for SOC2/ISO compliance.
+- Secrets Manager: rotate GitLab admin credentials, DB passwords, container registry tokens monthly.
+
+---
+
+## Domain 3 - High-Performing Architectures (24%)
+
+### Scenario 3.4 - Cassandra Cluster for Real-Time Analytics (BONUS)
+> **Task 3.3:** High-performing database solutions + NoSQL design
+
+**Business problem:**
+A SaaS needs to store time-series metrics from millions of IoT devices.
+Read/write ratio is 1:1 (not read-heavy). Relational DB can't handle 100k writes/sec.
+Need sub-100ms query response on aggregated time series.
+
+**CloudAdhar architecture:**
+- Cassandra 3-node cluster across 3 AZs (1 node per AZ for quorum reads/writes).
+  Deployed on EC2 (i3 instances - NVMe storage for Cassandra SSTables).
+- Write consistency: ONE or QUORUM for ingestion (fast, HA).
+- Read consistency: LOCAL_ONE for queries from the same DC (sub-100ms).
+- Time-series data model: partition by device_id + date, cluster by timestamp.
+  This lets you query 'last 24hrs of device 123' in a single query.
+- Cassandra replication factor 3: auto-survives 1-node failure.
+- Metrics Pipeline: Prometheus scrapes EC2, writes to Cassandra via Python driver.
+- Grafana + Alloy: visualize metrics from Cassandra, correlate with application logs (Loki).
+
+**Exam trigger words:** 'distributed database / horizontal scale / eventual consistency' -> DynamoDB or Cassandra.
+Exam rarely asks about Cassandra specifically, but 'time-series + 100k+ writes' -> DynamoDB with TTL.
+
+**Why not Aurora or DynamoDB here?**
+- Aurora: good for transactional (OLTP), not streaming analytics.
+- DynamoDB: limited by write capacity units (WCU); Cassandra is better for write-heavy.
+- Cassandra shines when you need: write scalability + eventual consistency + complex partition keys.
+
+---
+
 ## Domain 4 - Cost-Optimized Architectures (20%)
 
 ### Scenario 4.1 - Nightly Batch Job: $8,000/month EC2 Bill
@@ -302,6 +381,106 @@ NAT Gateway data processing: 18 TB/month at $0.045/GB = $828 data charge + hourl
 Interface Endpoints (PrivateLink) cost money. The exam will try to make you choose PrivateLink for S3 - don't.
 
 **Real saving: ~$1,200/month just by adding 2 Gateway Endpoints (5-minute console change).**
+
+---
+
+### Scenario 4.4 - Multi-Region Kubernetes + EKS Cost Optimization (BONUS)
+> **Task 4.2 + 4.4:** Cost-optimized compute + network
+
+**Business problem:**
+Company runs EKS clusters in us-east-1, eu-west-1, ap-southeast-1.
+Monthly AWS bill for compute: $45k (6-month Reserved Instances already purchased).
+Traffic is 70% to us-east-1, 20% to eu-west-1, 10% to ap-southeast-1.
+Most workloads are fault-tolerant batch processing + web services.
+
+**CloudAdhar cost optimization:**
+- **Compute:** Use Spot instances for 80% of worker nodes (up to 90% savings vs On-Demand).
+  - Primary Region (us-east-1): 1x On-Demand master, 10x Spot workers.
+  - Secondary Regions: 1x On-Demand master, 5x Spot workers (lower traffic = smaller clusters).
+- **Node Selection:** Mix instance types (t3.xlarge, t3a.xlarge, m5.xlarge) - Spot is more available.
+- **Scaling:** Cluster Autoscaler scales up Spot nodes first. If Spot unavailable, Spot Interruption Handler
+  gracefully drains pods before node termination.
+- **Network:** Use VPC Gateway Endpoint for S3 (data-heavy logs). No NAT Gateway charges.
+- **Storage:** EBS gp3 instead of gp2 (30% cheaper, faster). EFS with Intelligent-Tiering.
+- **Database:** RDS Single-AZ in secondary Regions (not Multi-AZ). Multi-AZ only in primary.
+  Use Aurora Global DB read replicas (secondary Regions pay no data transfer for cross-region).
+
+**Monthly cost impact:**
+- Spot for 70% of compute: saves $28k/month.
+- Single-AZ RDS in secondaries: saves $4k/month.
+- Gateway Endpoint vs NAT: saves $1.2k/month.
+**Total: $45k -> $12k/month (73% reduction!).**
+
+**Exam alignment:**
+- 'Minimize cost for batch workloads' -> Spot Instances.
+- 'Multi-region low-cost' -> Single-AZ in secondary + Aurora Global (read-only replicas free cross-region).
+- 'Kubernetes on AWS with cost control' -> EKS on Spot + Cluster Autoscaler.
+
+---
+
+## Domain 1.5 - EKS Cluster Security + Directory Service (BONUS)
+> **Task 1.1:** Secure EKS workload access + enterprise identity
+
+**Business problem:**
+Enterprise has 200+ developers across 10 teams. They all need access to Kubernetes clusters.
+Current: everyone gets kubeconfig + AWS CLI keys - chaos for audit + rotation.
+New requirement: LDAP/AD-based access, team-level RBAC, zero key sharing.
+
+**CloudAdhar security architecture:**
+- **AWS Directory Service (Managed AD):** Sync enterprise LDAP/Active Directory.
+  Provides managed Microsoft AD or Simple AD for 200 users = $300-800/month.
+- **IAM Identity Center (AWS SSO):** Federate to Directory Service.
+  Single sign-on portal. Permission sets per team (DevTeam, QATeam, ProdOps).
+- **EKS RBAC Integration:** Map IAM roles to Kubernetes RBAC via IRSA (IAM Roles for Service Accounts).
+  - Create IAM role per team with access to specific K8s namespaces.
+  - Kubernetes ServiceAccount assumes that IAM role via OIDC provider (EKS built-in).
+  - Pods authenticate to AWS services without keys (same as EC2 IAM instance profiles).
+- **kubectl Access:** Developer logs in via SSO portal -> gets temporary AWS credentials.
+  AWS CLI auto-generates kubeconfig with MFA. Credentials rotate hourly.
+- **Audit:** CloudTrail logs all EKS API calls. AWS Config tracks RBAC changes.
+
+**Exam trigger words:**
+- 'enterprise directory + AWS' -> Directory Service.
+- 'single sign-on + multiple services' -> IAM Identity Center.
+- 'Pod needs AWS permissions' -> IRSA (IAM Roles for Service Accounts).
+- 'no keys in pods / pod assumes role' -> IRSA (similar to EC2 instance profiles).
+
+**Real-world production additions:**
+- Network Policy (Cilium on EKS): only allow inter-pod traffic between namespaces that explicitly allow it.
+- Pod Security Policy: enforce no-root containers, read-only filesystems, drop dangerous capabilities.
+- Secrets Manager integration: pods fetch DB credentials from Secrets Manager (rotated automatically).
+- ECR Private Registry: all container images scanned for CVEs on push. IAM role controls who can push.
+
+---
+
+## Domain 2.5 - EFS for Shared Storage + Container Persistence (BONUS)
+> **Task 2.1:** Highly available shared storage for containers
+
+**Business problem:**
+Multi-pod deployment on EKS needs to write logs/data to shared storage.
+Pods are scheduled across 3 AZs. EBS volumes can't be shared (one pod at a time).
+Also need: auto-scaling pod replicas with data available to all replicas.
+
+**CloudAdhar architecture:**
+- **EFS (Elastic File System):** NFS 4.1 file system across 3 AZs.
+  - Create one EFS, mount targets in each AZ's private subnet.
+  - All pods (regardless of AZ) mount the same EFS via CSI driver.
+  - EFS Inodes scale automatically, no pre-provisioning.
+- **Fargate Pods:** If using Fargate (serverless Kubernetes), pods auto-mount EFS volumes.
+  No EC2 instance management - Fargate handles it.
+- **Persistence:** Logs written to /data/logs on EFS. Pod dies, recreated pod sees same data.
+- **S3 for Archive:** Run periodic job (CronJob) to copy EFS logs to S3, move to Glacier after 90 days.
+- **Monitoring:** CloudWatch monitor EFS Throughput, IOPS, Burst Credits.
+
+**Exam trigger words:**
+- 'shared storage for Kubernetes pods' -> EFS.
+- 'pod data persistence across restarts' -> EFS or PersistentVolume.
+- 'no ops, managed Kubernetes' -> EKS on Fargate + EFS.
+
+**When NOT to use EFS:**
+- Single pod, single AZ -> use EBS volume (faster, cheaper).
+- High-frequency random I/O (database) -> use EBS gp3 or io1.
+- Temporary scratch space -> use emptyDir (local pod storage, no persistence).
 
 ---
 
