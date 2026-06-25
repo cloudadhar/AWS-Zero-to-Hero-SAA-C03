@@ -1,18 +1,52 @@
 # 06: Networking (VPC, Route 53, CloudFront) - Diagrams
 
-> Architecture visuals for Module **06**. Rendered by GitHub's Mermaid support.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
 
-## Reference architecture
+## Architecture map
 ```mermaid
 graph TD
-    IGW[Internet Gateway] --> Pub[Public Subnet]
-    Pub --> NAT[NAT Gateway]
-    NAT --> Priv[Private Subnet]
-    Priv --> GWE[S3 Gateway Endpoint] --> S3[(S3)]
-    R53[Route 53] --> CF[CloudFront] --> Pub
+    classDef user fill:#232F3E,stroke:#FF9900,color:#FF9900
+    classDef network fill:#8C4FFF,stroke:#fff,color:#fff
+    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E
+    classDef storage fill:#3F8624,stroke:#fff,color:#fff
+    Internet([Internet]) --> IGW[Internet Gateway]
+    IGW --> PubSubnet[Public Subnet]
+    PubSubnet --> NAT[NAT Gateway]
+    PubSubnet --> ALB2[Application Load Balancer]
+    NAT --> PrivSubnet[Private Subnet]
+    PrivSubnet --> EC2p[EC2 Private]
+    PrivSubnet --> GWE[S3 Gateway Endpoint]
+    GWE --> S3[(S3 Bucket)]
+    R53[Route 53] --> CF2[CloudFront]
+    CF2 --> ALB2
+    class Internet user
+    class IGW,NAT,ALB2,PubSubnet,PrivSubnet,GWE,R53,CF2 network
+    class EC2p compute
+    class S3 storage
 ```
 
-## How to use this diagram
-- Rebuild it yourself in the AWS console (see LAB.md).
-- Map each node to a Well-Architected pillar.
-- Ask: what fails if this node dies? (resilience lens)
+## CloudAdhar exam lens - pick the right answer fast
+```mermaid
+flowchart LR
+    classDef q fill:#8C4FFF,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:#3F8624,stroke:#fff,color:#fff
+    classDef wrong fill:#C7131F,stroke:#fff,color:#fff
+    Q([Networking trigger?]) --> Outbound{Private EC2 needs outbound?}
+    Q --> VPCcon{VPC to VPC connect?}
+    Q --> Hub{Many VPCs plus on-prem?}
+    Q --> DNS{Custom DNS resolution?}
+    Outbound --> NAT2[NAT Gateway in public subnet]
+    NAT2 --> Wrong[NOT IGW on private subnet]
+    VPCcon -->|simple non-transitive| Peer[VPC Peering]
+    Hub --> TGW[Transit Gateway - hub-and-spoke]
+    DNS --> R53b[Route 53 Private Hosted Zone]
+    class Outbound,VPCcon,Hub,DNS q
+    class NAT2,Peer,TGW,R53b ans
+    class Wrong wrong
+```
+
+## Study tips
+- Re-draw this diagram on paper - writing beats reading for retention.
+- Map every coloured node to one of the 4 SAA-C03 exam domains.
+- Point at a node and ask: *what fails if this disappears?*
+- Spot the trigger words in the lens - they match real exam language.

@@ -1,18 +1,54 @@
 # 08: Application Integration & Serverless - Diagrams
 
-> Architecture visuals for Module **08**. Rendered by GitHub's Mermaid support.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
 
-## Reference architecture
+## Architecture map
 ```mermaid
 graph LR
-    Web --> SQS[(SQS Queue)] --> Worker[Lambda/EC2]
-    Event --> SNS[SNS Topic]
-    SNS --> Email
-    SNS --> Q2[(SQS)]
-    Stream --> KDS[Kinesis] --> Analytics
+    classDef integration fill:#FF4F8B,stroke:#fff,color:#fff
+    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E
+    classDef storage fill:#3F8624,stroke:#fff,color:#fff
+    classDef stream fill:#01A88D,stroke:#fff,color:#fff
+    WebApp[Web App] --> SQS[(SQS Queue)]
+    SQS --> Worker[Lambda Worker]
+    Worker --> DDB[(DynamoDB)]
+    Event[Event source] --> SNS[SNS Topic]
+    SNS --> Email[Email subscriber]
+    SNS --> SQS2[(SQS fan-out)]
+    SQS2 --> Lambda2[Lambda processor]
+    Sensor[IoT Sensors] --> KDS[Kinesis Data Streams]
+    KDS --> KDF[Kinesis Firehose]
+    KDF --> S3[(S3 Data Lake)]
+    class SQS,SQS2,SNS integration
+    class KDS,KDF stream
+    class Worker,Lambda2 compute
+    class DDB,S3 storage
 ```
 
-## How to use this diagram
-- Rebuild it yourself in the AWS console (see LAB.md).
-- Map each node to a Well-Architected pillar.
-- Ask: what fails if this node dies? (resilience lens)
+## CloudAdhar exam lens - pick the right answer fast
+```mermaid
+flowchart TD
+    classDef q fill:#FF4F8B,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:#3F8624,stroke:#fff,color:#fff
+    classDef stream fill:#01A88D,stroke:#fff,color:#fff
+    Q([Integration trigger?]) --> Decouple{Decouple and buffer?}
+    Q --> Fanout{One-to-many push?}
+    Q --> RealTime{Real-time ordered stream?}
+    Q --> Workflow{Multi-step workflow?}
+    Q --> EventD{Event-driven bus?}
+    Decouple --> SQSb[SQS - at-least-once decoupled]
+    Fanout --> SNSb[SNS - pub/sub fan-out]
+    Fanout -->|SNS plus SQS pattern| Both[SNS topic to multiple SQS queues]
+    RealTime --> KDSb[Kinesis Data Streams - ordered replay 7d]
+    Workflow --> SF[Step Functions - orchestrate Lambda]
+    EventD --> EB[EventBridge - serverless event bus]
+    class Decouple,Fanout,RealTime,Workflow,EventD q
+    class SQSb,SNSb,Both,SF,EB ans
+    class KDSb stream
+```
+
+## Study tips
+- Re-draw this diagram on paper - writing beats reading for retention.
+- Map every coloured node to one of the 4 SAA-C03 exam domains.
+- Point at a node and ask: *what fails if this disappears?*
+- Spot the trigger words in the lens - they match real exam language.

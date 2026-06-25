@@ -1,18 +1,52 @@
 # 14: Practice & Exam Prep - Diagrams
 
-> Architecture visuals for Module **14**. Rendered by GitHub's Mermaid support.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
 
-## Reference architecture
+## Architecture map
 ```mermaid
-graph LR
-    Class --> MCQ[10 MCQs]
-    MCQ --> Quiz[Weekly Quiz]
-    Quiz --> Mini[Mini-Mock]
-    Mini --> Full[Full Mock 80%+]
-    Full --> Exam[Book SAA-C03]
+graph TD
+    classDef center fill:#232F3E,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef d1 fill:#DD344C,stroke:#fff,color:#fff,font-weight:bold
+    classDef d2 fill:#EC7211,stroke:#fff,color:#fff,font-weight:bold
+    classDef d3 fill:#1E90FF,stroke:#fff,color:#fff,font-weight:bold
+    classDef d4 fill:#2EA44F,stroke:#fff,color:#fff,font-weight:bold
+    Exam([SAA-C03 - 65Q - 130min - pass 720]) --> D1[Domain 1 - Secure - 30%]
+    Exam --> D2[Domain 2 - Resilient - 26%]
+    Exam --> D3[Domain 3 - High-Performing - 24%]
+    Exam --> D4[Domain 4 - Cost-Optimized - 20%]
+    D1 --> D1s[IAM - KMS - WAF - GuardDuty - VPC SG]
+    D2 --> D2s[Multi-AZ - ASG - SQS buffer - S3 versioning]
+    D3 --> D3s[ALB - Caching - Read Replicas - CloudFront]
+    D4 --> D4s[Spot - Reserved - Lifecycle - Right-size]
+    class Exam center
+    class D1 d1
+    class D2 d2
+    class D3 d3
+    class D4 d4
 ```
 
-## How to use this diagram
-- Rebuild it yourself in the AWS console (see LAB.md).
-- Map each node to a Well-Architected pillar.
-- Ask: what fails if this node dies? (resilience lens)
+## CloudAdhar exam lens - pick the right answer fast
+```mermaid
+flowchart LR
+    classDef start fill:#232F3E,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef step fill:#FF9900,stroke:#232F3E,color:#232F3E
+    classDef gate fill:#C7131F,stroke:#fff,color:#fff
+    classDef win fill:#3F8624,stroke:#fff,color:#fff
+    S([Start each session]) --> Notes[Review module notes]
+    Notes --> MCQ2[10 MCQ per session]
+    MCQ2 --> Weekly[Weekly quiz]
+    Weekly --> Mini2[Mini-mock 20Q timed]
+    Mini2 --> Score{Score 80 percent+?}
+    Score -->|No - review each wrong answer| Notes
+    Score -->|Yes x2 consecutive| Book[Book SAA-C03 - you are ready!]
+    class S start
+    class Notes,MCQ2,Weekly,Mini2 step
+    class Score gate
+    class Book win
+```
+
+## Study tips
+- Re-draw this diagram on paper - writing beats reading for retention.
+- Map every coloured node to one of the 4 SAA-C03 exam domains.
+- Point at a node and ask: *what fails if this disappears?*
+- Spot the trigger words in the lens - they match real exam language.

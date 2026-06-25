@@ -1,17 +1,48 @@
 # 02: Identity & Access Management - Diagrams
 
-> Architecture visuals for Module **02**. Rendered by GitHub's Mermaid support.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
 
-## Reference architecture
+## Architecture map
 ```mermaid
 graph LR
-    EC2[EC2 Instance] -->|assumes| Role[IAM Role]
-    Role -->|trust policy| STS[STS]
-    STS -->|temp creds| S3[(S3 Bucket)]
-    Org[Organizations] -->|SCP ceiling| Acct[Member Account]
+    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E,font-weight:bold
+    classDef security fill:#DD344C,stroke:#fff,color:#fff
+    classDef storage fill:#3F8624,stroke:#fff,color:#fff
+    classDef org fill:#232F3E,stroke:#FF9900,color:#FF9900,font-weight:bold
+    EC2[EC2 Instance] -->|1 AssumeRole| Role[IAM Role]
+    Role -->|2 trust policy| STS[AWS STS]
+    STS -->|3 temp creds| S3[(S3 Bucket)]
+    OrgRoot[Org Root] -->|SCP ceiling| OU[OU]
+    OU --> Acct1[Account A]
+    OU --> Acct2[Account B]
+    class EC2 compute
+    class Role,STS security
+    class S3 storage
+    class OrgRoot,OU,Acct1,Acct2 org
 ```
 
-## How to use this diagram
-- Rebuild it yourself in the AWS console (see LAB.md).
-- Map each node to a Well-Architected pillar.
-- Ask: what fails if this node dies? (resilience lens)
+## CloudAdhar exam lens - pick the right answer fast
+```mermaid
+flowchart TD
+    classDef q fill:#DD344C,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:#3F8624,stroke:#fff,color:#fff
+    classDef deny fill:#C7131F,stroke:#fff,color:#fff
+    Q([Who needs AWS access?]) --> App{App on EC2 or Lambda?}
+    Q --> Deny{Need to block all accounts?}
+    Q --> CrossAcct{Cross-account access?}
+    Q --> Corp{Corporate / AD users?}
+    App --> Role2[IAM Role - no hard-coded keys!]
+    Deny -->|all accounts in OU| SCP[Service Control Policy]
+    CrossAcct --> AsR[Trust policy + AssumeRole]
+    Corp --> IdC[IAM Identity Center / SAML]
+    SCP --> Ceiling[Sets ceiling only - never grants]
+    class App,Deny,CrossAcct,Corp q
+    class Role2,AsR,IdC ans
+    class SCP,Ceiling deny
+```
+
+## Study tips
+- Re-draw this diagram on paper - writing beats reading for retention.
+- Map every coloured node to one of the 4 SAA-C03 exam domains.
+- Point at a node and ask: *what fails if this disappears?*
+- Spot the trigger words in the lens - they match real exam language.

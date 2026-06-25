@@ -1,19 +1,51 @@
 # 03: Compute (EC2, Lambda, Containers) - Diagrams
 
-> Architecture visuals for Module **03**. Rendered by GitHub's Mermaid support.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
 
-## Reference architecture
+## Architecture map
 ```mermaid
 graph TD
-    U[Users] --> ALB[Application Load Balancer]
+    classDef user fill:#232F3E,stroke:#FF9900,color:#FF9900
+    classDef network fill:#8C4FFF,stroke:#fff,color:#fff
+    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E,font-weight:bold
+    classDef database fill:#C7131F,stroke:#fff,color:#fff
+    User([Users]) --> ALB[ALB - Layer 7]
     ALB --> ASG{Auto Scaling Group}
-    ASG --> E1[EC2 AZ-A]
-    ASG --> E2[EC2 AZ-B]
-    E1 --> RDS[(RDS Multi-AZ)]
-    E2 --> RDS
+    ASG --> EC2a[EC2 - AZ-A]
+    ASG --> EC2b[EC2 - AZ-B]
+    EC2a & EC2b --> Aurora[(Aurora Multi-AZ)]
+    Event([Event / API]) --> Lambda[Lambda function]
+    Lambda --> DDB[(DynamoDB)]
+    class User user
+    class ALB network
+    class ASG,EC2a,EC2b,Lambda compute
+    class Aurora,DDB database
 ```
 
-## How to use this diagram
-- Rebuild it yourself in the AWS console (see LAB.md).
-- Map each node to a Well-Architected pillar.
-- Ask: what fails if this node dies? (resilience lens)
+## CloudAdhar exam lens - pick the right answer fast
+```mermaid
+flowchart LR
+    classDef q fill:#FF9900,stroke:#232F3E,color:#232F3E,font-weight:bold
+    classDef ans fill:#3F8624,stroke:#fff,color:#fff
+    classDef spot fill:#8C4FFF,stroke:#fff,color:#fff
+    Q([Compute trigger?]) --> HA{Need HA?}
+    Q --> Cost{Cheapest option?}
+    Q --> Server{No server management?}
+    Q --> Load{Distribute traffic?}
+    HA --> ALBG[ALB + ASG across >=2 AZs]
+    Cost -->|fault-tolerant batch| Spot[Spot - up to 90% off]
+    Cost -->|steady workload| RI[Reserved or Savings Plans]
+    Server -->|event-driven under 15min| Lam[Lambda]
+    Server -->|containers| Fargate[ECS Fargate]
+    Load -->|HTTP/S path routing| ALBH[ALB - L7]
+    Load -->|TCP/UDP static IP| NLB[NLB - L4]
+    class HA,Cost,Server,Load q
+    class ALBG,RI,Lam,Fargate,ALBH,NLB ans
+    class Spot spot
+```
+
+## Study tips
+- Re-draw this diagram on paper - writing beats reading for retention.
+- Map every coloured node to one of the 4 SAA-C03 exam domains.
+- Point at a node and ask: *what fails if this disappears?*
+- Spot the trigger words in the lens - they match real exam language.

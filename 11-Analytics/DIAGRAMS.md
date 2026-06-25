@@ -1,17 +1,51 @@
 # 11: Analytics & AI/ML - Diagrams
 
-> Architecture visuals for Module **11**. Rendered by GitHub's Mermaid support.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
 
-## Reference architecture
+## Architecture map
 ```mermaid
 graph LR
-    S3[(S3 Data Lake)] --> Athena
-    S3 --> Glue --> Redshift[(Redshift)]
-    Stream --> Firehose --> S3
-    S3 --> QS[QuickSight]
+    classDef analytics fill:#8C4FFF,stroke:#fff,color:#fff
+    classDef storage fill:#3F8624,stroke:#fff,color:#fff
+    classDef stream fill:#01A88D,stroke:#fff,color:#fff
+    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E
+    S3Lake[(S3 Data Lake)] --> Athena[Athena - serverless SQL]
+    S3Lake --> Glue[AWS Glue ETL]
+    Glue --> RS[(Redshift OLAP)]
+    Sensors[Real-time sensors] --> KDS2[Kinesis Streams]
+    KDS2 --> KDF2[Kinesis Firehose]
+    KDF2 --> S3Lake
+    RS --> QS[QuickSight - BI dashboards]
+    S3Lake --> EMR[EMR - Spark / Hadoop]
+    class Athena,Glue,EMR,QS,RS analytics
+    class S3Lake storage
+    class KDS2,KDF2 stream
+    class Sensors compute
 ```
 
-## How to use this diagram
-- Rebuild it yourself in the AWS console (see LAB.md).
-- Map each node to a Well-Architected pillar.
-- Ask: what fails if this node dies? (resilience lens)
+## CloudAdhar exam lens - pick the right answer fast
+```mermaid
+flowchart LR
+    classDef q fill:#8C4FFF,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:#3F8624,stroke:#fff,color:#fff
+    classDef stream fill:#01A88D,stroke:#fff,color:#fff
+    Q([Analytics trigger?]) --> AdHoc{Ad-hoc SQL on S3?}
+    Q --> DW{Data warehouse OLAP?}
+    Q --> ETL{Transform or catalog data?}
+    Q --> Viz{BI dashboards?}
+    Q --> RT{Real-time ingest?}
+    AdHoc --> Ath[Athena - pay per query no infra]
+    DW --> Red[Redshift - petabyte-scale OLAP]
+    ETL --> Gl[AWS Glue - serverless ETL + Catalog]
+    Viz --> QSb[QuickSight - serverless BI]
+    RT --> KFH[Kinesis Firehose to S3 or Redshift]
+    class AdHoc,DW,ETL,Viz,RT q
+    class Ath,Red,Gl,QSb ans
+    class KFH stream
+```
+
+## Study tips
+- Re-draw this diagram on paper - writing beats reading for retention.
+- Map every coloured node to one of the 4 SAA-C03 exam domains.
+- Point at a node and ask: *what fails if this disappears?*
+- Spot the trigger words in the lens - they match real exam language.
