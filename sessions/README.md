@@ -7,19 +7,19 @@ Each session: **Concept -> Live Demo (LAB.md) -> Exam patterns -> 10-MCQ mock ->
 
 | # | Date | Theme | Modules | Milestone |
 |---|------|-------|---------|-----------|
-| S1 | 04 Jul | Cloud Foundations + IAM | [01](../01-AWS-Fundamentals/README.md) [02](../02-IAM/README.md) | Quiz 1 + secured account |
-| S2 | 05 Jul | IAM Roles + Organizations | [02](../02-IAM/README.md) [07](../07-Security/README.md) | Lab: Org + SCP + cross-account role |
-| S3 | 11 Jul | VPC Networking End-to-End | [06](../06-Networking/README.md) | Lab: 2-AZ VPC + Project 1 start |
-| S4 | 12 Jul | EC2 + EBS Storage | [03](../03-Compute/README.md) [04](../04-Storage/README.md) | Lab: EC2 + EBS snapshot |
-| S5 | 18 Jul | Auto Scaling + Load Balancing | [03](../03-Compute/README.md) [12](../12-Architecture-Patterns/README.md) | Mini-Mock 1 |
-| S6 | 19 Jul | S3 + EFS/FSx | [04](../04-Storage/README.md) | Project 1 due |
-| S7 | 25 Jul | Databases + Caching | [05](../05-Database/README.md) | Lab: RDS failover + DynamoDB |
-| S8 | 26 Jul | Route 53 + CloudFront + Edge | [06](../06-Networking/README.md) [12](../12-Architecture-Patterns/README.md) | Mini-Mock 2 + Project 2 start |
-| S9 | 01 Aug | Hybrid + DR & Backup | [10](../10-Migration/README.md) [06](../06-Networking/README.md) | Project 3 start |
-| S10 | 02 Aug | Messaging, Events & Serverless | [08](../08-Application-Integration/README.md) [03](../03-Compute/README.md) | Project 2 due |
-| S11 | 08 Aug | Containers + Security | [03](../03-Compute/README.md) [07](../07-Security/README.md) | Project 3 due |
-| S12 | 09 Aug | Analytics, AI/ML & Integration | [11](../11-Analytics/README.md) | Project 4 + Capstone start |
-| S13 | 15 Aug | Observability + Cost + FULL MOCK | [09](../09-Monitoring/README.md) [13](../13-Cost-Optimization/README.md) [14](../14-Practice/README.md) | Full Mock + Project 4/Capstone due |
+| S1 |  | Cloud Foundations + IAM | [01](../01-AWS-Fundamentals/README.md) [02](../02-IAM/README.md) | Quiz 1 + secured account |
+| S2 |  | IAM Roles + Organizations | [02](../02-IAM/README.md) [07](../07-Security/README.md) | Lab: Org + SCP + cross-account role |
+| S3 |  | VPC Networking End-to-End | [06](../06-Networking/README.md) | Lab: 2-AZ VPC + Project 1 start |
+| S4 |  | EC2 + EBS Storage | [03](../03-Compute/README.md) [04](../04-Storage/README.md) | Lab: EC2 + EBS snapshot |
+| S5 |  | Auto Scaling + Load Balancing | [03](../03-Compute/README.md) [12](../12-Architecture-Patterns/README.md) | Mini-Mock 1 |
+| S6 |  | S3 + EFS/FSx | [04](../04-Storage/README.md) | Project 1 due |
+| S7 |  | Databases + Caching | [05](../05-Database/README.md) | Lab: RDS failover + DynamoDB |
+| S8 |  | Route 53 + CloudFront + Edge | [06](../06-Networking/README.md) [12](../12-Architecture-Patterns/README.md) | Mini-Mock 2 + Project 2 start |
+| S9 |  | Hybrid + DR & Backup | [10](../10-Migration/README.md) [06](../06-Networking/README.md) | Project 3 start |
+| S10 |  | Messaging, Events & Serverless | [08](../08-Application-Integration/README.md) [03](../03-Compute/README.md) | Project 2 due |
+| S11 |  | Containers + Security | [03](../03-Compute/README.md) [07](../07-Security/README.md) | Project 3 due |
+| S12 |  | Analytics, AI/ML & Integration | [11](../11-Analytics/README.md) | Project 4 + Capstone start |
+| S13 |  | Observability + Cost + FULL MOCK | [09](../09-Monitoring/README.md) [13](../13-Cost-Optimization/README.md) [14](../14-Practice/README.md) | Full Mock + Project 4/Capstone due |
 
 **Total = 12 x 3h + 1 x 4h = 40 hours.**
 

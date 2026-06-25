@@ -1,13 +1,13 @@
 # 05: Databases (RDS, Aurora, DynamoDB) - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef database fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef cache fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef compute fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef database fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef cache fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     App[App Tier] --> Primary[(RDS Primary - AZ-A)]
     Primary -->|sync replication| Standby[(RDS Standby - AZ-B)]
     Primary -->|async replication| RR[(Read Replica)]
@@ -17,15 +17,15 @@ graph TD
     class App,App2,App3 compute
     class Primary,Standby,RR,DDB,RS database
     class DAX cache
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef fast fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef q fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef ans fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef fast fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     Q([Database trigger?]) --> Relational{Relational SQL?}
     Q --> NoSQL{Key-value / NoSQL?}
     Q --> OLAP{Analytics warehouse?}
@@ -41,7 +41,7 @@ flowchart LR
     class Relational,NoSQL,OLAP,ReadH,Micro q
     class Aurora2,RDS2,DDB2,RS2,RR2 ans
     class EC,DAX2 fast
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## Study tips

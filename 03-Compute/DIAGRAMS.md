@@ -1,14 +1,14 @@
 # 03: Compute (EC2, Lambda, Containers) - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef user fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef network fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef database fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef user fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef network fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef compute fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef database fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     User([Users]) --> ALB[ALB - Layer 7]
     ALB --> ASG{Auto Scaling Group}
     ASG --> EC2a[EC2 - AZ-A]
@@ -20,15 +20,15 @@ graph TD
     class ALB network
     class ASG,EC2a,EC2b,Lambda compute
     class Aurora,DDB database
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef spot fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef q fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef ans fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef spot fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     Q([Compute trigger?]) --> HA{Need HA?}
     Q --> Cost{Cheapest option?}
     Q --> Server{No server management?}
@@ -43,7 +43,7 @@ flowchart LR
     class HA,Cost,Server,Load q
     class ALBG,RI,Lam,Fargate,ALBH,NLB ans
     class Spot spot
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## Study tips

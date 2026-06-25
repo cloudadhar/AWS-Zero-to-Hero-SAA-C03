@@ -1,14 +1,14 @@
 # 01: AWS Fundamentals - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef user fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef network fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef user fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef network fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef compute fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef storage fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     User([Browser / Mobile]) --> R53[Route 53 DNS]
     R53 --> CF[CloudFront Edge PoP]
     CF --> ALB[Application Load Balancer]
@@ -19,14 +19,14 @@ graph TD
     class R53,CF,ALB network
     class EC2a,EC2b compute
     class S3 storage
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef q fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef ans fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     Q([Spot the keyword]) --> HA{HA / availability?}
     Q --> SRM{Who is responsible?}
     Q --> Cost{Lowest cost?}
@@ -38,7 +38,7 @@ flowchart LR
     Globe --> CDN[CloudFront + R53 Latency]
     class HA,SRM,Cost,Globe q
     class AZ,You,AWSr,FT,CDN ans
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## Study tips

@@ -1,14 +1,14 @@
 # 09: Monitoring & Observability - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef monitoring fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef security fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef monitoring fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef compute fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef storage fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef security fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     EC2[EC2 / App] -->|metrics| CW[CloudWatch Metrics]
     CW --> Alarm[CloudWatch Alarm]
     Alarm -->|notify| SNS2[SNS Alert]
@@ -21,14 +21,14 @@ graph TD
     class CT,Config,Rules security
     class EC2,Lambda,ASG compute
     class S3logs,SNS2 storage
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef q fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef ans fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     Q([Observability trigger?]) --> Metric{Performance metrics / alerts?}
     Q --> Audit{Who called which API?}
     Q --> Trace{Trace a slow request?}
@@ -41,7 +41,7 @@ flowchart LR
     CostA --> Bud[AWS Budgets + Cost Explorer]
     class Metric,Audit,Trace,Comply,CostA q
     class CWm,CTb,XRb,Cfg,Bud ans
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## Study tips

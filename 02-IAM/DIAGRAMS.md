@@ -1,14 +1,14 @@
 # 02: Identity & Access Management - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
 
 ## Architecture map
 ```mermaid
 graph LR
-    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef security fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef org fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef compute fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef security fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef storage fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef org fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     EC2[EC2 Instance] -->|1 AssumeRole| Role[IAM Role]
     Role -->|2 trust policy| STS[AWS STS]
     STS -->|3 temp creds| S3[(S3 Bucket)]
@@ -19,15 +19,15 @@ graph LR
     class Role,STS security
     class S3 storage
     class OrgRoot,OU,Acct1,Acct2 org
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart TD
-    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef deny fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef q fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef ans fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef deny fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     Q([Who needs AWS access?]) --> App{App on EC2 or Lambda?}
     Q --> Deny{Need to block all accounts?}
     Q --> CrossAcct{Cross-account access?}
@@ -40,7 +40,7 @@ flowchart TD
     class App,Deny,CrossAcct,Corp q
     class Role2,AsR,IdC ans
     class SCP,Ceiling deny
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## Study tips

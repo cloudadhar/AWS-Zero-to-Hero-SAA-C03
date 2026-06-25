@@ -1,13 +1,13 @@
 # 07: Security & Encryption - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef security fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef compute fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef security fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef storage fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     Data[Plaintext Data] -->|encrypted by| DataKey[Data Key]
     DataKey -->|envelope-encrypted by| CMK[KMS CMK]
     CMK --> KMS[AWS KMS]
@@ -19,15 +19,15 @@ graph TD
     class CMK,KMS,SM,GD,Macie,WAF,CloudTrail security
     class Data,DataKey,EC2,CF2 compute
     class RDS,S3Data storage
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef kms fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef q fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef ans fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef kms fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     Q([Security keyword?]) --> Encrypt{Encrypt data at rest?}
     Q --> Creds{Manage secrets / creds?}
     Q --> Threat{Detect threats / anomalies?}
@@ -43,7 +43,7 @@ flowchart LR
     class Encrypt,Creds,Threat,PII,WebA q
     class SSE,SecMgr,ParamStore,GD2,Mac,WAF2 ans
     class CMK2 kms
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## Study tips

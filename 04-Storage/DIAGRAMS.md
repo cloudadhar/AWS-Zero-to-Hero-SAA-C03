@@ -1,13 +1,13 @@
 # 04: Storage (S3, EBS, EFS, FSx) - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef archive fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef compute fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef storage fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef archive fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     App[Application] --> S3std[(S3 Standard)]
     S3std -->|Lifecycle 30d| S3ia[(S3 Standard-IA)]
     S3ia -->|Lifecycle 90d| GDA[(Glacier Deep Archive)]
@@ -17,15 +17,15 @@ graph TD
     class App,EC2,Fleet,Win compute
     class S3std,S3ia,EBS,EFS,FSx storage
     class GDA archive
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef cold fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef q fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef ans fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef cold fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     Q([Storage trigger?]) --> Shared{Shared filesystem?}
     Q --> Block{Block storage?}
     Q --> Object{Object store / unlimited?}
@@ -39,7 +39,7 @@ flowchart LR
     class Shared,Block,Object,Archive q
     class EFS2,FSx2,EBS2,S3b ans
     class IS,GDA2 cold
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## Study tips

@@ -1,14 +1,14 @@
 # 13: Cost Optimization & FinOps - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef monitoring fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef savings fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef monitoring fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef compute fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef storage fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef savings fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     CostData[AWS Spend] --> CE[Cost Explorer]
     CE --> Budget[AWS Budgets]
     Budget --> SNSa[SNS alert at threshold]
@@ -22,15 +22,15 @@ graph TD
     class EC2fleet,Lambda4 compute
     class S3all,IA2,GDA3 storage
     class RI2,Bill,SNSa,LCpol savings
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef spot fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef q fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef ans fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef spot fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     Q([Cost trigger?]) --> Steady{Steady predictable EC2?}
     Q --> Batch{Fault-tolerant batch?}
     Q --> LowAcc{Infrequently accessed data?}
@@ -45,7 +45,7 @@ flowchart LR
     class Steady,Batch,LowAcc,Idle,Analyse q
     class RI3,SP,IA3,Srvless,CEb ans
     class Spotb spot
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## Study tips

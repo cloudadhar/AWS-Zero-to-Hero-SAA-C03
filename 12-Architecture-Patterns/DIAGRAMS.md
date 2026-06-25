@@ -1,15 +1,15 @@
 # 12: Architecture Patterns - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef user fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef network fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef database fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef user fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef network fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef compute fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef database fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef storage fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     User([Users]) --> R53c[Route 53]
     R53c --> CF3[CloudFront CDN]
     CF3 --> S3web[(S3 Static Site)]
@@ -22,15 +22,15 @@ graph TD
     class Lambda3 compute
     class S3web storage
     class DDB3,Aur database
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef dr fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef q fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef ans fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
+    classDef dr fill:transparent,stroke:#ffffff,color:#ffffff,font-weight:bold
     Q([Architecture trigger?]) --> Spike{Handle traffic spikes?}
     Q --> DR{Disaster recovery?}
     Q --> Edge{Serve global static content?}
@@ -45,7 +45,7 @@ flowchart LR
     class Spike,DR,Edge,Micro q
     class SQSc,ASGc,Static,SQSd ans
     class PS,WS,MM dr
-    linkStyle default stroke:#FF9900
+    linkStyle default stroke:#ffffff
 ```
 
 ## Study tips
