@@ -1,7 +1,5 @@
 # 04: Storage (S3, EBS, EFS, FSx) - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
-
 ## Architecture map
 ```mermaid
 graph TD

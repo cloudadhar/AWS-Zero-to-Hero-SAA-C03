@@ -1,7 +1,5 @@
 # 08: Application Integration & Serverless - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). White border theme - clean on any background.
-
 ## Architecture map
 ```mermaid
 graph LR
