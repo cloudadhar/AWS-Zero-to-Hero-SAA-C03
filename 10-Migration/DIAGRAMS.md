@@ -5,11 +5,11 @@
 ## Architecture map
 ```mermaid
 graph LR
-    classDef onprem fill:#232F3E,stroke:#FF9900,color:#FF9900
-    classDef network fill:#8C4FFF,stroke:#fff,color:#fff
-    classDef storage fill:#3F8624,stroke:#fff,color:#fff
-    classDef database fill:#C7131F,stroke:#fff,color:#fff
-    classDef migration fill:#246EE0,stroke:#fff,color:#fff
+    classDef onprem fill:transparent,stroke:#FF9900,color:#FF9900
+    classDef network fill:transparent,stroke:#fff,color:#fff
+    classDef storage fill:transparent,stroke:#fff,color:#fff
+    classDef database fill:transparent,stroke:#fff,color:#fff
+    classDef migration fill:transparent,stroke:#fff,color:#fff
     DC[On-Premises DC] -->|DataSync - online| S3[(S3 Data Lake)]
     DC -->|Snowball Edge - offline TB-PB| S3
     DC -->|Direct Connect 1 or 10 Gbps| VPC[AWS VPC]
@@ -26,9 +26,9 @@ graph LR
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart TD
-    classDef q fill:#246EE0,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:#3F8624,stroke:#fff,color:#fff
-    classDef offline fill:#232F3E,stroke:#FF9900,color:#FF9900
+    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:transparent,stroke:#fff,color:#fff
+    classDef offline fill:transparent,stroke:#FF9900,color:#FF9900
     Q([Migration trigger?]) --> DataM{Move data to S3?}
     Q --> DBM{Migrate database?}
     Q --> Hybrid{Permanent hybrid link?}

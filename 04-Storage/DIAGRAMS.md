@@ -5,9 +5,9 @@
 ## Architecture map
 ```mermaid
 graph TD
-    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E
-    classDef storage fill:#3F8624,stroke:#fff,color:#fff
-    classDef archive fill:#246EE0,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
+    classDef storage fill:transparent,stroke:#fff,color:#fff
+    classDef archive fill:transparent,stroke:#fff,color:#fff
     App[Application] --> S3std[(S3 Standard)]
     S3std -->|Lifecycle 30d| S3ia[(S3 Standard-IA)]
     S3ia -->|Lifecycle 90d| GDA[(Glacier Deep Archive)]
@@ -22,9 +22,9 @@ graph TD
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:#3F8624,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:#FF9900,stroke:#232F3E,color:#232F3E
-    classDef cold fill:#246EE0,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:transparent,stroke:#232F3E,color:#232F3E
+    classDef cold fill:transparent,stroke:#fff,color:#fff
     Q([Storage trigger?]) --> Shared{Shared filesystem?}
     Q --> Block{Block storage?}
     Q --> Object{Object store / unlimited?}

@@ -5,10 +5,10 @@
 ## Architecture map
 ```mermaid
 graph TD
-    classDef user fill:#232F3E,stroke:#FF9900,color:#FF9900
-    classDef network fill:#8C4FFF,stroke:#fff,color:#fff
-    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E,font-weight:bold
-    classDef database fill:#C7131F,stroke:#fff,color:#fff
+    classDef user fill:transparent,stroke:#FF9900,color:#FF9900
+    classDef network fill:transparent,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E,font-weight:bold
+    classDef database fill:transparent,stroke:#fff,color:#fff
     User([Users]) --> ALB[ALB - Layer 7]
     ALB --> ASG{Auto Scaling Group}
     ASG --> EC2a[EC2 - AZ-A]
@@ -25,9 +25,9 @@ graph TD
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:#FF9900,stroke:#232F3E,color:#232F3E,font-weight:bold
-    classDef ans fill:#3F8624,stroke:#fff,color:#fff
-    classDef spot fill:#8C4FFF,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#232F3E,color:#232F3E,font-weight:bold
+    classDef ans fill:transparent,stroke:#fff,color:#fff
+    classDef spot fill:transparent,stroke:#fff,color:#fff
     Q([Compute trigger?]) --> HA{Need HA?}
     Q --> Cost{Cheapest option?}
     Q --> Server{No server management?}

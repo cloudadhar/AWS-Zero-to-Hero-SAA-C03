@@ -5,9 +5,9 @@
 ## Architecture map
 ```mermaid
 graph TD
-    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E
-    classDef security fill:#DD344C,stroke:#fff,color:#fff
-    classDef storage fill:#3F8624,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
+    classDef security fill:transparent,stroke:#fff,color:#fff
+    classDef storage fill:transparent,stroke:#fff,color:#fff
     Data[Plaintext Data] -->|encrypted by| DataKey[Data Key]
     DataKey -->|envelope-encrypted by| CMK[KMS CMK]
     CMK --> KMS[AWS KMS]
@@ -24,9 +24,9 @@ graph TD
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:#DD344C,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:#3F8624,stroke:#fff,color:#fff
-    classDef kms fill:#8C4FFF,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:transparent,stroke:#fff,color:#fff
+    classDef kms fill:transparent,stroke:#fff,color:#fff
     Q([Security keyword?]) --> Encrypt{Encrypt data at rest?}
     Q --> Creds{Manage secrets / creds?}
     Q --> Threat{Detect threats / anomalies?}

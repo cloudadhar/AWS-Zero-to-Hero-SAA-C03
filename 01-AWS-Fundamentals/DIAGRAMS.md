@@ -5,10 +5,10 @@
 ## Architecture map
 ```mermaid
 graph TD
-    classDef user fill:#232F3E,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef network fill:#8C4FFF,stroke:#fff,color:#fff
-    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E,font-weight:bold
-    classDef storage fill:#3F8624,stroke:#fff,color:#fff
+    classDef user fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef network fill:transparent,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E,font-weight:bold
+    classDef storage fill:transparent,stroke:#fff,color:#fff
     User([Browser / Mobile]) --> R53[Route 53 DNS]
     R53 --> CF[CloudFront Edge PoP]
     CF --> ALB[Application Load Balancer]
@@ -24,8 +24,8 @@ graph TD
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:#FF9900,stroke:#232F3E,color:#232F3E,font-weight:bold
-    classDef ans fill:#3F8624,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#232F3E,color:#232F3E,font-weight:bold
+    classDef ans fill:transparent,stroke:#fff,color:#fff
     Q([Spot the keyword]) --> HA{HA / availability?}
     Q --> SRM{Who is responsible?}
     Q --> Cost{Lowest cost?}

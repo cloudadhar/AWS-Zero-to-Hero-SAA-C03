@@ -5,9 +5,9 @@
 ## Architecture map
 ```mermaid
 graph TD
-    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E
-    classDef database fill:#C7131F,stroke:#fff,color:#fff
-    classDef cache fill:#01A88D,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
+    classDef database fill:transparent,stroke:#fff,color:#fff
+    classDef cache fill:transparent,stroke:#fff,color:#fff
     App[App Tier] --> Primary[(RDS Primary - AZ-A)]
     Primary -->|sync replication| Standby[(RDS Standby - AZ-B)]
     Primary -->|async replication| RR[(Read Replica)]
@@ -22,9 +22,9 @@ graph TD
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:#C7131F,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:#3F8624,stroke:#fff,color:#fff
-    classDef fast fill:#01A88D,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:transparent,stroke:#fff,color:#fff
+    classDef fast fill:transparent,stroke:#fff,color:#fff
     Q([Database trigger?]) --> Relational{Relational SQL?}
     Q --> NoSQL{Key-value / NoSQL?}
     Q --> OLAP{Analytics warehouse?}

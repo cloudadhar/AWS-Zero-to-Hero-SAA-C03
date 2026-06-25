@@ -5,10 +5,10 @@
 ## Architecture map
 ```mermaid
 graph TD
-    classDef monitoring fill:#E7157B,stroke:#fff,color:#fff
-    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E
-    classDef storage fill:#3F8624,stroke:#fff,color:#fff
-    classDef savings fill:#01A88D,stroke:#fff,color:#fff
+    classDef monitoring fill:transparent,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
+    classDef storage fill:transparent,stroke:#fff,color:#fff
+    classDef savings fill:transparent,stroke:#fff,color:#fff
     CostData[AWS Spend] --> CE[Cost Explorer]
     CE --> Budget[AWS Budgets]
     Budget --> SNSa[SNS alert at threshold]
@@ -27,9 +27,9 @@ graph TD
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:#01A88D,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:#3F8624,stroke:#fff,color:#fff
-    classDef spot fill:#FF9900,stroke:#232F3E,color:#232F3E,font-weight:bold
+    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:transparent,stroke:#fff,color:#fff
+    classDef spot fill:transparent,stroke:#232F3E,color:#232F3E,font-weight:bold
     Q([Cost trigger?]) --> Steady{Steady predictable EC2?}
     Q --> Batch{Fault-tolerant batch?}
     Q --> LowAcc{Infrequently accessed data?}

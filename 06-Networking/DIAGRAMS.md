@@ -5,10 +5,10 @@
 ## Architecture map
 ```mermaid
 graph TD
-    classDef user fill:#232F3E,stroke:#FF9900,color:#FF9900
-    classDef network fill:#8C4FFF,stroke:#fff,color:#fff
-    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E
-    classDef storage fill:#3F8624,stroke:#fff,color:#fff
+    classDef user fill:transparent,stroke:#FF9900,color:#FF9900
+    classDef network fill:transparent,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
+    classDef storage fill:transparent,stroke:#fff,color:#fff
     Internet([Internet]) --> IGW[Internet Gateway]
     IGW --> PubSubnet[Public Subnet]
     PubSubnet --> NAT[NAT Gateway]
@@ -28,9 +28,9 @@ graph TD
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:#8C4FFF,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:#3F8624,stroke:#fff,color:#fff
-    classDef wrong fill:#C7131F,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:transparent,stroke:#fff,color:#fff
+    classDef wrong fill:transparent,stroke:#fff,color:#fff
     Q([Networking trigger?]) --> Outbound{Private EC2 needs outbound?}
     Q --> VPCcon{VPC to VPC connect?}
     Q --> Hub{Many VPCs plus on-prem?}

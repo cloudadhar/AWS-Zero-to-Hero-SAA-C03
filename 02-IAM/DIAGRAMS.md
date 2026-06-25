@@ -5,10 +5,10 @@
 ## Architecture map
 ```mermaid
 graph LR
-    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E,font-weight:bold
-    classDef security fill:#DD344C,stroke:#fff,color:#fff
-    classDef storage fill:#3F8624,stroke:#fff,color:#fff
-    classDef org fill:#232F3E,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E,font-weight:bold
+    classDef security fill:transparent,stroke:#fff,color:#fff
+    classDef storage fill:transparent,stroke:#fff,color:#fff
+    classDef org fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     EC2[EC2 Instance] -->|1 AssumeRole| Role[IAM Role]
     Role -->|2 trust policy| STS[AWS STS]
     STS -->|3 temp creds| S3[(S3 Bucket)]
@@ -24,9 +24,9 @@ graph LR
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart TD
-    classDef q fill:#DD344C,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:#3F8624,stroke:#fff,color:#fff
-    classDef deny fill:#C7131F,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:transparent,stroke:#fff,color:#fff
+    classDef deny fill:transparent,stroke:#fff,color:#fff
     Q([Who needs AWS access?]) --> App{App on EC2 or Lambda?}
     Q --> Deny{Need to block all accounts?}
     Q --> CrossAcct{Cross-account access?}

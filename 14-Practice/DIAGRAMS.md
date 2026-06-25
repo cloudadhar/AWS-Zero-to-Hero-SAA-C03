@@ -5,11 +5,11 @@
 ## Architecture map
 ```mermaid
 graph TD
-    classDef center fill:#232F3E,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef d1 fill:#DD344C,stroke:#fff,color:#fff,font-weight:bold
-    classDef d2 fill:#EC7211,stroke:#fff,color:#fff,font-weight:bold
-    classDef d3 fill:#1E90FF,stroke:#fff,color:#fff,font-weight:bold
-    classDef d4 fill:#2EA44F,stroke:#fff,color:#fff,font-weight:bold
+    classDef center fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef d1 fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef d2 fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef d3 fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef d4 fill:transparent,stroke:#fff,color:#fff,font-weight:bold
     Exam([SAA-C03 - 65Q - 130min - pass 720]) --> D1[Domain 1 - Secure - 30%]
     Exam --> D2[Domain 2 - Resilient - 26%]
     Exam --> D3[Domain 3 - High-Performing - 24%]
@@ -28,10 +28,10 @@ graph TD
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef start fill:#232F3E,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef step fill:#FF9900,stroke:#232F3E,color:#232F3E
-    classDef gate fill:#C7131F,stroke:#fff,color:#fff
-    classDef win fill:#3F8624,stroke:#fff,color:#fff
+    classDef start fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef step fill:transparent,stroke:#232F3E,color:#232F3E
+    classDef gate fill:transparent,stroke:#fff,color:#fff
+    classDef win fill:transparent,stroke:#fff,color:#fff
     S([Start each session]) --> Notes[Review module notes]
     Notes --> MCQ2[10 MCQ per session]
     MCQ2 --> Weekly[Weekly quiz]

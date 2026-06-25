@@ -5,11 +5,11 @@
 ## Architecture map
 ```mermaid
 graph TD
-    classDef user fill:#232F3E,stroke:#FF9900,color:#FF9900
-    classDef network fill:#8C4FFF,stroke:#fff,color:#fff
-    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E
-    classDef database fill:#C7131F,stroke:#fff,color:#fff
-    classDef storage fill:#3F8624,stroke:#fff,color:#fff
+    classDef user fill:transparent,stroke:#FF9900,color:#FF9900
+    classDef network fill:transparent,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
+    classDef database fill:transparent,stroke:#fff,color:#fff
+    classDef storage fill:transparent,stroke:#fff,color:#fff
     User([Users]) --> R53c[Route 53]
     R53c --> CF3[CloudFront CDN]
     CF3 --> S3web[(S3 Static Site)]
@@ -27,9 +27,9 @@ graph TD
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:#FF9900,stroke:#232F3E,color:#232F3E,font-weight:bold
-    classDef ans fill:#3F8624,stroke:#fff,color:#fff
-    classDef dr fill:#8C4FFF,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#232F3E,color:#232F3E,font-weight:bold
+    classDef ans fill:transparent,stroke:#fff,color:#fff
+    classDef dr fill:transparent,stroke:#fff,color:#fff
     Q([Architecture trigger?]) --> Spike{Handle traffic spikes?}
     Q --> DR{Disaster recovery?}
     Q --> Edge{Serve global static content?}

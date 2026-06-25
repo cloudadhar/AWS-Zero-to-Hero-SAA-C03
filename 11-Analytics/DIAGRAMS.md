@@ -5,10 +5,10 @@
 ## Architecture map
 ```mermaid
 graph LR
-    classDef analytics fill:#8C4FFF,stroke:#fff,color:#fff
-    classDef storage fill:#3F8624,stroke:#fff,color:#fff
-    classDef stream fill:#01A88D,stroke:#fff,color:#fff
-    classDef compute fill:#FF9900,stroke:#232F3E,color:#232F3E
+    classDef analytics fill:transparent,stroke:#fff,color:#fff
+    classDef storage fill:transparent,stroke:#fff,color:#fff
+    classDef stream fill:transparent,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
     S3Lake[(S3 Data Lake)] --> Athena[Athena - serverless SQL]
     S3Lake --> Glue[AWS Glue ETL]
     Glue --> RS[(Redshift OLAP)]
@@ -26,9 +26,9 @@ graph LR
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:#8C4FFF,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:#3F8624,stroke:#fff,color:#fff
-    classDef stream fill:#01A88D,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef ans fill:transparent,stroke:#fff,color:#fff
+    classDef stream fill:transparent,stroke:#fff,color:#fff
     Q([Analytics trigger?]) --> AdHoc{Ad-hoc SQL on S3?}
     Q --> DW{Data warehouse OLAP?}
     Q --> ETL{Transform or catalog data?}
