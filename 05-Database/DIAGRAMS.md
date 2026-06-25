@@ -1,13 +1,13 @@
 # 05: Databases (RDS, Aurora, DynamoDB) - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
-    classDef database fill:transparent,stroke:#fff,color:#fff
-    classDef cache fill:transparent,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef database fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef cache fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     App[App Tier] --> Primary[(RDS Primary - AZ-A)]
     Primary -->|sync replication| Standby[(RDS Standby - AZ-B)]
     Primary -->|async replication| RR[(Read Replica)]
@@ -17,14 +17,15 @@ graph TD
     class App,App2,App3 compute
     class Primary,Standby,RR,DDB,RS database
     class DAX cache
+    linkStyle default stroke:#FF9900
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:transparent,stroke:#fff,color:#fff
-    classDef fast fill:transparent,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef fast fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     Q([Database trigger?]) --> Relational{Relational SQL?}
     Q --> NoSQL{Key-value / NoSQL?}
     Q --> OLAP{Analytics warehouse?}
@@ -40,6 +41,7 @@ flowchart LR
     class Relational,NoSQL,OLAP,ReadH,Micro q
     class Aurora2,RDS2,DDB2,RS2,RR2 ans
     class EC,DAX2 fast
+    linkStyle default stroke:#FF9900
 ```
 
 ## Study tips

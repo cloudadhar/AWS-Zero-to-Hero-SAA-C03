@@ -1,13 +1,13 @@
 # 07: Security & Encryption - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
-    classDef security fill:transparent,stroke:#fff,color:#fff
-    classDef storage fill:transparent,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef security fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     Data[Plaintext Data] -->|encrypted by| DataKey[Data Key]
     DataKey -->|envelope-encrypted by| CMK[KMS CMK]
     CMK --> KMS[AWS KMS]
@@ -19,14 +19,15 @@ graph TD
     class CMK,KMS,SM,GD,Macie,WAF,CloudTrail security
     class Data,DataKey,EC2,CF2 compute
     class RDS,S3Data storage
+    linkStyle default stroke:#FF9900
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:transparent,stroke:#fff,color:#fff
-    classDef kms fill:transparent,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef kms fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     Q([Security keyword?]) --> Encrypt{Encrypt data at rest?}
     Q --> Creds{Manage secrets / creds?}
     Q --> Threat{Detect threats / anomalies?}
@@ -42,6 +43,7 @@ flowchart LR
     class Encrypt,Creds,Threat,PII,WebA q
     class SSE,SecMgr,ParamStore,GD2,Mac,WAF2 ans
     class CMK2 kms
+    linkStyle default stroke:#FF9900
 ```
 
 ## Study tips

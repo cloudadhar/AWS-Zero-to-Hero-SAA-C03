@@ -1,15 +1,15 @@
 # 10: Migration, Transfer & Hybrid - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
 
 ## Architecture map
 ```mermaid
 graph LR
-    classDef onprem fill:transparent,stroke:#FF9900,color:#FF9900
-    classDef network fill:transparent,stroke:#fff,color:#fff
-    classDef storage fill:transparent,stroke:#fff,color:#fff
-    classDef database fill:transparent,stroke:#fff,color:#fff
-    classDef migration fill:transparent,stroke:#fff,color:#fff
+    classDef onprem fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef network fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef database fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef migration fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     DC[On-Premises DC] -->|DataSync - online| S3[(S3 Data Lake)]
     DC -->|Snowball Edge - offline TB-PB| S3
     DC -->|Direct Connect 1 or 10 Gbps| VPC[AWS VPC]
@@ -21,14 +21,15 @@ graph LR
     class S3 storage
     class OldDB,AuroraNew database
     class EC2fleet migration
+    linkStyle default stroke:#FF9900
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart TD
-    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:transparent,stroke:#fff,color:#fff
-    classDef offline fill:transparent,stroke:#FF9900,color:#FF9900
+    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef offline fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     Q([Migration trigger?]) --> DataM{Move data to S3?}
     Q --> DBM{Migrate database?}
     Q --> Hybrid{Permanent hybrid link?}
@@ -43,6 +44,7 @@ flowchart TD
     class DataM,DBM,Hybrid,Lift q
     class DS,DMS2,SCT2,DX,VPN2,MGN ans
     class Snow offline
+    linkStyle default stroke:#FF9900
 ```
 
 ## Study tips

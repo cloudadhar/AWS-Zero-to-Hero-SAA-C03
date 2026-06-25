@@ -1,13 +1,13 @@
 # 04: Storage (S3, EBS, EFS, FSx) - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
-    classDef storage fill:transparent,stroke:#fff,color:#fff
-    classDef archive fill:transparent,stroke:#fff,color:#fff
+    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef archive fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     App[Application] --> S3std[(S3 Standard)]
     S3std -->|Lifecycle 30d| S3ia[(S3 Standard-IA)]
     S3ia -->|Lifecycle 90d| GDA[(Glacier Deep Archive)]
@@ -17,14 +17,15 @@ graph TD
     class App,EC2,Fleet,Win compute
     class S3std,S3ia,EBS,EFS,FSx storage
     class GDA archive
+    linkStyle default stroke:#FF9900
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:transparent,stroke:#232F3E,color:#232F3E
-    classDef cold fill:transparent,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef cold fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     Q([Storage trigger?]) --> Shared{Shared filesystem?}
     Q --> Block{Block storage?}
     Q --> Object{Object store / unlimited?}
@@ -38,6 +39,7 @@ flowchart LR
     class Shared,Block,Object,Archive q
     class EFS2,FSx2,EBS2,S3b ans
     class IS,GDA2 cold
+    linkStyle default stroke:#FF9900
 ```
 
 ## Study tips

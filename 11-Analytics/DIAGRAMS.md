@@ -1,14 +1,14 @@
 # 11: Analytics & AI/ML - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
 
 ## Architecture map
 ```mermaid
 graph LR
-    classDef analytics fill:transparent,stroke:#fff,color:#fff
-    classDef storage fill:transparent,stroke:#fff,color:#fff
-    classDef stream fill:transparent,stroke:#fff,color:#fff
-    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
+    classDef analytics fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef stream fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     S3Lake[(S3 Data Lake)] --> Athena[Athena - serverless SQL]
     S3Lake --> Glue[AWS Glue ETL]
     Glue --> RS[(Redshift OLAP)]
@@ -21,14 +21,15 @@ graph LR
     class S3Lake storage
     class KDS2,KDF2 stream
     class Sensors compute
+    linkStyle default stroke:#FF9900
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:transparent,stroke:#fff,color:#fff
-    classDef stream fill:transparent,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef stream fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     Q([Analytics trigger?]) --> AdHoc{Ad-hoc SQL on S3?}
     Q --> DW{Data warehouse OLAP?}
     Q --> ETL{Transform or catalog data?}
@@ -42,6 +43,7 @@ flowchart LR
     class AdHoc,DW,ETL,Viz,RT q
     class Ath,Red,Gl,QSb ans
     class KFH stream
+    linkStyle default stroke:#FF9900
 ```
 
 ## Study tips

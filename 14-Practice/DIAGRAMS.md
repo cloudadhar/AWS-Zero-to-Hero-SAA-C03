@@ -1,15 +1,15 @@
 # 14: Practice & Exam Prep - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
 
 ## Architecture map
 ```mermaid
 graph TD
     classDef center fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef d1 fill:transparent,stroke:#fff,color:#fff,font-weight:bold
-    classDef d2 fill:transparent,stroke:#fff,color:#fff,font-weight:bold
-    classDef d3 fill:transparent,stroke:#fff,color:#fff,font-weight:bold
-    classDef d4 fill:transparent,stroke:#fff,color:#fff,font-weight:bold
+    classDef d1 fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef d2 fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef d3 fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef d4 fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     Exam([SAA-C03 - 65Q - 130min - pass 720]) --> D1[Domain 1 - Secure - 30%]
     Exam --> D2[Domain 2 - Resilient - 26%]
     Exam --> D3[Domain 3 - High-Performing - 24%]
@@ -23,15 +23,16 @@ graph TD
     class D2 d2
     class D3 d3
     class D4 d4
+    linkStyle default stroke:#FF9900
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
     classDef start fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
-    classDef step fill:transparent,stroke:#232F3E,color:#232F3E
-    classDef gate fill:transparent,stroke:#fff,color:#fff
-    classDef win fill:transparent,stroke:#fff,color:#fff
+    classDef step fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef gate fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef win fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     S([Start each session]) --> Notes[Review module notes]
     Notes --> MCQ2[10 MCQ per session]
     MCQ2 --> Weekly[Weekly quiz]
@@ -43,6 +44,7 @@ flowchart LR
     class Notes,MCQ2,Weekly,Mini2 step
     class Score gate
     class Book win
+    linkStyle default stroke:#FF9900
 ```
 
 ## Study tips

@@ -1,14 +1,14 @@
 # 03: Compute (EC2, Lambda, Containers) - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef user fill:transparent,stroke:#FF9900,color:#FF9900
-    classDef network fill:transparent,stroke:#fff,color:#fff
-    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E,font-weight:bold
-    classDef database fill:transparent,stroke:#fff,color:#fff
+    classDef user fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef network fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef database fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     User([Users]) --> ALB[ALB - Layer 7]
     ALB --> ASG{Auto Scaling Group}
     ASG --> EC2a[EC2 - AZ-A]
@@ -20,14 +20,15 @@ graph TD
     class ALB network
     class ASG,EC2a,EC2b,Lambda compute
     class Aurora,DDB database
+    linkStyle default stroke:#FF9900
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#232F3E,color:#232F3E,font-weight:bold
-    classDef ans fill:transparent,stroke:#fff,color:#fff
-    classDef spot fill:transparent,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef spot fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     Q([Compute trigger?]) --> HA{Need HA?}
     Q --> Cost{Cheapest option?}
     Q --> Server{No server management?}
@@ -42,6 +43,7 @@ flowchart LR
     class HA,Cost,Server,Load q
     class ALBG,RI,Lam,Fargate,ALBH,NLB ans
     class Spot spot
+    linkStyle default stroke:#FF9900
 ```
 
 ## Study tips

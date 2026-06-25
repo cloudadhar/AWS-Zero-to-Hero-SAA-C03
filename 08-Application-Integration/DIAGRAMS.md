@@ -1,14 +1,14 @@
 # 08: Application Integration & Serverless - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
 
 ## Architecture map
 ```mermaid
 graph LR
-    classDef integration fill:transparent,stroke:#fff,color:#fff
-    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
-    classDef storage fill:transparent,stroke:#fff,color:#fff
-    classDef stream fill:transparent,stroke:#fff,color:#fff
+    classDef integration fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef stream fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     WebApp[Web App] --> SQS[(SQS Queue)]
     SQS --> Worker[Lambda Worker]
     Worker --> DDB[(DynamoDB)]
@@ -23,14 +23,15 @@ graph LR
     class KDS,KDF stream
     class Worker,Lambda2 compute
     class DDB,S3 storage
+    linkStyle default stroke:#FF9900
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart TD
-    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:transparent,stroke:#fff,color:#fff
-    classDef stream fill:transparent,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef stream fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     Q([Integration trigger?]) --> Decouple{Decouple and buffer?}
     Q --> Fanout{One-to-many push?}
     Q --> RealTime{Real-time ordered stream?}
@@ -45,6 +46,7 @@ flowchart TD
     class Decouple,Fanout,RealTime,Workflow,EventD q
     class SQSb,SNSb,Both,SF,EB ans
     class KDSb stream
+    linkStyle default stroke:#FF9900
 ```
 
 ## Study tips

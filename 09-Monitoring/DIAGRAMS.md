@@ -1,14 +1,14 @@
 # 09: Monitoring & Observability - Diagrams
 
-> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Colours follow the official AWS service-category palette.
+> CloudAdhar visual study aids - rendered natively by GitHub (Mermaid). Single-color orange theme for black backgrounds.
 
 ## Architecture map
 ```mermaid
 graph TD
-    classDef monitoring fill:transparent,stroke:#fff,color:#fff
-    classDef compute fill:transparent,stroke:#232F3E,color:#232F3E
-    classDef storage fill:transparent,stroke:#fff,color:#fff
-    classDef security fill:transparent,stroke:#fff,color:#fff
+    classDef monitoring fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef compute fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef storage fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef security fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     EC2[EC2 / App] -->|metrics| CW[CloudWatch Metrics]
     CW --> Alarm[CloudWatch Alarm]
     Alarm -->|notify| SNS2[SNS Alert]
@@ -21,13 +21,14 @@ graph TD
     class CT,Config,Rules security
     class EC2,Lambda,ASG compute
     class S3logs,SNS2 storage
+    linkStyle default stroke:#FF9900
 ```
 
 ## CloudAdhar exam lens - pick the right answer fast
 ```mermaid
 flowchart LR
-    classDef q fill:transparent,stroke:#fff,color:#fff,font-weight:bold
-    classDef ans fill:transparent,stroke:#fff,color:#fff
+    classDef q fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
+    classDef ans fill:transparent,stroke:#FF9900,color:#FF9900,font-weight:bold
     Q([Observability trigger?]) --> Metric{Performance metrics / alerts?}
     Q --> Audit{Who called which API?}
     Q --> Trace{Trace a slow request?}
@@ -40,6 +41,7 @@ flowchart LR
     CostA --> Bud[AWS Budgets + Cost Explorer]
     class Metric,Audit,Trace,Comply,CostA q
     class CWm,CTb,XRb,Cfg,Bud ans
+    linkStyle default stroke:#FF9900
 ```
 
 ## Study tips
