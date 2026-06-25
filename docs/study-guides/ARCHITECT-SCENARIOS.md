@@ -649,6 +649,224 @@ Goal: cut licensing cost, improve failover, add read scaling.
 
 ---
 
+## Domain 4 - From AWS Solutions: Instance Scheduler Pattern
+
+### Scenario 4.6 - EC2 + RDS Running 24/7: $14k/month Wasted on Dev/Test
+> **Task 4.2:** Cost-optimized compute | *Source: aws-solutions/instance-scheduler-on-aws*
+
+**Business problem:**
+A company has 80 dev/test EC2 instances and 15 RDS databases running 24/7.
+Dev team works Mon-Fri 9 AM to 6 PM. Instances idle for 128 hours every week.
+Monthly bill: $14,000. At least $8,500 of that is pure overnight/weekend waste.
+
+**CloudAdhar architecture (Instance Scheduler pattern):**
+- **EventBridge Scheduler:** Cron rules fire at 6 PM (stop) and 9 AM (start) on weekdays.
+  Separate rules for each timezone (APAC/EU/US teams have different hours).
+- **Lambda Function:** EventBridge triggers Lambda, which calls `ec2:StopInstances`
+  and `rds:StopDBInstance` on all tagged resources.
+- **DynamoDB:** Stores schedule config (schedule name, start/stop times, timezone,
+  enabled flag). Lambda reads from DynamoDB - change schedule without redeploying.
+- **Resource Tagging:** EC2/RDS tagged `scheduler:schedule = dev-hours`.
+  Lambda filters by tag - no hardcoded instance IDs.
+- **Cross-Account:** Hub account runs the scheduler. IAM cross-account roles
+  allow Lambda to start/stop resources in spoke accounts (multi-account orgs).
+- **Override:** Developer can set `scheduler:override = skip-stop` tag on their
+  instance to keep it running during a late-night deployment.
+
+**Monthly saving calculation:**
+- Dev hours: 9 AM - 6 PM Mon-Fri = 45 hrs/week ON, 123 hrs/week OFF.
+- Before: 168 hrs/week billed. After: 45 hrs/week billed = **73% cost reduction**.
+- $14,000 → $3,780/month = **$10,220 saved/month, $122,640/year**.
+
+**Exam alignment (Domain 4 - Cost):**
+- 'Automatically stop non-prod instances on schedule' → EventBridge + Lambda.
+- 'Store dynamic config for Lambda' → DynamoDB (not SSM Parameter Store for structured data).
+- 'Tag-based resource management' → Tags on EC2/RDS, Lambda filters by tag.
+- 'Cross-account automation' → IAM cross-account role assumed by Lambda.
+
+**Exam trigger words:** 'reduce cost of dev/test / instances not needed at night'
+→ EventBridge scheduled rules + Lambda. 'no instances running when nobody is working'
+→ same pattern. Never use EC2 Instance Stop as the answer; always Lambda + schedule.
+
+---
+
+## Domain 1 - From AWS Solutions: Automated Security Response Pattern
+
+### Scenario 1.9 - 200 Security Hub Findings, Team Has 3 Days to Fix Them All
+> **Task 1.2:** Automate security response | *Source: aws-solutions/automated-security-response-on-aws*
+
+**Business problem:**
+Security Hub shows 200+ critical findings: open S3 buckets, disabled CloudTrail,
+unrestricted security groups, unrotated IAM keys, VPC Flow Logs not enabled.
+Security team has 2 people. Manual remediation takes 3 weeks. New findings arrive daily.
+Compliance audit is in 2 weeks (NIST 800-53 + AWS FSBP standards).
+
+**CloudAdhar architecture (Automated Security Response pattern):**
+- **Security Hub:** Aggregates findings from GuardDuty, Inspector, Config, Macie, IAM AA.
+  Normalizes findings into ASFF (Amazon Security Finding Format).
+- **EventBridge Rule:** Triggers on Security Hub finding events filtered by severity=CRITICAL.
+  Pattern: `{source: [aws.securityhub], detail-type: [Security Hub Findings - Imported]}`
+- **Step Functions Orchestrator:** Routes findings by control ID to the right SSM document.
+  State machine: Parse finding → identify resource type → select SSM runbook → execute → update finding.
+- **SSM Automation Documents (Runbooks):** One per finding type:
+  - `S3.2 finding` → SSM doc: `aws:runCommand` → `s3:PutBucketPublicAccessBlock`
+  - `CloudTrail.1 finding` → SSM doc: enable CloudTrail logging in the affected account
+  - `EC2.18 finding` → SSM doc: remove 0.0.0.0/0 inbound rules from security groups
+  - `IAM.3 finding` → SSM doc: disable unused IAM access key
+  - `VPC.9 finding` → SSM doc: enable VPC Flow Logs to CloudWatch
+- **Cross-account IAM Roles:** Hub account Step Functions assumes member account
+  remediation roles to execute SSM documents across all accounts in the org.
+- **Finding Update:** After remediation, Lambda calls `BatchUpdateFindings`
+  to mark Security Hub finding as RESOLVED with a note.
+
+**AWS services chain (exam must-know):**
+Security Hub → EventBridge → Step Functions → SSM Automation → IAM cross-account role → Resource fixed
+
+**Exam alignment (Domain 1 - Security):**
+- 'Aggregate security findings from multiple services' → Security Hub.
+- 'Auto-remediate security findings' → EventBridge + Lambda/Step Functions + SSM.
+- 'Run automation against EC2/resources without SSH' → SSM Automation (not Run Command).
+- 'Cross-account security enforcement' → IAM cross-account role from hub.
+
+**Exam trigger words:** 'centralize security findings' → Security Hub.
+'automatically remediate on finding' → EventBridge rule on Security Hub event.
+'run SSM document on resource' → SSM Automation. 'no manual intervention' → same chain.
+
+**Shared Responsibility reminder (Solutions Architect Handbook Ch. 8):**
+AWS secures the cloud (hardware, hypervisor, network). YOU secure what's in the cloud:
+OS patches, app code, IAM, encryption, VPC rules, S3 bucket policies. This is
+exactly what Security Hub checks — the customer's half of the responsibility model.
+
+---
+
+## Domain 2 - From AWS Solutions: Multi-Account Quota Monitoring
+
+### Scenario 2.8 - Service Quota Breach at 2 AM Took Production Down
+> **Task 2.2:** Resilient multi-account architecture | *Source: aws-solutions/quota-monitor-for-aws*
+
+**Business problem:**
+Company hit the Lambda concurrent executions limit (1,000 default) during a marketing
+campaign at 2 AM. New Lambda invocations throttled → queue backed up → users got errors.
+No one knew the limit was being approached. By the time on-call responded: 45 min outage.
+
+**CloudAdhar architecture (Quota Monitor hub-spoke pattern):**
+- **Spoke Accounts (each monitored AWS account):**
+  - Trusted Advisor checks refresh every 5 minutes for TA-supported quotas.
+  - AWS Service Quotas API polled by CloudWatch scheduled Lambda for all quotas.
+  - Quota usage events published to **EventBridge** with utilization percentage.
+- **Hub Account (central monitoring):**
+  - EventBridge bus receives all spoke quota events via cross-account event routing.
+  - Lambda processes events: filters usage > 80% → publishes to SNS WARN topic.
+  - Lambda filters usage > 95% → publishes to SNS CRITICAL topic.
+  - **DynamoDB:** Stores historical quota usage per service/region/account.
+    Enables trend analysis: 'Lambda concurrency growing 15%/week → will hit limit in 3 days'.
+- **Notifications:** SNS → email + Slack (Lambda webhook) for WARN and CRITICAL.
+- **AWS Organizations + StackSets:** Spoke templates auto-deployed to all accounts
+  in targeted OUs via CloudFormation StackSets. New account gets monitoring automatically.
+- **Quota Increase:** On CRITICAL alert, team requests quota increase via Service Quotas API.
+  Some quotas (e.g., Lambda concurrency) support automated quota increase requests.
+
+**Exam alignment (Domain 2 - Resilience + Domain 1 - Security):**
+- 'Monitor resource limits across multiple accounts' → Trusted Advisor + Service Quotas.
+- 'Alert when approaching limits' → CloudWatch Alarm → SNS.
+- 'Deploy solution to all org accounts automatically' → CloudFormation StackSets.
+- 'Cross-account event aggregation' → EventBridge cross-account event bus.
+- 'Trend analysis on usage data' → DynamoDB time-series + Lambda.
+
+**Exam trigger words:** 'proactively prevent service limit breaches' → Trusted Advisor.
+'send quota events to central account' → EventBridge cross-account bus.
+'auto-deploy monitoring to new accounts in org' → CloudFormation StackSets.
+
+---
+
+## Domain 2 - From Handbook: SNS Fan-Out → SQS Pattern (Ch. 6 Pub/Sub)
+
+### Scenario 2.9 - One Event Must Trigger Multiple Independent Downstream Systems
+> **Task 2.1:** Loosely coupled scalable architecture | *Source: Solutions Architect Handbook Ch.6 Pub/Sub*
+
+**Business problem:**
+E-commerce order placed → 5 things must happen simultaneously:
+1. Send confirmation email to customer
+2. Deduct inventory from warehouse system
+3. Notify fraud detection service
+4. Trigger analytics pipeline
+5. Notify logistics partner API
+
+**Wrong approach (tightly coupled - sequential):**
+Lambda calls Email API → Inventory API → Fraud API → Analytics API → Logistics API in sequence.
+If Logistics API is slow (3s), all 5 steps add up to 15s. If any one fails, the chain breaks.
+
+**CloudAdhar architecture (SNS Fan-Out, Handbook Ch.6 Pub/Sub model):**
+- Order service publishes ONE message to **SNS topic** `order-placed`.
+- SNS fans out to 5 independent **SQS queues** (one per downstream system).
+- Each SQS queue has its own **Lambda consumer** processing at its own rate.
+- Email Lambda: processes instantly, SQS retention 1 day.
+- Inventory Lambda: idempotent, SQS FIFO for order guarantee.
+- Fraud Lambda: may take 30s, visibility timeout = 60s.
+- Analytics Lambda: batches 100 messages at a time (BatchSize=100).
+- Logistics Lambda: has DLQ → failed deliveries go to DLQ for retry.
+- **Result:** If Logistics is slow, it does NOT affect Email. Each consumer scales independently.
+- **S3 trigger variant (from handbook example):** S3 `s3:ObjectCreated` → SNS → [SQS, Lambda, Email]
+  Same fan-out pattern. Used for image processing pipelines.
+
+**SNS vs SQS - exam must-know:**
+| | SNS | SQS |
+|---|---|---|
+| Model | Push (fan-out to many) | Pull (one consumer group) |
+| Persistence | No (fire and forget) | Yes (up to 14 days) |
+| Consumers | Many simultaneous | One consumer group |
+| Use case | Fan-out, notify many | Decouple, buffer, retry |
+
+**Exam trigger words:** 'one event → multiple systems simultaneously' → SNS fan-out.
+'order of messages matters + exactly once' → SQS FIFO.
+'message must not be lost if consumer is down' → SQS (not SNS alone).
+'SNS + SQS together' → fan-out pattern = most resilient combo.
+
+---
+
+## Domain 3 - From Handbook: Stateless Architecture + ElastiCache Session Store (Ch. 6)
+
+### Scenario 3.5 - Stateful App Can't Scale: Sticky Sessions Causing Uneven Load
+> **Task 3.1:** High-performing compute + **Task 3.3:** High-performing database | *Source: Handbook Ch.6*
+
+**Business problem:**
+A financial portal stores user sessions in-memory on EC2 servers.
+ALB uses sticky sessions (session affinity) to route each user to the same server.
+During market open (9:30 AM), some EC2s are at 100% CPU, others at 20%.
+Scaling up adds new EC2s but sticky sessions mean new users go there, not overflow from hot servers.
+One EC2 crash = all users on that server lose their session (logout).
+
+**CloudAdhar fix (Handbook Ch. 6 stateless architecture pattern):**
+- **Externalize the session store:** Remove session from EC2 memory → move to **ElastiCache Redis**.
+  Each EC2 reads/writes session by session ID stored in browser cookie.
+  Any EC2 can serve any user → ALB can use round-robin (no sticky sessions needed).
+- **ElastiCache Redis (Multi-AZ):** In-memory, sub-millisecond reads, TTL on sessions.
+  If EC2 crashes: user hits any other EC2, reads session from Redis → seamless.
+- **ALB without sticky sessions:** Load evenly distributed, new EC2s from ASG immediately
+  carry full traffic load. Horizontal scaling now works correctly.
+- **DynamoDB as alternative:** If session data > Redis sweet spot, use DynamoDB
+  on-demand (also sub-10ms reads via DAX accelerator).
+
+**Exam alignment (Domain 3 - Performance):**
+- 'Sub-millisecond latency session store / leaderboard / counter' → ElastiCache Redis.
+- 'Remove sticky sessions to enable proper horizontal scaling' → externalize to Redis.
+- 'Shared session state for stateless app' → ElastiCache (Redis preferred) or DynamoDB.
+
+**Memcached vs Redis (must-know):**
+| Feature | Memcached | Redis |
+|---|---|---|
+| Data structures | Simple key-value | Rich (lists, sets, sorted sets, hashes) |
+| Persistence | No | Yes (snapshot + AOF) |
+| Multi-AZ failover | No | Yes |
+| Pub/Sub | No | Yes |
+| Use cases | Simple caching | Sessions, leaderboards, queues, pub/sub |
+
+**Exam trap:** Memcached = simple, no persistence, no HA. Redis = sessions, sorted sets, HA.
+The exam question will say 'leaderboard / gaming score / session store' → Redis.
+'Simple object caching, multi-threaded, horizontal scale' → Memcached.
+
+---
+
 ## CloudAdhar Exam Approach
 
 When you see a scenario question, do this in 30 seconds:
