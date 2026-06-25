@@ -484,6 +484,171 @@ Also need: auto-scaling pod replicas with data available to all replicas.
 
 ---
 
+## Domain 1 - From the Field: Real Security Architectures (Gangadhar Ure)
+
+### Scenario 1.6 - GitHub Actions OIDC → No Long-Lived AWS Keys
+> **Task 1.1:** Secure access to AWS resources | *Source: Wolters Kluwer production*
+
+**Business problem:**
+Enterprise CI/CD pipelines on GitHub Actions need to deploy to AWS (Terraform apply,
+ECS updates, S3 uploads). Current approach: AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY
+stored as GitHub secrets. Keys are 1+ years old, never rotated, shared across 5 pipelines.
+A compromised key = full prod access.
+
+**CloudAdhar production fix (Wolters Kluwer pattern):**
+- Configure GitHub as an OIDC Identity Provider in AWS IAM.
+- Create an IAM Role with a trust policy that allows GitHub Actions to assume it:
+  `Condition: token.actions.githubusercontent.com:sub = repo:org/repo:ref:refs/heads/main`
+- GitHub Action step: `aws-actions/configure-aws-credentials` with `role-to-assume`.
+  AWS STS issues short-lived credentials (1hr) — no keys stored anywhere.
+- Scope the IAM role to minimum permissions: only what that pipeline needs.
+- Pin all GitHub Actions to commit SHAs (not tags) to prevent supply chain attacks.
+
+**Exam alignment:**
+- 'CI/CD needs AWS access without long-lived credentials' → OIDC + IAM role.
+- 'Web identity federation' on the exam = OIDC. STS `AssumeRoleWithWebIdentity`.
+- Same pattern applies to: EKS pods (IRSA), Lambda URLs, any OIDC-capable system.
+
+**Exam trigger words:** 'no long-lived credentials / CI/CD assumes role' → OIDC identity provider.
+'temporary credentials for external system' → STS AssumeRoleWithWebIdentity.
+
+**Key exam trap:** Storing AWS keys in GitHub secrets = wrong. OIDC role = right.
+The exam will offer both — pick OIDC every time for 'external CI/CD needs AWS access'.
+
+---
+
+### Scenario 1.7 - AWS Cognito for Application SSO (Volkswagen Pattern)
+> **Task 1.1 + 1.2:** Secure app access + identity federation | *Source: Volkswagen production*
+
+**Business problem:**
+Engineering platform has 4 tools: GitLab, Grafana, JIRA, Confluence.
+Each has its own user database. 400+ developers manage 4 separate accounts.
+Need: single login, LDAP/AD integration, MFA, audit trail, no per-app user management.
+
+**CloudAdhar architecture (Volkswagen production):**
+- **Cognito User Pool:** Acts as the identity store + IdP. Federate with corporate AD via SAML.
+  Developers log in with corporate credentials → Cognito issues JWT tokens.
+- **Cognito Identity Pool:** Exchanges JWT for temporary AWS credentials (STS).
+  Used when apps need direct AWS access (e.g., GitLab runners pushing to S3).
+- **SAML 2.0 integration:** GitLab, Grafana, JIRA, Confluence all configured as SAML SPs.
+  Cognito User Pool is the SAML IdP. Single login covers all 4 tools.
+- **MFA:** Enforce TOTP MFA at Cognito User Pool level — applies to all apps automatically.
+- **Audit:** CloudTrail logs every Cognito authentication event.
+
+**Cognito quick reference (must-know for exam):**
+| Feature | User Pool | Identity Pool |
+|---|---|---|
+| Purpose | Auth / identity store | AWS credential vending |
+| Output | JWT token | Temporary AWS creds (STS) |
+| Use case | App login, SSO, SAML | S3 access from mobile/web app |
+| Federation | Google, SAML, OIDC | User Pool, SAML, Social |
+
+**Exam trigger words:** 'mobile/web app user login' → Cognito User Pool.
+'app users need AWS service access' → Cognito Identity Pool.
+'SSO for enterprise apps with AD' → Cognito + SAML federation.
+
+**Exam trap:** Cognito ≠ IAM Identity Center. Cognito = for your application's end users.
+IAM Identity Center = for your AWS account admin access. Different tools, different purpose.
+
+---
+
+### Scenario 1.8 - SSM Session Manager: Kill the Bastion Host
+> **Task 1.2:** Secure workloads | *Source: Accenture + Wolters Kluwer production*
+
+**Business problem:**
+Ops team SSHs into 50+ EC2 instances via a bastion host in a public subnet.
+Bastion has port 22 open to the internet. Every developer has their own SSH key.
+Audit requirement: log every command run on prod servers. Current setup: no audit trail.
+
+**CloudAdhar architecture:**
+- **Delete the bastion host. Close port 22 on all security groups.**
+- Install SSM Agent on all EC2 instances (pre-installed on Amazon Linux 2/2023).
+- Attach `AmazonSSMManagedInstanceCore` IAM role to all EC2s.
+- Developers use `aws ssm start-session --target i-xxxxxx` — browser or CLI.
+  No SSH keys, no open ports, no bastion. Access goes through AWS SSM endpoints.
+- **Audit:** Every session logged to S3 + CloudWatch Logs automatically.
+  CloudTrail logs who started each session (IAM identity, timestamp, commands).
+- **Patch Management:** SSM Patch Manager applies OS patches on schedule — no SSH needed.
+- **Run Command:** SSM Run Command executes scripts across 100+ instances simultaneously.
+
+**Exam trigger words:** 'secure EC2 access without SSH / no bastion / audit commands'
+→ SSM Session Manager. 'patch EC2 at scale' → SSM Patch Manager.
+'run script on many EC2s' → SSM Run Command.
+
+**Key exam trap:** Some options offer 'bastion host in public subnet' as an answer.
+SSM Session Manager is always preferred: fewer attack surfaces, built-in audit, no key management.
+
+---
+
+## Domain 2 - From the Field: Blue/Green + Migration Resilience
+
+### Scenario 2.7 - Blue/Green on ECS + ALB (Wolters Kluwer Production)
+> **Task 2.1 + 2.2:** Scalable + fault-tolerant | *Source: Wolters Kluwer production*
+
+**Business problem:**
+SaaS platform serves global enterprise customers (Oil & Gas, Chemicals, Energy).
+Monthly releases cause 5-10 minute downtime. Customers in EU timezone affected.
+Need: zero-downtime deployments with instant rollback capability.
+
+**CloudAdhar production architecture (Wolters Kluwer):**
+- ECS Service with 2 target groups registered to one ALB (Blue = current, Green = new).
+- Deploy new version to Green ECS service (traffic weight: Blue=100%, Green=0%).
+- Run smoke tests against Green target group directly (health check endpoint).
+- Shift traffic: Blue=10%, Green=90% → wait → Blue=0%, Green=100%.
+- If errors detected: flip back to Blue=100% instantly (< 10 seconds, no redeploy).
+- AWS CodeDeploy (ECS deployment type) automates the traffic shift + rollback logic.
+- Combined with: RDS Multi-AZ (DB is always HA), S3 versioned config (instant config rollback).
+
+**When to use which zero-downtime strategy:**
+| Strategy | Rollback speed | Cost | Best for |
+|---|---|---|---|
+| Blue/Green | Instant (traffic switch) | 2x resources temporarily | ECS, Lambda, Beanstalk |
+| Rolling | Minutes (redeploy old) | 1x resources | EC2 ASG, EKS |
+| Canary | Instant (shift back) | 2x temporarily | Progressive risk reduction |
+| Immutable | Minutes | 2x temporarily | EC2 Beanstalk |
+
+**Exam trigger words:** 'zero downtime + instant rollback' → Blue/Green.
+'gradual traffic shift + monitor' → Canary (CodeDeploy). 'least cost zero-downtime' → Rolling.
+
+**Real-world addition:** Route 53 weighted routing can also implement Blue/Green
+at DNS level for entire-stack switches (not just ECS).
+
+---
+
+## Domain 4 - From the Field: Real Cost Wins
+
+### Scenario 4.5 - RDS SQL Server → Aurora MySQL Migration (Pitney Bowes)
+> **Task 4.1 + 4.2:** Cost-optimized database | *Source: Pitney Bowes production*
+
+**Business problem:**
+Company runs 6 x RDS SQL Server Enterprise instances (Multi-AZ).
+SQL Server license cost via AWS: ~$15,000/month on top of EC2 costs.
+Performance issues: single-AZ failover takes 3-4 minutes. Read queries impact OLTP.
+Goal: cut licensing cost, improve failover, add read scaling.
+
+**CloudAdhar migration (Pitney Bowes pattern):**
+- **Assessment:** AWS Schema Conversion Tool (SCT) to identify incompatible SQL Server
+  stored procedures, functions, data types. SCT converts ~80%, manual work for the rest.
+- **Migration:** AWS DMS (Database Migration Service) in Full Load + CDC mode.
+  CDC = Change Data Capture: captures inserts/updates/deletes during migration (zero downtime).
+- **Target:** Aurora MySQL (Multi-AZ by default, 6 copies across 3 AZs).
+- **Cutover:** When DMS lag < 1 second, update app connection string to Aurora endpoint.
+  Failover with Aurora: < 30 seconds (vs 3-4 minutes with SQL Server Multi-AZ).
+- **Add Read Replicas:** Aurora reader endpoint auto load-balances across up to 15 replicas.
+- **Result:** Licensing eliminated, failover 6x faster, read scaling added.
+
+**Exam alignment:**
+- 'Migrate on-prem Oracle/SQL Server to AWS with minimal downtime' → DMS + SCT.
+- 'Eliminate licensing cost' → move from commercial DB to Aurora (BYOL removed).
+- 'Heterogeneous DB migration (Oracle → Aurora)' → SCT first, then DMS.
+- 'Homogeneous migration (MySQL → Aurora MySQL)' → DMS only (no SCT needed).
+
+**Exam trigger words:** 'lift database to AWS / minimal downtime' → DMS.
+'convert schema Oracle/SQL Server → Aurora' → Schema Conversion Tool (SCT).
+'continuous replication during migration' → DMS CDC mode.
+
+---
+
 ## CloudAdhar Exam Approach
 
 When you see a scenario question, do this in 30 seconds:
