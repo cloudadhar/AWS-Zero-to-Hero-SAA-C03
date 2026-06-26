@@ -233,82 +233,78 @@ They need: real-time alerting, 90-day queryable history, ML model retraining mon
 
 ---
 
-## Domain 2.4 - Enterprise CI/CD Pipeline on AWS (Resilience + Security)
-> **Bonus:** Real-world DevOps architecture from CloudAdhar production
+## Domain 2.4 - Container Platform with Blue/Green and Shared Storage
+> **Bonus:** Exam-aligned production pattern from CloudAdhar
 
 **Business problem:**
-Enterprise has Jenkins, Nexus (artifact repo), SonarQube (code quality), GitLab (HA),
-with multi-region Kubernetes (EKS) deployments. Need zero-downtime deployments,
-source code scanning, artifact governance, and audit trail for compliance.
+A multi-tier application runs on containers and needs secure access, zero-downtime
+releases, shared storage, and private network access across multiple AZs.
+The app needs to serve HTTP and TCP workloads, and the database must survive AZ loss.
 
-**CloudAdhar production architecture:**
-- **Code Repo (Secure):** GitLab HA across 3 EC2 instances (Multi-AZ ASG, NLB) backed by Multi-AZ RDS PostgreSQL.
-  Directory Service integration: LDAP/AD for enterprise auth. All repos on EFS for shared storage.
-- **Jenkins Master + Agents:** Jenkins master on EC2 (Auto Scaling, health checks via ALB).
-  Agents auto-scale on Fargate when build queue grows - no idle VMs.
-  Jenkins pulls code from GitLab, triggers SonarQube analysis.
-- **Code Quality:** SonarQube on RDS (PostgreSQL) + Elasticsearch for search.
-  Enforces security gates: fail builds if critical bugs/SAST findings detected.
-- **Artifact Repository:** Nexus on EC2 (Multi-AZ ASG) backed by S3 storage.
-  All dependencies scanned for CVEs before artifacts published.
-- **Container Registry:** ECR (private) in each Region. Image scanning on push via ECR Inspector.
-- **Blue-Green Deployments:** ALB + NLB route traffic between two EKS clusters (Blue/Green).
-  Old cluster stays live; new cluster gets new build. Instant rollback by ALB target group switch.
-- **Monitoring Stack:**
-  - Prometheus Alertmanager for metrics collection from EKS pods.
-  - Grafana dashboards for real-time visibility (auto-scaling metrics, build times, error rates).
-  - Alloy (previously Grafana Agent) for log aggregation.
-  - Loki for log storage + query (integrates with Grafana).
-- **Network Security:** NLB for Layer 4 (TCP/UDP) traffic. WAF on ALB for Layer 7 rules.
-  All databases in private subnets, accessed only via security groups.
+**CloudAdhar architecture:**
+- **Identity:** AWS IAM Identity Center + AWS Directory Service for workforce access.
+  Operators use role-based permission sets; app services use IAM roles, not keys.
+- **Compute:** Amazon EKS for container orchestration, with AWS Fargate for serverless
+  pods and Amazon ECS/EC2 Auto Scaling for workers that need dedicated compute.
+- **Load Balancing:** Application Load Balancer for HTTP/S traffic and Network Load
+  Balancer for TCP/UDP workloads.
+- **Zero-downtime release:** Blue/Green using ALB target groups or Route 53 weighted
+  routing. New version goes to the green target group first; rollback is a traffic switch.
+- **Data:** Amazon RDS PostgreSQL Multi-AZ or Amazon Aurora with read replicas.
+- **Shared storage:** Amazon EFS for shared files across pods/instances.
+- **Secrets:** AWS Secrets Manager for database credentials and application secrets.
+- **Security:** AWS WAF on ALB for Layer 7 attacks, AWS Shield for DDoS protection.
+- **Visibility:** Amazon CloudWatch, Amazon Managed Service for Prometheus, and
+  Amazon Managed Grafana for metrics and dashboards.
 
 **Exam alignment (Domain 2 - Resilience):**
-- Multi-AZ deployment (ASG with health checks) = automatic failover.
-- RDS Multi-AZ for PostgreSQL = automatic database failover.
-- Blue-Green via ALB target groups = zero-downtime deployment.
-- EKS Fargate auto-scaling = no infrastructure management.
-- NLB for EKS = Layer 4 load balancing for non-HTTP services.
+- Blue/Green via ALB target groups = zero-downtime deployment.
+- EKS or ECS on Fargate = less operational overhead / serverless containers.
+- EFS = shared storage across AZs and replicas.
+- RDS Multi-AZ = automatic failover. NLB = Layer 4. ALB = Layer 7.
 
-**Exam trigger words:** 'zero-downtime deployment' -> Blue-Green + ALB target switch.
-'auto-scale build agents' -> Fargate + EC2 ASG. 'secure multi-tier CI/CD' -> private subnets + IAM roles.
+**Exam trigger words:** 'zero-downtime deployment' -> Blue/Green + ALB.
+'shared storage for containers' -> EFS. 'private subnets + least privilege' -> SGs + IAM roles.
+'DDoS and SQL injection' -> Shield + WAF.
 
-**Real-world production additions:**
-- Cassandra clustering (3 instances, Multi-AZ) for high-throughput caching/session store behind DynamoDB.
-- Nginx reverse proxy on EC2 (ALB backed) for SSL termination + rate limiting.
-- S3 lifecycle policies: build logs -> Glacier after 90 days (audit trail retention).
-- CloudTrail + AWS Config: log all IAM + resource changes for SOC2/ISO compliance.
-- Secrets Manager: rotate GitLab admin credentials, DB passwords, container registry tokens monthly.
+**Real-world note:** Route 53 weighted routing can switch an entire stack between blue
+and green environments if the question asks for DNS-level traffic shifting.
 
 ---
 
 ## Domain 3 - High-Performing Architectures (24%)
 
-### Scenario 3.4 - Cassandra Cluster for Real-Time Analytics (BONUS)
+### Scenario 3.4 - Amazon Keyspaces for Cassandra-Style Workloads (BONUS)
 > **Task 3.3:** High-performing database solutions + NoSQL design
 
 **Business problem:**
-A SaaS needs to store time-series metrics from millions of IoT devices.
-Read/write ratio is 1:1 (not read-heavy). Relational DB can't handle 100k writes/sec.
-Need sub-100ms query response on aggregated time series.
+A SaaS needs a managed Cassandra-compatible database for time-series metrics and
+write-heavy ingestion. The application uses Cassandra query patterns, but the team
+doesn't want to manage EC2 nodes or replication manually.
 
 **CloudAdhar architecture:**
-- Cassandra 3-node cluster across 3 AZs (1 node per AZ for quorum reads/writes).
-  Deployed on EC2 (i3 instances - NVMe storage for Cassandra SSTables).
-- Write consistency: ONE or QUORUM for ingestion (fast, HA).
-- Read consistency: LOCAL_ONE for queries from the same DC (sub-100ms).
-- Time-series data model: partition by device_id + date, cluster by timestamp.
-  This lets you query 'last 24hrs of device 123' in a single query.
-- Cassandra replication factor 3: auto-survives 1-node failure.
-- Metrics Pipeline: Prometheus scrapes EC2, writes to Cassandra via Python driver.
-- Grafana + Alloy: visualize metrics from Cassandra, correlate with application logs (Loki).
+- Use **Amazon Keyspaces (for Apache Cassandra)** when the question says Cassandra
+  data model, wide-column tables, or Cassandra-compatible drivers on AWS.
+- Partition by `device_id + date`, cluster by timestamp for efficient time-series queries.
+- Use **DynamoDB** if the requirement is simpler key-value access, massive scale, and
+  TTL-based item expiry.
+- Use **Amazon ElastiCache Redis** for hot aggregates, counters, or session-like reads.
+- Use **CloudWatch** and **Amazon Managed Service for Prometheus/Grafana** for metrics
+  visibility and alerting.
 
-**Exam trigger words:** 'distributed database / horizontal scale / eventual consistency' -> DynamoDB or Cassandra.
-Exam rarely asks about Cassandra specifically, but 'time-series + 100k+ writes' -> DynamoDB with TTL.
+**Exam alignment (Domain 3 - Performance):**
+- Cassandra-compatible workload on AWS → Amazon Keyspaces.
+- Simple serverless NoSQL at scale → DynamoDB.
+- Hot-cache / sub-ms latency → ElastiCache Redis.
 
-**Why not Aurora or DynamoDB here?**
-- Aurora: good for transactional (OLTP), not streaming analytics.
-- DynamoDB: limited by write capacity units (WCU); Cassandra is better for write-heavy.
-- Cassandra shines when you need: write scalability + eventual consistency + complex partition keys.
+**Exam trigger words:** 'Cassandra-compatible on AWS' -> Amazon Keyspaces.
+'time-series with high write throughput' -> DynamoDB or Keyspaces depending on the query
+model. 'session store / leaderboard' -> Redis.
+
+**Why not self-managed Cassandra on EC2?**
+The exam usually prefers managed services when operational overhead is a factor.
+Amazon Keyspaces keeps the Cassandra model without managing nodes, patching, or
+replication yourself.
 
 ---
 
@@ -486,34 +482,31 @@ Also need: auto-scaling pod replicas with data available to all replicas.
 
 ## Domain 1 - From the Field: Real Security Architectures (Gangadhar Ure)
 
-### Scenario 1.6 - GitHub Actions OIDC → No Long-Lived AWS Keys
-> **Task 1.1:** Secure access to AWS resources | *Source: Wolters Kluwer production*
+### Scenario 1.6 - OIDC Federation for External CI/CD
+> **Task 1.1:** Secure access to AWS resources | *Source: external CI/CD pattern*
 
 **Business problem:**
-Enterprise CI/CD pipelines on GitHub Actions need to deploy to AWS (Terraform apply,
-ECS updates, S3 uploads). Current approach: AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY
-stored as GitHub secrets. Keys are 1+ years old, never rotated, shared across 5 pipelines.
-A compromised key = full prod access.
+An external CI/CD system needs to deploy to AWS without storing long-lived access keys.
+The current setup uses static IAM user keys in secrets, which is a security risk.
+A compromised key would grant broad access to production resources.
 
-**CloudAdhar production fix (Wolters Kluwer pattern):**
-- Configure GitHub as an OIDC Identity Provider in AWS IAM.
-- Create an IAM Role with a trust policy that allows GitHub Actions to assume it:
-  `Condition: token.actions.githubusercontent.com:sub = repo:org/repo:ref:refs/heads/main`
-- GitHub Action step: `aws-actions/configure-aws-credentials` with `role-to-assume`.
-  AWS STS issues short-lived credentials (1hr) — no keys stored anywhere.
-- Scope the IAM role to minimum permissions: only what that pipeline needs.
-- Pin all GitHub Actions to commit SHAs (not tags) to prevent supply chain attacks.
+**CloudAdhar architecture fix:**
+- Configure the external identity provider as an **OIDC provider** in IAM.
+- Create an **IAM role** with a trust policy that allows `sts:AssumeRoleWithWebIdentity`.
+- Use short-lived AWS STS credentials instead of static IAM user keys.
+- Scope the role to the minimum required permissions for the pipeline.
+- Apply least privilege and keep the trust policy as narrow as possible.
 
 **Exam alignment:**
-- 'CI/CD needs AWS access without long-lived credentials' → OIDC + IAM role.
-- 'Web identity federation' on the exam = OIDC. STS `AssumeRoleWithWebIdentity`.
-- Same pattern applies to: EKS pods (IRSA), Lambda URLs, any OIDC-capable system.
+- 'External system needs AWS access without long-lived credentials' → OIDC + IAM role.
+- 'Web identity federation' on the exam = OIDC + STS `AssumeRoleWithWebIdentity`.
+- Same pattern applies to EKS pods (IRSA) and any other web identity use case.
 
-**Exam trigger words:** 'no long-lived credentials / CI/CD assumes role' → OIDC identity provider.
+**Exam trigger words:** 'no long-lived credentials / external system assumes role' → OIDC identity provider.
 'temporary credentials for external system' → STS AssumeRoleWithWebIdentity.
 
-**Key exam trap:** Storing AWS keys in GitHub secrets = wrong. OIDC role = right.
-The exam will offer both — pick OIDC every time for 'external CI/CD needs AWS access'.
+**Key exam trap:** Storing AWS keys in secrets = wrong. OIDC role = right.
+The exam will offer both — pick OIDC every time for external access from a trusted IdP.
 
 ---
 
@@ -521,18 +514,16 @@ The exam will offer both — pick OIDC every time for 'external CI/CD needs AWS 
 > **Task 1.1 + 1.2:** Secure app access + identity federation | *Source: Volkswagen production*
 
 **Business problem:**
-Engineering platform has 4 tools: GitLab, Grafana, JIRA, Confluence.
-Each has its own user database. 400+ developers manage 4 separate accounts.
-Need: single login, LDAP/AD integration, MFA, audit trail, no per-app user management.
+An enterprise application suite has multiple internal apps and needs one login,
+LDAP/AD integration, MFA, audit trail, and no per-app user management.
 
 **CloudAdhar architecture (Volkswagen production):**
-- **Cognito User Pool:** Acts as the identity store + IdP. Federate with corporate AD via SAML.
-  Developers log in with corporate credentials → Cognito issues JWT tokens.
+- **Cognito User Pool:** Acts as the identity store + IdP. Federate with corporate AD
+  via SAML or OIDC. Users log in with corporate credentials and receive JWT tokens.
 - **Cognito Identity Pool:** Exchanges JWT for temporary AWS credentials (STS).
-  Used when apps need direct AWS access (e.g., GitLab runners pushing to S3).
-- **SAML 2.0 integration:** GitLab, Grafana, JIRA, Confluence all configured as SAML SPs.
-  Cognito User Pool is the SAML IdP. Single login covers all 4 tools.
-- **MFA:** Enforce TOTP MFA at Cognito User Pool level — applies to all apps automatically.
+  Used when apps need direct AWS access from the browser or mobile app.
+- **SAML 2.0 integration:** Cognito can federate enterprise apps and centralize login.
+- **MFA:** Enforce TOTP MFA at the user-pool level — applies to all apps automatically.
 - **Audit:** CloudTrail logs every Cognito authentication event.
 
 **Cognito quick reference (must-know for exam):**
@@ -582,8 +573,8 @@ SSM Session Manager is always preferred: fewer attack surfaces, built-in audit, 
 
 ## Domain 2 - From the Field: Blue/Green + Migration Resilience
 
-### Scenario 2.7 - Blue/Green on ECS + ALB (Wolters Kluwer Production)
-> **Task 2.1 + 2.2:** Scalable + fault-tolerant | *Source: Wolters Kluwer production*
+### Scenario 2.7 - Blue/Green on ECS + ALB
+> **Task 2.1 + 2.2:** Scalable + fault-tolerant | *Source: generic exam pattern*
 
 **Business problem:**
 SaaS platform serves global enterprise customers (Oil & Gas, Chemicals, Energy).
@@ -596,8 +587,9 @@ Need: zero-downtime deployments with instant rollback capability.
 - Run smoke tests against Green target group directly (health check endpoint).
 - Shift traffic: Blue=10%, Green=90% → wait → Blue=0%, Green=100%.
 - If errors detected: flip back to Blue=100% instantly (< 10 seconds, no redeploy).
-- AWS CodeDeploy (ECS deployment type) automates the traffic shift + rollback logic.
-- Combined with: RDS Multi-AZ (DB is always HA), S3 versioned config (instant config rollback).
+- The traffic shift can be performed by switching the ALB target group or by using
+  Route 53 weighted routing at the DNS layer.
+- Combined with RDS Multi-AZ (DB is always HA) and versioned config for rollback safety.
 
 **When to use which zero-downtime strategy:**
 | Strategy | Rollback speed | Cost | Best for |
@@ -608,10 +600,42 @@ Need: zero-downtime deployments with instant rollback capability.
 | Immutable | Minutes | 2x temporarily | EC2 Beanstalk |
 
 **Exam trigger words:** 'zero downtime + instant rollback' → Blue/Green.
-'gradual traffic shift + monitor' → Canary (CodeDeploy). 'least cost zero-downtime' → Rolling.
+'gradual traffic shift + monitor' → Canary. 'least cost zero-downtime' → Rolling.
 
 **Real-world addition:** Route 53 weighted routing can also implement Blue/Green
 at DNS level for entire-stack switches (not just ECS).
+
+---
+
+## Domain 3 - From the Field: Hybrid Connectivity
+
+### Scenario 3.6 - On-Premises to AWS: Direct Connect with VPN Failover
+> **Task 3.4:** High-performing and scalable network architectures | *Source: AWS hybrid pattern*
+
+**Business problem:**
+A company has on-premises applications that must access AWS privately with low latency.
+They need a dedicated connection for production, but also want a backup path if the
+direct circuit fails. DNS must resolve both on-prem and AWS names cleanly.
+
+**CloudAdhar architecture:**
+- **AWS Direct Connect** for the primary low-latency private connection.
+- **Site-to-Site VPN** as the backup path if Direct Connect goes down.
+- **Transit Gateway** to connect multiple VPCs and the on-prem network centrally.
+- **Route 53 Resolver endpoints** for hybrid DNS resolution between on-prem and AWS.
+- **VPC private subnets** for application and database tiers; public subnets only for
+  public load balancers and other internet-facing components.
+- **Security groups** and route tables to control traffic flow end-to-end.
+- **PrivateLink/VPC endpoints** for private access to AWS services where appropriate.
+
+**Exam alignment (Domain 3 - Network):**
+- Dedicated hybrid connectivity → Direct Connect.
+- Backup connectivity → VPN.
+- Multi-VPC hub-and-spoke → Transit Gateway.
+- DNS resolution across hybrid environments → Route 53 Resolver endpoints.
+
+**Exam trigger words:** 'private line / low latency / dedicated connectivity'
+→ Direct Connect. 'backup if dedicated line fails' → VPN. 'multiple VPCs and on-prem'
+→ Transit Gateway.
 
 ---
 
