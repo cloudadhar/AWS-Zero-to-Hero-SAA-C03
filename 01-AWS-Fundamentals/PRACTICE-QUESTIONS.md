@@ -8,8 +8,11 @@ Test yourself with these 10 exam-style MCQs for this module.
 A company wants to improve availability of a web app in one Region. What is the FIRST step?
 
 A. Use a larger EC2 instance
+
 B. Deploy across multiple Availability Zones
+
 C. Move to a different Region
+
 D. Buy Reserved Instances
 
 <details><summary>Show Answer</summary>
@@ -26,8 +29,11 @@ D. Buy Reserved Instances
 Under the Shared Responsibility Model, which is the CUSTOMER's responsibility?
 
 A. Physical data centre security
+
 B. Patching the EC2 guest OS
+
 C. Hypervisor maintenance
+
 D. Hardware disposal
 
 <details><summary>Show Answer</summary>
@@ -44,8 +50,11 @@ D. Hardware disposal
 Which pillar focuses on using managed services and serverless to reduce impact?
 
 A. Reliability
+
 B. Cost Optimization
+
 C. Sustainability
+
 D. Security
 
 <details><summary>Show Answer</summary>
@@ -62,8 +71,11 @@ D. Security
 What is the SAA-C03 passing score?
 
 A. 700/1000
+
 B. 720/1000
+
 C. 750/1000
+
 D. 800/1000
 
 <details><summary>Show Answer</summary>
@@ -80,8 +92,11 @@ D. 800/1000
 A startup wants the lowest cost to experiment for 12 months. What do you recommend?
 
 A. Dedicated Hosts
+
 B. AWS Free Tier
+
 C. Reserved Instances
+
 D. Savings Plans
 
 <details><summary>Show Answer</summary>
