@@ -2,7 +2,7 @@
 
 > **DISCLAIMER:** Original practice questions for education, modelled on the SAA-C03 style. **Not** real exam questions. No dumps.
 
-Test yourself with these 10 exam-style MCQs for this module.
+Test yourself with these 5 exam-style MCQs for this module.
 
 ### Question 1
 A company wants to improve availability of a web app in one Region. What is the FIRST step?
