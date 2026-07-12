@@ -286,3 +286,164 @@ Keep updating your progress in:
 ```text
 mock-tests/score-log.md
 ```
+
+---
+
+# 04: AWS Organizations, SCPs & IAM Identity Center - Practice Questions
+
+Test yourself with these 5 exam-style MCQs for this module.
+
+---
+
+## Question 1
+
+A company uses separate AWS accounts for development, testing, production, and security. The cloud team wants to centrally manage these accounts and apply common governance controls.
+
+Which AWS service should the company use?
+
+A. AWS IAM  
+B. AWS Organizations  
+C. AWS CloudFormation  
+D. AWS Systems Manager  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:** AWS Organizations provides centralized management and governance for multiple AWS accounts. It supports organizational units, policies, account management, and consolidated billing.
+
+</details>
+
+---
+
+## Question 2
+
+A company wants to group all development and testing accounts together so that the same governance policy can be applied to them.
+
+What should the company create?
+
+A. An IAM group  
+B. An Organizational Unit  
+C. A security group  
+D. A permission boundary  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:** An Organizational Unit, or OU, is used to group AWS accounts that require common governance controls. Policies attached to the OU apply to the accounts inside it.
+
+</details>
+
+---
+
+## Question 3
+
+A user in a member account has `AdministratorAccess`. The account belongs to an OU with an SCP that explicitly denies `s3:CreateBucket`.
+
+What will happen when the user attempts to create an S3 bucket?
+
+A. The bucket will be created because the user is an administrator  
+B. The request will fail because the SCP contains an explicit deny  
+C. The request will succeed if MFA is enabled  
+D. The SCP will be ignored because it is attached to an OU  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:** An explicit deny in an SCP overrides permissions granted by IAM policies or IAM Identity Center permission sets. SCPs act as permission guardrails and do not grant permissions.
+
+</details>
+
+---
+
+## Question 4
+
+A company wants employees to access multiple AWS accounts through a central portal without creating separate IAM users in every account.
+
+Which service should the company use?
+
+A. AWS IAM Identity Center  
+B. AWS Config  
+C. AWS Directory Service only  
+D. AWS Shield Advanced  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: A**
+
+**Explanation:** IAM Identity Center provides centralized workforce access to assigned AWS accounts. Users receive access through permission sets and temporary role sessions.
+
+</details>
+
+---
+
+## Question 5
+
+A company has several AWS accounts in one organization and wants one central bill while still viewing costs separately for each account.
+
+Which AWS Organizations feature provides this capability?
+
+A. Service Control Policies  
+B. Consolidated billing  
+C. Permission boundaries  
+D. AWS STS  
+
+<details>
+<summary>Show Answer</summary>
+
+**Answer: B**
+
+**Explanation:** Consolidated billing allows the management account to receive one bill for all member accounts while maintaining cost visibility by linked account.
+
+</details>
+
+---
+
+**Score:** ___ / 5  
+Log it in: `mock-tests/score-log.md`
+
+---
+
+## Practical Challenge
+
+Explain the following flow in your own words:
+
+```text
+AWS Organization
+  ↓
+Management Account
+  ↓
+Organizational Unit
+  ↓
+Member Account
+  ↓
+Service Control Policy
+  ↓
+IAM Identity Center Permission Set
+  ↓
+AWSReservedSSO Role
+  ↓
+AWS STS Temporary Session
+```
+
+Then explain why this result occurs:
+
+```text
+AdministratorAccess
+        +
+SCP explicit deny for s3:CreateBucket
+        =
+AccessDenied
+```
+
+Keep updating your progress in:
+
+```text
+mock-tests/score-log.md
+```
