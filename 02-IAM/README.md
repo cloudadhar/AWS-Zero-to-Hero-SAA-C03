@@ -71,4 +71,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: AWS Fundamentals](../01-AWS-Fundamentals/README.md)  |  [Main](../README.md)  |  [Next: Compute (EC2, Lambda, Containers) ->](../03-Compute/README.md)
+[<- Previous: AWS Fundamentals](../01-AWS-Fundamentals/README.md)  |  [Main](../README.md)  |  [Next: Networking (VPC, Route 53, CloudFront) ->](../03-Networking/README.md)

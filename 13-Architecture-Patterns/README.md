@@ -1,4 +1,4 @@
-# Module 12: Architecture Patterns
+# Module 13: Architecture Patterns
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
 > Curriculum track: **Operate and optimize** | Exam area: **All Domains** | Difficulty: *** | Study time: 4-6 hrs
@@ -58,4 +58,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Analytics & AI/ML](../11-Analytics/README.md)  |  [Main](../README.md)  |  [Next: Cost Optimization & FinOps ->](../13-Cost-Optimization/README.md)
+[<- Previous: Cost Optimization & FinOps](../12-Cost-Optimization/README.md)  |  [Main](../README.md)  |  [Next: Practice & Exam Prep ->](../14-Practice/README.md)

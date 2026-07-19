@@ -43,12 +43,33 @@ It is not a click-by-click lab manual. Every hands-on file defines the **outcome
 | Track | Coverage | Study modules |
 |---|---|---|
 | **Foundation and identity** | Cloud concepts, IAM, roles, STS, Organizations, SCPs, and Identity Center | [AWS Fundamentals](01-AWS-Fundamentals/README.md), [IAM](02-IAM/README.md) |
-| **Network and compute** | VPC, routing, security controls, endpoints, EC2, EBS, Auto Scaling, and load balancing | [Networking](06-Networking/README.md), [Compute](03-Compute/README.md) |
-| **Storage and data** | S3, EFS, FSx, RDS, Aurora, DynamoDB, and caching | [Storage](04-Storage/README.md), [Databases](05-Database/README.md) |
-| **Delivery and integration** | Route 53, CloudFront, hybrid connectivity, DR, messaging, streaming, and serverless | [Application Integration](08-Application-Integration/README.md), [Migration and Hybrid](10-Migration/README.md) |
-| **Operate and optimize** | Containers, security services, observability, analytics, cost, architecture review, and exam practice | [Security](07-Security/README.md), [Monitoring](09-Monitoring/README.md), [Analytics](11-Analytics/README.md), [Cost](13-Cost-Optimization/README.md), [Practice](14-Practice/README.md) |
+| **Network and compute** | VPC, routing, security controls, endpoints, EC2, EBS, Auto Scaling, and load balancing | [Networking](03-Networking/README.md), [Compute](04-Compute/README.md) |
+| **Storage and data** | S3, EFS, FSx, RDS, Aurora, DynamoDB, and caching | [Storage](05-Storage/README.md), [Databases](06-Database/README.md) |
+| **Delivery and integration** | Route 53, CloudFront, hybrid connectivity, DR, messaging, streaming, and serverless | [Migration and Hybrid](07-Migration/README.md), [Application Integration](08-Application-Integration/README.md) |
+| **Operate and optimize** | Analytics, security services, observability, cost, architecture review, and exam practice | [Analytics](09-Analytics/README.md), [Security](10-Security/README.md), [Monitoring](11-Monitoring/README.md), [Cost](12-Cost-Optimization/README.md), [Practice](14-Practice/README.md) |
 
 The [curriculum session map](sessions/README.md) contains the topic-level syllabus sequence without calendar dates. SAA-C03 domain weights are **Secure 30%**, **Resilient 26%**, **High-Performing 24%**, and **Cost-Optimized 20%**.
+
+## Module order
+
+The module numbering follows the syllabus sequence. Topics that return later in the course, such as Route 53 and CloudFront, remain grouped with their core service module.
+
+| Module | Topic |
+|---:|---|
+| 01 | [AWS Fundamentals](01-AWS-Fundamentals/README.md) |
+| 02 | [Identity and Access Management](02-IAM/README.md) |
+| 03 | [Networking — VPC, Route 53, CloudFront](03-Networking/README.md) |
+| 04 | [Compute — EC2, scaling, load balancing, containers](04-Compute/README.md) |
+| 05 | [Storage — EBS, S3, EFS, FSx](05-Storage/README.md) |
+| 06 | [Databases — RDS, Aurora, DynamoDB, caching](06-Database/README.md) |
+| 07 | [Migration, Hybrid, Backup, and Disaster Recovery](07-Migration/README.md) |
+| 08 | [Application Integration and Serverless](08-Application-Integration/README.md) |
+| 09 | [Analytics and AI/ML](09-Analytics/README.md) |
+| 10 | [Security and Encryption](10-Security/README.md) |
+| 11 | [Monitoring and Observability](11-Monitoring/README.md) |
+| 12 | [Cost Optimization and FinOps](12-Cost-Optimization/README.md) |
+| 13 | [Architecture Patterns](13-Architecture-Patterns/README.md) |
+| 14 | [Practice and Exam Readiness](14-Practice/README.md) |
 
 ## Start learning
 

@@ -1,4 +1,4 @@
-# Module 07: Security & Encryption
+# Module 10: Security & Encryption
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
 > Curriculum track: **Operate and optimize** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: *** | Study time: 5-7 hrs
@@ -69,4 +69,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Networking (VPC, Route 53, CloudFront)](../06-Networking/README.md)  |  [Main](../README.md)  |  [Next: Application Integration & Serverless ->](../08-Application-Integration/README.md)
+[<- Previous: Analytics & AI/ML](../09-Analytics/README.md)  |  [Main](../README.md)  |  [Next: Monitoring & Observability ->](../11-Monitoring/README.md)

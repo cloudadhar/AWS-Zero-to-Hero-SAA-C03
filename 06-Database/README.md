@@ -1,4 +1,4 @@
-# Module 05: Databases (RDS, Aurora, DynamoDB)
+# Module 06: Databases (RDS, Aurora, DynamoDB)
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
 > Curriculum track: **Storage and data** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 6-8 hrs
@@ -67,4 +67,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Storage (S3, EBS, EFS, FSx)](../04-Storage/README.md)  |  [Main](../README.md)  |  [Next: Networking (VPC, Route 53, CloudFront) ->](../06-Networking/README.md)
+[<- Previous: Storage (S3, EBS, EFS, FSx)](../05-Storage/README.md)  |  [Main](../README.md)  |  [Next: Migration, Transfer & Hybrid ->](../07-Migration/README.md)

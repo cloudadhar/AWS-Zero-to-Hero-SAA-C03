@@ -1,4 +1,4 @@
-# Module 04: Storage (S3, EBS, EFS, FSx)
+# Module 05: Storage (S3, EBS, EFS, FSx)
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
 > Curriculum track: **Storage and data** | Exam area: **Domain 1/2/4** | Difficulty: *** | Study time: 6-8 hrs
@@ -70,4 +70,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Compute (EC2, Lambda, Containers)](../03-Compute/README.md)  |  [Main](../README.md)  |  [Next: Databases (RDS, Aurora, DynamoDB) ->](../05-Database/README.md)
+[<- Previous: Compute (EC2, Lambda, Containers)](../04-Compute/README.md)  |  [Main](../README.md)  |  [Next: Databases (RDS, Aurora, DynamoDB) ->](../06-Database/README.md)
