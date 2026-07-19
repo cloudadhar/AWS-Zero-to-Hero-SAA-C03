@@ -1,5 +1,5 @@
 # Personal Score Log
 
-| Date | Test | Score | % | Notes |
+| Attempt | Test | Score | Percentage | Notes |
 |---|---|---|---|---|
 |  |  |  |  |  |

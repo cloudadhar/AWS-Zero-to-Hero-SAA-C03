@@ -1,20 +1,36 @@
-# 06: Networking (VPC, Route 53, CloudFront) - Hands-On Lab
+# Challenge 06: Secure Two-AZ VPC
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S3, S8, S9**.
+## Objective
 
-## Goal
-Build a 2-AZ VPC with public/private subnets and a private S3 path.
+Build and validate a two-Availability-Zone VPC with controlled public access, private workload egress, private S3 connectivity, and layered network controls.
 
-## Steps
-1. Create a VPC (10.0.0.0/16) with public + private subnets in 2 AZs.
-2. Attach an IGW; add a NAT Gateway in a public subnet.
-3. Wire route tables: public -> IGW, private -> NAT.
-4. Add an S3 Gateway Endpoint and confirm private `aws s3 ls`.
-5. Compare SG (stateful) vs NACL (stateless) by blocking a port.
+## Use
 
-## Cleanup (avoid charges)
-Delete NAT (to stop charges), endpoints, then the VPC.
+- Amazon VPC and a non-overlapping CIDR plan
+- Public and private subnets across two Availability Zones
+- Route tables and Internet Gateway
+- NAT Gateway or a justified alternative
+- Security Groups and Network ACLs
+- S3 Gateway Endpoint
+- VPC Flow Logs
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- Public and private subnet classification must be proven through routing.
+- Private workloads must not require public IPv4 addresses.
+- Security Groups must be least-privileged.
+- The NACL test must show stateless behaviour and return-path considerations.
+- The design must address NAT availability and cost.
+
+## Proof of completion
+
+- Architecture diagram and CIDR table
+- Route and subnet-association evidence
+- Private S3 access without an internet path
+- Security Group versus NACL test result
+- Flow Logs evidence for accepted and rejected traffic
+- NAT design trade-off
+
+## Cleanup targets
+
+Remove NAT Gateways, Elastic IPs, Interface Endpoints, temporary compute, Flow Logs, log groups, and other billable network resources.

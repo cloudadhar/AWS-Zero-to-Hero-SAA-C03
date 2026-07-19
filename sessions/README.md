@@ -1,36 +1,39 @@
-# 13 Live Weekend Sessions - Module Map
+# Curriculum Session Map
 
-> AWS Zero-to-Hero (SAA-C03) - CloudAdhar x TrainWithShubham Weekend Batch  
-> 40 hours - Sat + Sun - 3 hrs each (final mock day 4 hrs).
+> **Gangadhar Ure (CloudAdhar) x TrainWithShubham**
+> Topic order for the #10WeeksOfAWS SAA-C03 learning path. Calendar dates are intentionally omitted so learners can follow it live or self-paced.
 
-Each session: **Concept -> Live Demo (LAB.md) -> Exam patterns -> 10-MCQ mock -> LAB assignment.**
+## Completed foundation blocks
 
-| # | Date | Theme | Modules | Milestone |
-|---|------|-------|---------|-----------|
-| S1 |  | Cloud Foundations + IAM | [01](../01-AWS-Fundamentals/README.md) [02](../02-IAM/README.md) | Quiz 1 + secured account |
-| S2 |  | IAM Roles + Organizations | [02](../02-IAM/README.md) [07](../07-Security/README.md) | Lab: Org + SCP + cross-account role |
-| S3 |  | VPC Networking End-to-End | [06](../06-Networking/README.md) | Lab: 2-AZ VPC + Project 1 start |
-| S4 |  | EC2 + EBS Storage | [03](../03-Compute/README.md) [04](../04-Storage/README.md) | Lab: EC2 + EBS snapshot |
-| S5 |  | Auto Scaling + Load Balancing | [03](../03-Compute/README.md) [12](../12-Architecture-Patterns/README.md) | Mini-Mock 1 |
-| S6 |  | S3 + EFS/FSx | [04](../04-Storage/README.md) | Project 1 due |
-| S7 |  | Databases + Caching | [05](../05-Database/README.md) | Lab: RDS failover + DynamoDB |
-| S8 |  | Route 53 + CloudFront + Edge | [06](../06-Networking/README.md) [12](../12-Architecture-Patterns/README.md) | Mini-Mock 2 + Project 2 start |
-| S9 |  | Hybrid + DR & Backup | [10](../10-Migration/README.md) [06](../06-Networking/README.md) | Project 3 start |
-| S10 |  | Messaging, Events & Serverless | [08](../08-Application-Integration/README.md) [03](../03-Compute/README.md) | Project 2 due |
-| S11 |  | Containers + Security | [03](../03-Compute/README.md) [07](../07-Security/README.md) | Project 3 due |
-| S12 |  | Analytics, AI/ML & Integration | [11](../11-Analytics/README.md) | Project 4 + Capstone start |
-| S13 |  | Observability + Cost + FULL MOCK | [09](../09-Monitoring/README.md) [13](../13-Cost-Optimization/README.md) [14](../14-Practice/README.md) | Full Mock + Project 4/Capstone due |
+| Block | Topics | Quiz |
+|---|---|---|
+| Cloud foundations | Cloud concepts, service models, global infrastructure, Shared Responsibility, account safety, billing, budgets, and Well-Architected pillars | [Foundations quiz](../01-AWS-Fundamentals/PRACTICE-QUESTIONS.md) |
+| IAM fundamentals | Users, groups, policies, JSON policy syntax, least privilege, and permission boundaries | [Combined IAM quiz](../02-IAM/PRACTICE-QUESTIONS.md) |
+| IAM roles and STS | Trust policies, permission policies, `AssumeRole`, instance profiles, temporary credentials, and least-privilege EC2-to-S3 access | [Combined IAM quiz](../02-IAM/PRACTICE-QUESTIONS.md) |
+| Multi-account governance | Organizations, OUs, SCPs, Identity Center, cross-account access, STS sessions, and consolidated billing | [Combined IAM quiz](../02-IAM/PRACTICE-QUESTIONS.md) |
+| VPC Parts 1 and 2 - merged | CIDR, subnets, routing, IPv4/IPv6, IGW, NAT, Security Groups, NACLs, endpoints, peering, Transit Gateway, Flow Logs, and a two-AZ lab | No standalone quiz |
 
-**Total = 12 x 3h + 1 x 4h = 40 hours.**
+## Remaining curriculum sequence
 
-## Per-session rhythm (3 hrs)
-```
-0:00-0:10  Review yesterday's 10-MCQ misses
-0:10-0:20  Agenda + where it sits in the exam (domain %)
-0:20-1:10  CONCEPT (what + why)
-1:10-1:20  Break
-1:20-2:10  LIVE DEMO (build in the console)
-2:10-2:35  EXAM PATTERNS + trigger words
-2:35-2:50  10-MCQ live mock + explain each
-2:50-3:00  Practice Lab assignment + Q&A
-```
+| # | Theme | Key coverage | Milestone |
+|---|---|---|---|
+| 1 | EC2 fundamentals | Instance families, AMIs, Image Builder, key pairs, User Data, IMDSv2, and pricing options | Launch an IMDSv2-only web instance |
+| 2 | EC2 storage | EBS types, snapshots, encryption, Multi-Attach, Fast Snapshot Restore, instance store, and placement groups | Restore and validate an EBS snapshot |
+| 3 | Auto Scaling | Launch templates, scaling policies, lifecycle hooks, warm pools, health checks, and mixed instances | ASG with target tracking |
+| 4 | Elastic Load Balancing | ALB, NLB, GWLB, routing rules, sticky sessions, cross-zone behaviour, draining, and health checks | Path-based routing and mini-mock |
+| 5 | S3 foundations | Buckets, storage classes, lifecycle, Object Lock, Transfer Acceleration, multipart upload, and cost | Lifecycle-enabled versioned bucket |
+| 6 | S3 security and shared storage | Bucket policies, Block Public Access, pre-signed URLs, encryption, replication, EFS, and FSx | Highly available encrypted web project |
+| 7 | RDS and Aurora | Multi-AZ, read replicas, backups, PITR, snapshots, Aurora architecture, Global Database, and RDS Proxy | Failover and read-scaling lab |
+| 8 | DynamoDB and caching | Keys, indexes, capacity, Streams, TTL, Global Tables, transactions, DAX, Redis, and Memcached | E-commerce access-pattern model |
+| 9 | Route 53 | Hosted zones, record types, routing policies, health checks, DNSSEC, and private DNS | Weighted and failover routing lab |
+| 10 | Edge delivery and protection | CloudFront, OAC, signed URLs/cookies, edge compute, Global Accelerator, and WAF | Private origin and edge-security lab |
+| 11 | Hybrid networking | VPN, Direct Connect, VIFs, Direct Connect Gateway, Transit Gateway, peering, and PrivateLink | Hybrid architecture decision guide |
+| 12 | Disaster recovery and backup | RTO/RPO, DR strategies, AWS Backup, Vault Lock, Elastic Disaster Recovery, and global data services | Multi-Region DR runbook |
+| 13 | Messaging and streaming | SQS, SNS, EventBridge, Kinesis, DLQs, fanout, filtering, Pipes, shards, and enhanced fan-out | Event-driven fanout lab |
+| 14 | Serverless applications | Lambda, API Gateway, authorizers, Step Functions, error handling, concurrency, and App Runner | Serverless image pipeline |
+| 15 | Containers | ECS, EKS, Fargate, ECR, capacity providers, IRSA, lifecycle policies, and platform selection | Deploy a container from ECR |
+| 16 | Security services | KMS, Secrets Manager, Parameter Store, ACM, WAF, Shield, GuardDuty, Macie, and Inspector | Security service decision table and mini-mock |
+| 17 | Observability and audit | CloudWatch, Logs Insights, alarms, Synthetics, CloudTrail, Config, X-Ray, ServiceLens, and OpenTelemetry | Monitoring and audit evidence |
+| 18 | Cost and architecture review | Cost Explorer, Budgets, CUR, Savings Plans, Spot, Trusted Advisor, Compute Optimizer, Storage Lens, and Well-Architected | Cost-refactor project and full mock |
+
+Return to the [ten-week roadmap](../README.md#ten-week-roadmap).

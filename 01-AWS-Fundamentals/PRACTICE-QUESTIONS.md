@@ -89,21 +89,21 @@ D. 800/1000
 ---
 
 ### Question 5
-A startup wants the lowest cost to experiment for 12 months. What do you recommend?
+A learner wants to explore eligible AWS services while keeping spending visible. What should the learner review first?
 
-A. Dedicated Hosts
+A. Dedicated Hosts without a budget
 
 B. AWS Free Tier
 
-C. Reserved Instances
+C. Reserved Instances for every experiment
 
-D. Savings Plans
+D. An unrestricted administrator account
 
 <details><summary>Show Answer</summary>
 
 **Answer: B**
 
-**Explanation:** Free Tier gives 12-month and always-free offers - ideal for learning and experiments.
+**Explanation:** Review current Free Tier eligibility and limits before creating resources, then use Budgets and billing alerts. Free Tier does not mean every AWS service is free.
 
 </details>
 

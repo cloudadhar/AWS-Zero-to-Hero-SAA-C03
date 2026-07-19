@@ -1,7 +1,7 @@
 # Module 13: Cost Optimization & FinOps
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
-> Live session(s): **S13** | Exam area: **Domain 4 - Cost (20%)** | Difficulty: ** | Study time: 3-4 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> Roadmap coverage: **Week 10** | Exam area: **Domain 4 - Cost (20%)** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
 Pricing models, right-sizing, S3 lifecycle, Savings Plans, Cost Explorer, Budgets and the Well-Architected cost pillar.
@@ -59,7 +59,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
 - `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
-- `PRACTICE-QUESTIONS.md` - exam-style questions + explanations
 - `LAB.md` - the hands-on lab for this module
 
 ---

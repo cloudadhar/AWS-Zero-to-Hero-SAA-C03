@@ -1,0 +1,20 @@
+name: Leaderboard data check
+
+on:
+  pull_request:
+    paths:
+      - "leaderboard/**"
+      - "scripts/validate_leaderboard.py"
+      - ".github/workflows/leaderboard-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate reviewed scores
+        run: python3 scripts/validate_leaderboard.py

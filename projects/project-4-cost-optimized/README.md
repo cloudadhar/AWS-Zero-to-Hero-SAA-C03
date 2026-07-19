@@ -1,6 +1,6 @@
 # Project 4 - Cost-Optimized Serverless Refactor
 
-> CloudAdhar portfolio build - target window: **S12-S13**
+> #10WeeksOfAWS portfolio challenge by Gangadhar Ure (CloudAdhar) x TrainWithShubham
 
 ## Brief
 Re-engineer Project 2 to serverless and cut cost by >= 40%.
@@ -17,10 +17,9 @@ Re-engineer Project 2 to serverless and cut cost by >= 40%.
 - [ ] Diagram + README
 - [ ] Live URL
 
-## How to submit
-1. Push code + README + diagram to your GitHub repo.
-2. Add the repo link here and in `mock-tests/score-log.md`.
-3. Demo it in the next live session.
+## Submission
+
+Follow the repository [submission guide](../../SUBMISSION_GUIDE.md). Share the outcome, evidence, decisions, and cleanup confirmation rather than a click-by-click tutorial.
 
 ## 6-Pillar self-review
 Operational Excellence | Security | Reliability | Performance | Cost | Sustainability

@@ -1,4 +1,8 @@
 # Changelog
 
-## 26 Jun 2026
-- Initial CloudAdhar SAA-C03 batch repo: 14 modules, sessions map, 4 projects + capstone, mock tracker, docs.
+## Public learner release
+
+- Aligned the repository with the #10WeeksOfAWS SAA-C03 roadmap.
+- Added learner safety, contribution, and submission guidance.
+- Published quizzes only for completed topics.
+- Removed calendar dates so the curriculum works for live and self-paced learners.

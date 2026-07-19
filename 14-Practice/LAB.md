@@ -1,20 +1,32 @@
-# 14: Practice & Exam Prep - Hands-On Lab
+# Challenge 14: Exam Readiness Review
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S5, S8, S13**.
+## Objective
 
-## Goal
-Run a full timed mock and a structured review.
+Demonstrate consistent SAA-C03 readiness through timed practice, domain analysis, and evidence-based revision.
 
-## Steps
-1. Take a 65-question, 130-minute timed mock with no breaks.
-2. Score by domain; list every wrong answer.
-3. Write one sentence on WHY each miss was wrong.
-4. Re-study the weakest domain's module.
-5. Retake after 48 hours; target 80%+ twice.
+## Use
 
-## Cleanup (avoid charges)
-None - keep your score log in mock-tests/.
+- A reputable timed SAA-C03 mock
+- The repository score log
+- SAA-C03 domain mapping
+- Official AWS documentation
+- A weak-topic revision plan
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- Use original or authorized practice questions only; never use dumps.
+- Follow realistic exam timing and conditions.
+- Review why each incorrect option is wrong, not only why the answer is correct.
+- Certification readiness requires at least 80% on two consecutive timed mocks.
+
+## Proof of completion
+
+- Sanitized score record by domain
+- Incorrect-answer analysis
+- Ranked weak-topic list
+- Evidence of targeted revision
+- Two qualifying consecutive mock results before exam booking
+
+## Cleanup targets
+
+No AWS resources are required. Keep only sanitized score and revision records.

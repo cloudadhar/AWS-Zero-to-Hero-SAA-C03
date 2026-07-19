@@ -1,20 +1,33 @@
-# 07: Security & Encryption - Hands-On Lab
+# Challenge 07: Layered AWS Security Controls
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S2, S11**.
+## Objective
 
-## Goal
-Encrypt with KMS, store a rotating secret, and enable GuardDuty.
+Protect data, secrets, and an internet-facing workload with appropriate AWS security services and explain what each control detects or prevents.
 
-## Steps
-1. Create a KMS key; enable SSE-KMS on an S3 bucket; upload an object.
-2. Store a DB password in Secrets Manager and enable rotation.
-3. Enable GuardDuty and review sample findings.
-4. Attach AWS WAF to an ALB with the SQLi managed rule.
-5. Turn on Security Hub and view the consolidated score.
+## Use
 
-## Cleanup (avoid charges)
-Disable GuardDuty/Security Hub; schedule KMS key deletion (7-30d).
+- AWS KMS
+- Amazon S3 encryption
+- AWS Secrets Manager or Systems Manager Parameter Store
+- AWS WAF
+- Amazon GuardDuty
+- AWS Security Hub, Amazon Inspector, or Amazon Macie
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- Secrets must not appear in code, screenshots, or repository history.
+- Key and resource policies must follow least privilege.
+- WAF protection must address a defined web threat.
+- Findings must be interpreted, not merely enabled.
+
+## Proof of completion
+
+- Encrypted-data and secret-access evidence
+- Sanitized key-policy or access-decision explanation
+- WAF rule and test result
+- Security finding classification and recommended response
+- Comparison of preventive and detective controls
+
+## Cleanup targets
+
+Disable challenge-only paid security services, remove test secrets and protected resources, and schedule deletion of challenge-only KMS keys when appropriate.

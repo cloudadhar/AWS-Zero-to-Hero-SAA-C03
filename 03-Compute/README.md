@@ -1,7 +1,7 @@
 # Module 03: Compute (EC2, Lambda, Containers)
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
-> Live session(s): **S4, S10, S11** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 8-10 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> Roadmap coverage: **Weeks 4, 5, 9, and 10** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 8-10 hrs
 
 ## Overview
 EC2 families & pricing, EBS/instance store, Auto Scaling, ELB, Lambda & serverless, and containers (ECS/EKS/Fargate). The compute core.
@@ -68,7 +68,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
 - `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
-- `PRACTICE-QUESTIONS.md` - exam-style questions + explanations
 - `LAB.md` - the hands-on lab for this module
 
 ---

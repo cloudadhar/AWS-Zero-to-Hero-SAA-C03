@@ -2,102 +2,115 @@
 
 <img src="assets/aws-saa-badge.png" width="120" alt="AWS Certified Solutions Architect - Associate"/>
 
-# AWS Zero-to-Hero (SAA-C03)
+# #10WeeksOfAWS
 
-### CloudAdhar x TrainWithShubham - Weekend Batch - Complete Study Repo
+### Learn AWS the way you will actually use it - one week at a time, in public.
 
-[![AWS SAA-C03](https://img.shields.io/badge/AWS-SAA--C03-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)](https://trainwithcloudadhar.com)
-[![Course](https://img.shields.io/badge/Course-Zero%20to%20Hero-2EA44F?style=for-the-badge&logo=amazon&logoColor=white)](https://trainwithcloudadhar.com)
-![Live](https://img.shields.io/badge/Live-40%20Hours-1E90FF?style=for-the-badge)
-![Modules](https://img.shields.io/badge/Modules-14-8A2BE2?style=for-the-badge)
-![Projects](https://img.shields.io/badge/Projects-4%20%2B%20Capstone-FF1493?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-FFD93D?style=for-the-badge)
+**Gangadhar Ure (CloudAdhar) x TrainWithShubham**
+Community challenge for **AWS Certified Solutions Architect - Associate (SAA-C03)**
+
+[![AWS SAA-C03](https://img.shields.io/badge/AWS-SAA--C03-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
+[![License](https://img.shields.io/badge/License-MIT-FFD93D?style=for-the-badge)](LICENSE)
 
 [![CloudAdhar Website](https://img.shields.io/badge/CloudAdhar-Website-0A66C2?style=flat-square&logo=googlechrome&logoColor=white)](https://trainwithcloudadhar.com)
-[![CloudAdhar YouTube](https://img.shields.io/badge/YouTube-cloudadhar-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@cloudadhar)
-[![CloudAdhar Instagram](https://img.shields.io/badge/Instagram-cloudadhar-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/cloudadhar)
-
+[![CloudAdhar YouTube](https://img.shields.io/badge/YouTube-CloudAdhar-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@cloudadhar)
 [![TrainWithShubham Website](https://img.shields.io/badge/TrainWithShubham-Website-FF6F00?style=flat-square&logo=googlechrome&logoColor=white)](https://trainwithshubham.com)
 [![TrainWithShubham YouTube](https://img.shields.io/badge/YouTube-TrainWithShubham-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@TrainWithShubham)
-[![TrainWithShubham Instagram](https://img.shields.io/badge/Instagram-trainwithshubham-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/trainwithshubham__)
 
 **Understand -> Build -> Practice -> Certify -> Apply**
 
 </div>
 
-> Live, hands-on, project-driven prep by **Gangadhar Ure** (AWS SAA + SAP + CKA - 12+ yrs - 100+ production apps) x **Shubham** (TrainWithShubham).
+## What this is
 
----
+**#10WeeksOfAWS** is a free, community-driven learning challenge that takes you from AWS foundations to SAA-C03 readiness. Each week groups related services so you can understand the concepts, build in your own AWS account, practise exam decisions, and explain what you learned in public.
 
-## What makes this batch different
-- **40 hours live** (Sat + Sun, 3 hrs) - more guided time than most self-paced courses.
-- **Hands-on lab every session** - you build it, not just watch it (see each module's `LAB.md`).
-- **4 portfolio projects + a capstone** - real architecture on your GitHub.
-- **Per-session 10-MCQ mocks** + mini-mocks + a full timed mock.
-- **Resume + interview prep** and enterprise war-stories.
+The challenge is inspired by [#90DaysOfDevOps](https://github.com/TrainWithShubham/90DaysOfDevOps), with a weekly rhythm that gives you enough room to learn deeply and produce proof of work.
 
-## Exam at a glance
-| Item | Detail |
+## How each week works
+
+| Section | What it gives you |
 |---|---|
-| Code | SAA-C03 |
-| Questions | 65 |
-| Duration | 130 min |
-| Pass | 720 / 1000 |
-| Cost | $150 |
-| Validity | 3 years |
+| Theory and concepts | The must-know ideas and why they matter for the exam and the job |
+| Hands-on challenges | The objective, AWS services, constraints, proof, and cleanup targets - without implementation walkthroughs |
+| Carry-forward | Security, observability, reliability, and cost habits used across later weeks |
+| Exam mapping | The SAA-C03 domains covered by the topic |
+| Learn in public | A GitHub, LinkedIn, or X post you can adapt and share |
 
-### Exam Domains
+## How to take part
 
-![Secure](https://img.shields.io/badge/Secure-30%25-D13212?style=flat-square) ![Resilient](https://img.shields.io/badge/Resilient-26%25-EC7211?style=flat-square) ![High-Performing](https://img.shields.io/badge/High--Performing-24%25-1E90FF?style=flat-square) ![Cost](https://img.shields.io/badge/Cost-20%25-2EA44F?style=flat-square)
+1. Star and fork this repository.
+2. Start with the [learner setup guide](00-START-HERE/README.md).
+3. Study the weekly theme and solve the linked challenges in your own AWS account.
+4. Save sanitized notes, diagrams, commands, and screenshots in your fork.
+5. Open a pull request when you want community review.
+6. Share what you learned with `#10WeeksOfAWS`, `#CloudAdhar`, and `#TrainWithShubham`.
 
-## 14 Study Modules
-| # | Module | Live session | Files |
-|---|--------|-------------|-------|
-| 01 | [AWS Fundamentals](01-AWS-Fundamentals/README.md) | S1 | [Ultra](01-AWS-Fundamentals/ULTRA-FAST-LEARN.md) / [Fast](01-AWS-Fundamentals/FAST-LEARN.md) / [Diagrams](01-AWS-Fundamentals/DIAGRAMS.md) / [Q](01-AWS-Fundamentals/PRACTICE-QUESTIONS.md) / [Lab](01-AWS-Fundamentals/LAB.md) |
-| 02 | [Identity & Access Management](02-IAM/README.md) | S1-S2 | [Ultra](02-IAM/ULTRA-FAST-LEARN.md) / [Fast](02-IAM/FAST-LEARN.md) / [Diagrams](02-IAM/DIAGRAMS.md) / [Q](02-IAM/PRACTICE-QUESTIONS.md) / [Lab](02-IAM/LAB.md) |
-| 03 | [Compute (EC2, Lambda, Containers)](03-Compute/README.md) | S4, S10, S11 | [Ultra](03-Compute/ULTRA-FAST-LEARN.md) / [Fast](03-Compute/FAST-LEARN.md) / [Diagrams](03-Compute/DIAGRAMS.md) / [Q](03-Compute/PRACTICE-QUESTIONS.md) / [Lab](03-Compute/LAB.md) |
-| 04 | [Storage (S3, EBS, EFS, FSx)](04-Storage/README.md) | S4, S6 | [Ultra](04-Storage/ULTRA-FAST-LEARN.md) / [Fast](04-Storage/FAST-LEARN.md) / [Diagrams](04-Storage/DIAGRAMS.md) / [Q](04-Storage/PRACTICE-QUESTIONS.md) / [Lab](04-Storage/LAB.md) |
-| 05 | [Databases (RDS, Aurora, DynamoDB)](05-Database/README.md) | S7 | [Ultra](05-Database/ULTRA-FAST-LEARN.md) / [Fast](05-Database/FAST-LEARN.md) / [Diagrams](05-Database/DIAGRAMS.md) / [Q](05-Database/PRACTICE-QUESTIONS.md) / [Lab](05-Database/LAB.md) |
-| 06 | [Networking (VPC, Route 53, CloudFront)](06-Networking/README.md) | S3, S8, S9 | [Ultra](06-Networking/ULTRA-FAST-LEARN.md) / [Fast](06-Networking/FAST-LEARN.md) / [Diagrams](06-Networking/DIAGRAMS.md) / [Q](06-Networking/PRACTICE-QUESTIONS.md) / [Lab](06-Networking/LAB.md) |
-| 07 | [Security & Encryption](07-Security/README.md) | S2, S11 | [Ultra](07-Security/ULTRA-FAST-LEARN.md) / [Fast](07-Security/FAST-LEARN.md) / [Diagrams](07-Security/DIAGRAMS.md) / [Q](07-Security/PRACTICE-QUESTIONS.md) / [Lab](07-Security/LAB.md) |
-| 08 | [Application Integration & Serverless](08-Application-Integration/README.md) | S10 | [Ultra](08-Application-Integration/ULTRA-FAST-LEARN.md) / [Fast](08-Application-Integration/FAST-LEARN.md) / [Diagrams](08-Application-Integration/DIAGRAMS.md) / [Q](08-Application-Integration/PRACTICE-QUESTIONS.md) / [Lab](08-Application-Integration/LAB.md) |
-| 09 | [Monitoring & Observability](09-Monitoring/README.md) | S13 | [Ultra](09-Monitoring/ULTRA-FAST-LEARN.md) / [Fast](09-Monitoring/FAST-LEARN.md) / [Diagrams](09-Monitoring/DIAGRAMS.md) / [Q](09-Monitoring/PRACTICE-QUESTIONS.md) / [Lab](09-Monitoring/LAB.md) |
-| 10 | [Migration, Transfer & Hybrid](10-Migration/README.md) | S9 | [Ultra](10-Migration/ULTRA-FAST-LEARN.md) / [Fast](10-Migration/FAST-LEARN.md) / [Diagrams](10-Migration/DIAGRAMS.md) / [Q](10-Migration/PRACTICE-QUESTIONS.md) / [Lab](10-Migration/LAB.md) |
-| 11 | [Analytics & AI/ML](11-Analytics/README.md) | S12 | [Ultra](11-Analytics/ULTRA-FAST-LEARN.md) / [Fast](11-Analytics/FAST-LEARN.md) / [Diagrams](11-Analytics/DIAGRAMS.md) / [Q](11-Analytics/PRACTICE-QUESTIONS.md) / [Lab](11-Analytics/LAB.md) |
-| 12 | [Architecture Patterns](12-Architecture-Patterns/README.md) | S5, S8, capstone | [Ultra](12-Architecture-Patterns/ULTRA-FAST-LEARN.md) / [Fast](12-Architecture-Patterns/FAST-LEARN.md) / [Diagrams](12-Architecture-Patterns/DIAGRAMS.md) / [Q](12-Architecture-Patterns/PRACTICE-QUESTIONS.md) / [Lab](12-Architecture-Patterns/LAB.md) |
-| 13 | [Cost Optimization & FinOps](13-Cost-Optimization/README.md) | S13 | [Ultra](13-Cost-Optimization/ULTRA-FAST-LEARN.md) / [Fast](13-Cost-Optimization/FAST-LEARN.md) / [Diagrams](13-Cost-Optimization/DIAGRAMS.md) / [Q](13-Cost-Optimization/PRACTICE-QUESTIONS.md) / [Lab](13-Cost-Optimization/LAB.md) |
-| 14 | [Practice & Exam Prep](14-Practice/README.md) | S5, S8, S13 | [Ultra](14-Practice/ULTRA-FAST-LEARN.md) / [Fast](14-Practice/FAST-LEARN.md) / [Diagrams](14-Practice/DIAGRAMS.md) / [Q](14-Practice/PRACTICE-QUESTIONS.md) / [Lab](14-Practice/LAB.md) |
+Read [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md) before submitting work.
 
-## Repo Map
-```
+## Learner leaderboard
+
+Reviewed challenge submissions can earn up to 100 points for documentation, architecture, validation evidence, security and sanitization, cleanup, and reflection. Learner rankings and community contributor recognition are kept separate.
+
+[View the top-five learner leaderboard, scoring rubric, and Copilot review model](leaderboard/README.md)
+
+## Ten-week roadmap
+
+| Week | Theme | SAA-C03 domain | Modules |
+|---|---|---|---|
+| 1 | Cloud foundations and IAM users, groups, policies, MFA, billing, and account safety | D1 - Secure | [Fundamentals](01-AWS-Fundamentals/README.md), [IAM](02-IAM/README.md) |
+| 2 | IAM roles, STS, temporary credentials, Organizations, SCPs, and IAM Identity Center | D1 - Secure | [IAM](02-IAM/README.md), [Security](07-Security/README.md) |
+| 3 | VPC fundamentals, CIDR, subnets, routing, NAT, Security Groups, NACLs, endpoints, peering, Transit Gateway, and Flow Logs | D1 / D2 / D3 / D4 | [Networking](06-Networking/README.md), [Secure VPC project](projects/project-1-secure-vpc/README.md) |
+| 4 | EC2 essentials, AMIs, IMDSv2, pricing models, EBS, snapshots, instance store, and placement groups | D2 / D4 | [Compute](03-Compute/README.md), [Storage](04-Storage/README.md) |
+| 5 | Auto Scaling, launch templates, ALB, NLB, GWLB, health checks, and the first mini-mock | D2 / D3 | [Compute](03-Compute/README.md), [Architecture](12-Architecture-Patterns/README.md) |
+| 6 | S3 foundations, storage classes, lifecycle, security, encryption, replication, EFS, and FSx | D1 / D3 / D4 | [Storage](04-Storage/README.md) |
+| 7 | RDS, Aurora, DynamoDB, DAX, ElastiCache, backup, failover, and scaling decisions | D2 / D3 | [Databases](05-Database/README.md) |
+| 8 | Route 53, CloudFront, Global Accelerator, edge security, hybrid connectivity, backup, and disaster recovery | D2 / D3 | [Networking](06-Networking/README.md), [Migration and hybrid](10-Migration/README.md) |
+| 9 | SQS, SNS, EventBridge, Kinesis, Lambda, API Gateway, Step Functions, and App Runner | D2 / D3 | [Application integration](08-Application-Integration/README.md), [Compute](03-Compute/README.md) |
+| 10 | Containers, security services, analytics, observability, cost optimization, Well-Architected review, projects, and the full mock | D1-D4 | [Security](07-Security/README.md), [Analytics](11-Analytics/README.md), [Monitoring](09-Monitoring/README.md), [Cost](13-Cost-Optimization/README.md), [Practice](14-Practice/README.md) |
+
+SAA-C03 domain weights: **Design Secure Architectures 30%**, **Design Resilient Architectures 26%**, **Design High-Performing Architectures 24%**, and **Design Cost-Optimized Architectures 20%**.
+
+See the [curriculum session map](sessions/README.md) for the topic-level sequence.
+
+## Quiz availability
+
+Quizzes are published only for completed topics:
+
+- [AWS Foundations quiz](01-AWS-Fundamentals/PRACTICE-QUESTIONS.md)
+- [IAM, roles/STS, Organizations, SCPs, and Identity Center quiz](02-IAM/PRACTICE-QUESTIONS.md)
+
+There is no standalone VPC quiz because VPC Parts 1 and 2 were merged into the completed networking block. Quizzes for future topics will be added only after those topics are completed.
+
+## Repository map
+
+```text
 AWS-Zero-to-Hero-SAA-C03/
-  00-START-HERE/        Orientation + how the batch runs
-  01..14/               14 modules x 6 files (README, Ultra, Fast, Diagrams, Q, Lab)
-  sessions/             13 live weekend sessions mapped to modules
-  projects/             4 projects + capstone
-  mock-tests/           Score tracker + go/no-go rule
-  docs/                 Study guides + reference (trigger words, exam overview)
-  assets/               Logo / badge images
+  00-START-HERE/        Learner orientation and safety setup
+  01..14/               Topic modules, diagrams, notes, and labs
+  sessions/             Curriculum sequence without calendar dates
+  projects/             Portfolio projects and capstone
+  mock-tests/           Readiness tracker and exam strategy
+  docs/                 Study guides and official references
+  assets/               Repository images
 ```
 
-## Start here
-1. Read [00-START-HERE/README.md](00-START-HERE/README.md).
-2. Follow the [session map](sessions/README.md).
-3. Do every [LAB] and push [projects](projects/README.md) to your GitHub.
-4. Track readiness in [mock-tests](mock-tests/README.md) - book at 80%+ x2.
+## Guided learning
 
-## Disclaimer
-Community study material, **not** affiliated with AWS. All questions are original and exam-style - **no dumps**. AWS and related marks belong to Amazon.com, Inc.
+This public challenge is a community companion to the guided [AWS Zero to Hero - Solutions Architect Associate course](https://www.trainwithshubham.com/courses/AWS--Zero-To-Hero-2026-Solutions-Architect-Level-691452a5c26d79058b6982e6), taught by **Gangadhar Ure (CloudAdhar)** and **TrainWithShubham**.
 
----
-<div align="center">
+[Join the guided cohort](https://bit.ly/aws-saa-live)
 
-### AWS Zero-to-Hero (SAA-C03)
-**TrainWithShubham x CloudAdhar**
+## Cost and safety
 
-[![Star this repo](https://img.shields.io/badge/Star_this_repo-on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/cloudadhar/AWS-Zero-to-Hero-SAA-C03)
+- Use AWS Free Tier eligible resources wherever possible, but remember that Free Tier does not make every service free.
+- Create a budget alert before starting labs.
+- Never commit account IDs, access keys, secret keys, session tokens, private keys, MFA details, billing data, or unmasked console screenshots.
+- Run every cleanup step. Pay special attention to NAT Gateways, Elastic IPs, load balancers, databases, Interface Endpoints, EC2 instances, and EBS volumes.
+- Use a sandbox account and verify the active identity with `aws sts get-caller-identity` before running CLI commands.
 
-Made with care by **CloudAdhar x TrainWithShubham** - trainwithcloudadhar.com - trainwithshubham.com  
-_Generated 26 Jun 2026._
+## Community and license
 
-</div>
+Please read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CONTENT-POLICY.md](CONTENT-POLICY.md), and [GOVERNANCE.md](GOVERNANCE.md). This repository contains original educational content and no exam dumps.
+
+Licensed under the [MIT License](LICENSE). Built by the **Gangadhar Ure (CloudAdhar) x TrainWithShubham** community.

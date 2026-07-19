@@ -1,6 +1,6 @@
 # Project 3 - Multi-Region DR
 
-> CloudAdhar portfolio build - target window: **S9-S11**
+> #10WeeksOfAWS portfolio challenge by Gangadhar Ure (CloudAdhar) x TrainWithShubham
 
 ## Brief
 Aurora Global Database + Route 53 failover with an RTO under 5 minutes.
@@ -18,10 +18,9 @@ Aurora Global Database + Route 53 failover with an RTO under 5 minutes.
 - [ ] DR runbook
 - [ ] Diagram
 
-## How to submit
-1. Push code + README + diagram to your GitHub repo.
-2. Add the repo link here and in `mock-tests/score-log.md`.
-3. Demo it in the next live session.
+## Submission
+
+Follow the repository [submission guide](../../SUBMISSION_GUIDE.md). Share the outcome, evidence, decisions, and cleanup confirmation rather than a click-by-click tutorial.
 
 ## 6-Pillar self-review
 Operational Excellence | Security | Reliability | Performance | Cost | Sustainability

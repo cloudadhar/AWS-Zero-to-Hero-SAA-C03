@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="#10WeeksOfAWS learner leaderboard and community contributor dashboard">
+  <title>#10WeeksOfAWS Leaderboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Dashboard navigation">
+      <a class="brand" href="../README.md">#10WeeksOfAWS</a>
+      <div class="nav-links">
+        <a href="#standings">Standings</a>
+        <a href="#rubric">Rubric</a>
+        <a href="#contributors">Contributors</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Gangadhar Ure (CloudAdhar) x TrainWithShubham</p>
+      <h1>Learner progress, recognized fairly.</h1>
+      <p class="hero-copy">Reviewed challenge outcomes, strong documentation, safe AWS practice, and thoughtful architecture—not spending or copy-paste completion.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="../SUBMISSION_GUIDE.md">Submit your work</a>
+        <a class="button secondary" href="#rubric">View scoring rubric</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Leaderboard summary">
+      <article class="stat-card"><span id="learnerCount">0</span><p>Ranked learners</p></article>
+      <article class="stat-card"><span id="submissionCount">0</span><p>Reviewed challenges</p></article>
+      <article class="stat-card"><span id="averageScore">-</span><p>Community average</p></article>
+      <article class="stat-card accent"><span id="topScore">-</span><p>Highest average</p></article>
+    </section>
+
+    <section id="top-five" class="panel top-five-panel">
+      <div class="section-heading"><div><p class="eyebrow">Leading learners</p><h2>Top five</h2></div></div>
+      <div id="topFiveGrid" class="top-five-grid"></div>
+      <div id="emptyTopFive" class="empty-state" hidden><strong>The top five is ready.</strong><p>Reviewed learner scores will appear here after maintainer approval.</p></div>
+    </section>
+
+    <section id="standings" class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">Reviewed results</p><h2>All learner standings</h2></div>
+        <label class="search"><span class="sr-only">Search learners</span><input id="learnerSearch" type="search" placeholder="Search learner" autocomplete="off"></label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rank</th><th>Learner</th><th>Challenges</th><th>Average</th><th>Best</th><th>Evidence</th></tr></thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyLearners" class="empty-state" hidden>
+        <strong>The leaderboard is ready.</strong>
+        <p>The first maintainer-reviewed learner submission will appear here.</p>
+      </div>
+    </section>
+
+    <section id="rubric" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">100 points per challenge</p><h2>Scoring rubric</h2></div></div>
+      <div class="rubric-grid">
+        <article><span>25</span><h3>Documentation</h3><p>Clear objective, decisions, organized evidence, and explanation in the learner's own words.</p></article>
+        <article><span>20</span><h3>Architecture</h3><p>Correct service choices, useful diagram, resilience, and well-explained trade-offs.</p></article>
+        <article><span>20</span><h3>Validation evidence</h3><p>Working result, failure-path testing, and observations that prove understanding.</p></article>
+        <article><span>15</span><h3>Security and sanitization</h3><p>Least privilege, private-by-default design, and no credentials or account identifiers.</p></article>
+        <article><span>10</span><h3>Cleanup</h3><p>Billable resources removed with a clear cleanup confirmation.</p></article>
+        <article><span>10</span><h3>Reflection</h3><p>Lessons learned, troubleshooting, and what the learner would improve next.</p></article>
+      </div>
+    </section>
+
+    <section id="contributors" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">Community recognition</p><h2>Repository contributors</h2></div></div>
+      <p class="section-copy">Helpful reviews, documentation fixes, diagrams, accessibility improvements, and repository maintenance are recognized separately from learner rankings.</p>
+      <div id="contributorGrid" class="contributor-grid"></div>
+      <div id="emptyContributors" class="empty-state" hidden><strong>Contributor recognition is ready.</strong><p>Reviewed community contributions will appear here.</p></div>
+    </section>
+
+    <section class="principles">
+      <div><p class="eyebrow">Ranking principles</p><h2>Progress over competition.</h2></div>
+      <ul>
+        <li>Only reviewed submissions receive scores.</li>
+        <li>Average score determines rank; completed challenges break ties.</li>
+        <li>Expensive resources never earn extra points.</li>
+        <li>Learner scores and repository contributions remain separate.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><p>Built for the #10WeeksOfAWS community by Gangadhar Ure (CloudAdhar) x TrainWithShubham.</p></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

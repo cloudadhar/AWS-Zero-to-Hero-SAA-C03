@@ -1,20 +1,33 @@
-# 12: Architecture Patterns - Hands-On Lab
+# Challenge 12: Serverless Reference Architecture
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S5, S8, capstone**.
+## Objective
 
-## Goal
-Build the serverless reference architecture end-to-end.
+Build an end-to-end serverless application and justify its security, resilience, performance, and cost characteristics.
 
-## Steps
-1. Host a static page on S3 + CloudFront (OAC).
-2. Create an API Gateway HTTP API -> Lambda.
-3. Back the Lambda with a DynamoDB table (put/get).
-4. Add Route 53 (or default domain) and test end-to-end.
-5. Draw the architecture diagram and note the 6-Pillar mapping.
+## Use
 
-## Cleanup (avoid charges)
-Delete API GW, Lambda, DynamoDB, CloudFront, and the bucket.
+- Amazon S3 and CloudFront with Origin Access Control
+- Amazon API Gateway
+- AWS Lambda
+- Amazon DynamoDB
+- Amazon Route 53 or a managed application endpoint
+- CloudWatch observability
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- The S3 origin and data layer must not be publicly accessible.
+- API and Lambda permissions must follow least privilege.
+- The design must address retries, throttling, and failure handling.
+- No idle server capacity should be required.
+
+## Proof of completion
+
+- Working end-to-end request flow
+- Architecture diagram
+- Success and failure-path evidence
+- Security and observability controls
+- Well-Architected trade-off review
+
+## Cleanup targets
+
+Remove API, function, database, distribution, storage, DNS, and logging resources created only for the challenge.

@@ -1,7 +1,7 @@
 # Module 01: AWS Fundamentals
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
-> Live session(s): **S1** | Exam area: **Foundational** | Difficulty: * | Study time: 3-4 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> Roadmap coverage: **Week 1** | Exam area: **Foundational** | Difficulty: * | Study time: 3-4 hrs
 
 ## Overview
 Cloud computing models, the AWS global infrastructure, the Well-Architected 6 Pillars, the Free Tier, billing and the SAA-C03 exam blueprint. The mental model the whole exam sits on.

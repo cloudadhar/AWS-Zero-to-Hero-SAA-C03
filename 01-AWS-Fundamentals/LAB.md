@@ -1,20 +1,30 @@
-# 01: AWS Fundamentals - Hands-On Lab
+# Challenge 01: Secure AWS Learning Foundation
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S1**.
+## Objective
 
-## Goal
-Create and secure a Free Tier account and read the 6 Pillars in practice.
+Prepare a safe AWS learning environment and demonstrate that cost visibility and root-user protection are in place.
 
-## Steps
-1. Create an AWS Free Tier account (use a fresh email + payment card).
-2. Enable MFA on the root user; then STOP using root.
-3. Create an IAM admin user + group; sign in as that user.
-4. Set a billing alarm at $1 via CloudWatch + AWS Budgets.
-5. Pick any AWS service page and map it to one of the 6 Pillars.
+## Use
 
-## Cleanup (avoid charges)
-Nothing to delete; keep this account as your batch lab account.
+- AWS account security settings
+- Multi-factor authentication
+- IAM administrative access for daily work
+- AWS Budgets and billing visibility
+- AWS Well-Architected Framework
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- Do not use the root user for routine work.
+- Do not expose billing, identity, or MFA details in evidence.
+- The budget threshold must be suitable for a learning account.
+
+## Proof of completion
+
+- Sanitized evidence of root MFA and non-root daily access
+- A working budget alert
+- A short mapping of one AWS service to a Well-Architected pillar
+- One security or cost decision explained in your own words
+
+## Cleanup targets
+
+No temporary resources should remain. Keep only the security and billing guardrails needed for the learning account.

@@ -1,9 +1,10 @@
-# Study Roadmap - 40-Hour Weekend Batch
+# #10WeeksOfAWS Study Roadmap
 
-| Phase | Sessions | Focus |
+| Phase | Weeks | Focus |
 |---|---|---|
-| 1 Foundations & Core | S1-S4 | IAM, VPC, EC2/EBS |
-| 2 Scale, Storage & Edge | S5-S8 | ASG/ELB, S3, DB, Route 53/CloudFront |
-| 3 Resilience, Modern & Exam | S9-S13 | DR, serverless, containers, analytics, mock |
+| Foundations and security | 1-3 | Cloud foundations, IAM, multi-account governance, and VPC |
+| Core architecture | 4-7 | EC2, scaling, load balancing, storage, and databases |
+| Resilience and modern applications | 8-9 | Edge, hybrid, DR, messaging, streaming, and serverless |
+| Certification and portfolio sprint | 10 | Containers, security, analytics, observability, cost, projects, and full mock |
 
-See [../../sessions/README.md](../../sessions/README.md) for the full session map.
+See the [ten-week roadmap](../../README.md#ten-week-roadmap) and [curriculum session map](../../sessions/README.md).

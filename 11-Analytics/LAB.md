@@ -1,20 +1,33 @@
-# 11: Analytics & AI/ML - Hands-On Lab
+# Challenge 11: Serverless Analytics Pipeline
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S12**.
+## Objective
 
-## Goal
-Query a data lake with Athena and visualise it.
+Create a queryable data lake and demonstrate how file format and partitioning affect scan efficiency and cost.
 
-## Steps
-1. Upload sample CSV/JSON to an S3 'data lake' bucket.
-2. Crawl it with Glue to build a Data Catalog table.
-3. Query it in Athena; convert to Parquet and compare scan cost.
-4. Build a QuickSight dashboard on the Athena table.
-5. (Optional) Run Rekognition on a sample image.
+## Use
 
-## Cleanup (avoid charges)
-Delete Glue crawler/tables, QuickSight dataset, and the bucket.
+- Amazon S3
+- AWS Glue Data Catalog
+- Amazon Athena
+- Parquet or another columnar format
+- Amazon QuickSight or a documented visualization alternative
+- Optional Amazon Rekognition or Comprehend enrichment
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- Source and query-result locations must be separated.
+- The dataset must not contain sensitive data.
+- Partitioning and file-format choices must match the query pattern.
+- Cost comparison must use observable scan data.
+
+## Proof of completion
+
+- Data-flow architecture
+- Cataloged dataset and successful queries
+- Before-and-after scan comparison
+- Visualization of at least one useful insight
+- Format, partitioning, and cost trade-off explanation
+
+## Cleanup targets
+
+Remove challenge-only crawlers, catalog objects, query results, datasets, dashboards, and storage objects.

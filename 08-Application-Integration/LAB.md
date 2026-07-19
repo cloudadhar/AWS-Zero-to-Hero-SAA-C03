@@ -1,20 +1,33 @@
-# 08: Application Integration & Serverless - Hands-On Lab
+# Challenge 08: Decoupled Event-Driven Pipeline
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S10**.
+## Objective
 
-## Goal
-Build a decoupled, event-driven mini-pipeline.
+Build an event-driven workflow that decouples producers and consumers, supports fanout, and isolates failed messages.
 
-## Steps
-1. Create an SQS queue + DLQ; send and receive a test message.
-2. Create an SNS topic; subscribe email + the SQS queue (fan-out).
-3. Add an EventBridge schedule that triggers a Lambda every 5 min.
-4. Wire S3 upload -> SNS -> SQS -> Lambda processing.
-5. Force a failure and confirm the message lands in the DLQ.
+## Use
 
-## Cleanup (avoid charges)
-Delete the queues, topic, rule, and Lambda.
+- Amazon SQS and a dead-letter queue
+- Amazon SNS
+- Amazon EventBridge
+- AWS Lambda
+- An event source such as Amazon S3
+- CloudWatch logs and metrics
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- Producers must not depend directly on consumer availability.
+- Retry and dead-letter behaviour must be defined.
+- Duplicate or failed delivery must be considered.
+- Permissions must be scoped to the required event path.
+
+## Proof of completion
+
+- Architecture and event-flow diagram
+- Successful fanout or routed-event evidence
+- Deliberate failure reaching the dead-letter queue
+- Retry, idempotency, and observability explanation
+- SQS versus SNS versus EventBridge decision summary
+
+## Cleanup targets
+
+Remove queues, topics, event rules, functions, logs, and event-source resources created only for the challenge.

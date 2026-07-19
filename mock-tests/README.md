@@ -1,27 +1,30 @@
-# Mock Tests & Readiness Tracker
+# Mock Tests and Readiness Tracker
 
-> CloudAdhar go/no-go system. **Book the exam only at 80%+ on two consecutive timed mocks.**
+> Book the exam only after scoring at least **80% on two consecutive timed mocks** and reviewing every incorrect answer.
 
-## Cadence
-- **Every session:** 10 live MCQs (in each module's PRACTICE-QUESTIONS.md)
-- **Every weekend:** 20-question domain quiz
-- **S5 & S8:** Mini-Mock (timed)
-- **S13:** Full Mock (65 Q / 130 min)
+## Current quiz availability
+
+- [AWS Foundations](../01-AWS-Fundamentals/PRACTICE-QUESTIONS.md)
+- [IAM, roles/STS, Organizations, SCPs, and Identity Center](../02-IAM/PRACTICE-QUESTIONS.md)
+
+The VPC learning block has no standalone quiz. Future-topic quizzes will be published after those topics are completed.
 
 ## Score log
-| Date | Test | Score | % | Pass? | Weak domain |
-|------|------|-------|---|-------|-------------|
+
+| Attempt | Test | Score | Percentage | Pass? | Weak domain |
+|---|---|---|---|---|---|
 |  |  |  |  |  |  |
 
-Target: **80%+** twice in a row before booking.
+## Exam strategy
 
-## Exam-day strategy
-- ~2 min/question; first-pass easy, flag hard.
-- Eliminate two wrong, then choose on the constraint word.
-- Read the last line of the scenario first.
-- Target 720, not 1000.
+- Allow roughly two minutes per question; answer clear questions first and flag hard ones.
+- Read the final requirement before evaluating the scenario details.
+- Identify the constraint: most secure, most resilient, best performance, lowest cost, or least operational effort.
+- Eliminate options that violate the stated constraint.
+- Review every wrong answer and explain why the other options are weaker.
 
 ## Recommended external practice
-- Tutorials Dojo (Jon Bonso) timed mocks
-- AWS Official Practice Question Set (Skill Builder)
-- No dumps - protect your certification.
+
+- AWS Official Practice Question Set in AWS Skill Builder
+- Reputable timed mock providers
+- Never use exam dumps

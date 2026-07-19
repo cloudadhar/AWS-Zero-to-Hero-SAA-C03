@@ -1,7 +1,7 @@
 # Module 07: Security & Encryption
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
-> Live session(s): **S2, S11** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: *** | Study time: 5-7 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> Roadmap coverage: **Weeks 2, 8, and 10** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: *** | Study time: 5-7 hrs
 
 ## Overview
 KMS & encryption, Secrets Manager, GuardDuty, Macie, Inspector, Security Hub, WAF & Shield. The highest-weighted exam domain.
@@ -66,7 +66,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
 - `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
-- `PRACTICE-QUESTIONS.md` - exam-style questions + explanations
 - `LAB.md` - the hands-on lab for this module
 
 ---

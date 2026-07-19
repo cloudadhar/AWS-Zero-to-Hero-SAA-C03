@@ -1,7 +1,7 @@
 # Module 11: Analytics & AI/ML
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
-> Live session(s): **S12** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: ** | Study time: 3-4 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> Roadmap coverage: **Week 10** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
 Athena, Glue, EMR, Redshift, Kinesis, OpenSearch, QuickSight, Lake Formation - plus where SageMaker and AI APIs fit for SAA-C03.
@@ -63,7 +63,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
 - `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
-- `PRACTICE-QUESTIONS.md` - exam-style questions + explanations
 - `LAB.md` - the hands-on lab for this module
 
 ---

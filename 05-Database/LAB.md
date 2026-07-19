@@ -1,20 +1,33 @@
-# 05: Databases (RDS, Aurora, DynamoDB) - Hands-On Lab
+# Challenge 05: Resilient Relational and NoSQL Data
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S7**.
+## Objective
 
-## Goal
-Demonstrate RDS Multi-AZ failover and a DynamoDB table.
+Demonstrate relational database failover and model a small workload in DynamoDB using an access-pattern-first design.
 
-## Steps
-1. Launch an RDS MySQL with Multi-AZ enabled.
-2. Trigger 'Reboot with failover' and watch the AZ switch.
-3. Add a Read Replica and run a read query against it.
-4. Create a DynamoDB table (on-demand) and put/get an item.
-5. Enable DynamoDB Streams and note the event payload.
+## Use
 
-## Cleanup (avoid charges)
-Delete the RDS instance + replica and the DynamoDB table.
+- Amazon RDS or Amazon Aurora with Multi-AZ capability
+- Read scaling where appropriate
+- Backups or snapshots
+- Amazon DynamoDB
+- Partition and sort keys
+- DynamoDB Streams or TTL
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- Database access must remain private and least-privileged.
+- The DynamoDB key design must be driven by documented access patterns.
+- Failover or recovery behaviour must be tested and measured.
+- Avoid retaining billable database capacity after validation.
+
+## Proof of completion
+
+- Failover or recovery evidence and observations
+- Relational read-scaling decision
+- DynamoDB access-pattern table and key design
+- Successful item operations and Streams or TTL evidence
+- One availability/cost trade-off
+
+## Cleanup targets
+
+Remove relational databases, replicas, snapshots not required for evidence, DynamoDB tables, and cache resources created for the challenge.

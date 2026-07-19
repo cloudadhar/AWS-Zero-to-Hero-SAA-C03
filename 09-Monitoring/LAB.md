@@ -1,20 +1,34 @@
-# 09: Monitoring & Observability - Hands-On Lab
+# Challenge 09: Observable and Auditable Workload
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S13**.
+## Objective
 
-## Goal
-Wire metrics, an alarm, an audit trail and a config rule.
+Make a workload observable through metrics, logs, alarms, audit events, and configuration compliance.
 
-## Steps
-1. Create a CloudWatch alarm on EC2 CPU > 70% -> SNS email.
-2. Open CloudTrail Event history and find a recent API call.
-3. Enable an AWS Config rule: s3-bucket-public-read-prohibited.
-4. Install the CloudWatch agent and ship an app log.
-5. Build a simple dashboard with CPU + request count.
+## Use
 
-## Cleanup (avoid charges)
-Delete the alarm, dashboard, and Config rule.
+- Amazon CloudWatch metrics, logs, alarms, and dashboards
+- Amazon SNS notification
+- AWS CloudTrail
+- AWS Config
+- CloudWatch Logs Insights
+- AWS X-Ray or ServiceLens where appropriate
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- Every alarm must represent an actionable condition.
+- Evidence must distinguish operational telemetry from audit history.
+- Configuration compliance must address a defined risk.
+- Logs must not contain secrets or personal data.
+
+## Proof of completion
+
+- Dashboard showing meaningful workload signals
+- Tested alarm and notification
+- CloudTrail event interpretation
+- Config compliance result
+- Logs Insights query with a useful operational finding
+- Monitoring versus auditing explanation
+
+## Cleanup targets
+
+Remove challenge-only alarms, dashboards, log groups, notification topics, Config resources, and traces that can continue generating cost.

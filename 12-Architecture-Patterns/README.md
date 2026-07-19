@@ -1,7 +1,7 @@
 # Module 12: Architecture Patterns
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
-> Live session(s): **S5, S8, capstone** | Exam area: **All Domains** | Difficulty: *** | Study time: 4-6 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> Roadmap coverage: **Weeks 5, 8, and 10** | Exam area: **All Domains** | Difficulty: *** | Study time: 4-6 hrs
 
 ## Overview
 Reference architectures: 3-tier, serverless, microservices, event-driven and multi-Region - how the services combine on the exam.
@@ -55,7 +55,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
 - `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
-- `PRACTICE-QUESTIONS.md` - exam-style questions + explanations
 - `LAB.md` - the hands-on lab for this module
 
 ---

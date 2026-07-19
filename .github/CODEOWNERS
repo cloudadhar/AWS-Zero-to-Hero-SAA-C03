@@ -1,0 +1,5 @@
+# Every repository change requires review from the repository owner.
+* @cloudadhar
+
+# Protect the ownership and governance configuration itself.
+/.github/ @cloudadhar

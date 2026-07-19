@@ -1,20 +1,33 @@
-# 02: Identity & Access Management - Hands-On Lab
+# Challenge 02: Temporary Access and Organization Guardrails
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S1-S2**.
+## Objective
 
-## Goal
-Give EC2 access to S3 with a role (no keys) and set an Org SCP guardrail.
+Prove that an EC2 workload can read from Amazon S3 without long-term access keys, and demonstrate a multi-account guardrail.
 
-## Steps
-1. Create an IAM role with AmazonS3ReadOnlyAccess and EC2 as trusted entity.
-2. Launch a t2.micro, attach the role, SSH in, run `aws s3 ls` (works, no keys).
-3. In Organizations, create an OU and move a sandbox account in.
-4. Attach an SCP that denies all actions in an unused Region; verify the deny.
-5. Run IAM Access Analyzer and review any external findings.
+## Use
 
-## Cleanup (avoid charges)
-Terminate the EC2 instance; keep the role for later modules.
+- IAM role, trust policy, and permission policy
+- AWS STS temporary credentials
+- EC2 instance profile
+- Private Amazon S3 bucket
+- AWS Organizations, an OU, and an SCP
+- IAM Access Analyzer
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- The workload must not contain stored AWS credentials.
+- S3 access must follow least privilege and must not allow uploads.
+- The SCP must demonstrate an explicit deny without affecting a production account.
+- All organization and account identifiers must be masked.
+
+## Proof of completion
+
+- Sanitized assumed-role identity evidence
+- Successful S3 read and denied write evidence
+- Trust-policy versus permission-policy explanation
+- Before-and-after SCP result
+- Access Analyzer findings summary
+
+## Cleanup targets
+
+Remove temporary compute and test data. Retain reusable roles or organization controls only when they are intentionally required.

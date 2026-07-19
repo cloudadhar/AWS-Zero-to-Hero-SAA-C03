@@ -1,20 +1,33 @@
-# 10: Migration, Transfer & Hybrid - Hands-On Lab
+# Challenge 10: Recovery and Hybrid Architecture
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S9**.
+## Objective
 
-## Goal
-Design a Pilot Light DR and centralise backups.
+Design and validate a recovery approach that meets stated RTO and RPO targets while comparing suitable hybrid connectivity options.
 
-## Steps
-1. Create an AWS Backup plan covering EBS + RDS daily.
-2. Replicate an AMI + RDS snapshot to a second Region.
-3. Document RTO/RPO for Backup&Restore vs Pilot Light.
-4. Set up Route 53 failover records to the DR Region.
-5. Run a tabletop failover and record recovery steps.
+## Use
 
-## Cleanup (avoid charges)
-Delete cross-Region snapshots/AMIs and the backup plan.
+- AWS Backup
+- Cross-Region snapshots or replication
+- Amazon Route 53 failover routing
+- A pilot-light, warm-standby, or backup-and-restore pattern
+- Site-to-Site VPN, Direct Connect, or Transit Gateway in the design
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- RTO and RPO must be measurable and justified.
+- The recovery design must identify dependencies and failback considerations.
+- Connectivity choices must address cost, setup time, bandwidth, and resilience.
+- Public documentation must not expose network or account identifiers.
+
+## Proof of completion
+
+- Primary and recovery architecture diagram
+- RTO/RPO table
+- Backup or replication evidence
+- Tabletop or controlled failover result
+- Hybrid connectivity decision matrix
+- Recovery runbook focused on decisions and validation, not console clicks
+
+## Cleanup targets
+
+Remove challenge-only backups, cross-Region copies, recovery compute, DNS health checks, and connectivity resources that generate cost.

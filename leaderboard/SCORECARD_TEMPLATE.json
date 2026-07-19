@@ -1,0 +1,17 @@
+{
+  "github": "learner-github-username",
+  "displayName": "Learner display name",
+  "submission": {
+    "challenge": "week-01-challenge-name",
+    "evidenceUrl": "https://github.com/learner/repository/pull/1",
+    "reviewedBy": "reviewer-github-username",
+    "scores": {
+      "documentation": 0,
+      "architecture": 0,
+      "validationEvidence": 0,
+      "securitySanitization": 0,
+      "cleanup": 0,
+      "reflection": 0
+    }
+  }
+}

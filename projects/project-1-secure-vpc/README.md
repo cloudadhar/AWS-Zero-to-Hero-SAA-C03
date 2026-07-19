@@ -1,6 +1,6 @@
 # Project 1 - Secure 2-Tier VPC
 
-> CloudAdhar portfolio build - target window: **S3-S6**
+> #10WeeksOfAWS portfolio challenge by Gangadhar Ure (CloudAdhar) x TrainWithShubham
 
 ## Brief
 A production-style network: public ALB -> private EC2 (ASG) -> private RDS Multi-AZ.
@@ -14,14 +14,13 @@ A production-style network: public ALB -> private EC2 (ASG) -> private RDS Multi
 
 ## Deliverables
 - [ ] Architecture diagram (draw.io / Mermaid)
-- [ ] Terraform or console steps in README
+- [ ] Infrastructure code or a design-decision record; no console walkthrough required
 - [ ] Screenshots of working app
 - [ ] 6-Pillar trade-off notes
 
-## How to submit
-1. Push code + README + diagram to your GitHub repo.
-2. Add the repo link here and in `mock-tests/score-log.md`.
-3. Demo it in the next live session.
+## Submission
+
+Follow the repository [submission guide](../../SUBMISSION_GUIDE.md). Share the outcome, evidence, decisions, and cleanup confirmation rather than a click-by-click tutorial.
 
 ## 6-Pillar self-review
 Operational Excellence | Security | Reliability | Performance | Cost | Sustainability

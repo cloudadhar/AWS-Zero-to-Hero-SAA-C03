@@ -1,20 +1,34 @@
-# 13: Cost Optimization & FinOps - Hands-On Lab
+# Challenge 13: Cost Optimization Review
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S13**.
+## Objective
 
-## Goal
-Find and remove waste; set guardrails.
+Find avoidable AWS spend, propose measurable improvements, and establish guardrails that prevent recurrence.
 
-## Steps
-1. Open Cost Explorer; identify the top 3 cost drivers.
-2. Create an AWS Budget with an 80% alert.
-3. Run Compute Optimizer and note right-sizing suggestions.
-4. Find unattached EBS volumes + unused EIPs and delete them.
-5. Add an S3 lifecycle rule and estimate the saving.
+## Use
 
-## Cleanup (avoid charges)
-Keep the budget; remove any test resources you created.
+- AWS Cost Explorer
+- AWS Budgets
+- AWS Cost Anomaly Detection
+- AWS Compute Optimizer
+- Trusted Advisor where available
+- S3 lifecycle management
+- Resource tags and cost-allocation views
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- Do not delete resources without confirming ownership and dependency.
+- Recommendations must consider reliability, performance, and operational impact.
+- Savings estimates must state assumptions.
+- Billing screenshots must be sanitized.
+
+## Proof of completion
+
+- Top cost-driver summary
+- Waste or right-sizing findings
+- Before-and-after cost estimate
+- Working budget or anomaly guardrail
+- Prioritized action list with risks and expected savings
+
+## Cleanup targets
+
+Remove only verified challenge resources and intentional waste. Keep useful budgets, alerts, and governance controls.

@@ -1,7 +1,7 @@
 # Module 08: Application Integration & Serverless
 
-> **AWS Zero-to-Hero (SAA-C03)** - CloudAdhar x TrainWithShubham Weekend Batch  
-> Live session(s): **S10** | Exam area: **Domain 2 - Resilient (26%)** | Difficulty: ** | Study time: 4-6 hrs
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> Roadmap coverage: **Week 9** | Exam area: **Domain 2 - Resilient (26%)** | Difficulty: ** | Study time: 4-6 hrs
 
 ## Overview
 Decoupling with SQS, SNS, EventBridge, Kinesis, Step Functions and API Gateway - the resilience/serverless backbone.
@@ -63,7 +63,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
 - `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
-- `PRACTICE-QUESTIONS.md` - exam-style questions + explanations
 - `LAB.md` - the hands-on lab for this module
 
 ---

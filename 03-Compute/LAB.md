@@ -1,20 +1,32 @@
-# 03: Compute (EC2, Lambda, Containers) - Hands-On Lab
+# Challenge 03: Self-Healing Web Tier
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S4, S10, S11**.
+## Objective
 
-## Goal
-Build a self-healing, load-balanced web tier across two AZs.
+Build a load-balanced web tier that remains available when an instance fails and adjusts capacity with demand.
 
-## Steps
-1. Create a launch template (Amazon Linux + user-data installing httpd).
-2. Create an ASG (min 2, max 4) across two AZs.
-3. Put an ALB in front; target group health check on '/'.
-4. Terminate one instance and watch the ASG replace it.
-5. Add a target-tracking policy at 50% CPU and load-test it.
+## Use
 
-## Cleanup (avoid charges)
-Delete ALB, ASG, launch template, and any leftover instances.
+- EC2 launch template
+- EC2 Auto Scaling group across two Availability Zones
+- Application Load Balancer and target group
+- Health checks
+- Target-tracking scaling
+- User Data or an image-based bootstrap method
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- Run at least two healthy instances across separate Availability Zones.
+- Do not expose administrative ports to the internet.
+- Replacement and scaling behaviour must be observable.
+- Prefer Free Tier eligible or low-cost resources where practical.
+
+## Proof of completion
+
+- Healthy load-balancer targets across two Availability Zones
+- Evidence that an unhealthy or terminated instance was replaced
+- Evidence of a scaling decision
+- Architecture diagram and one reliability/cost trade-off
+
+## Cleanup targets
+
+Remove the load balancer, Auto Scaling resources, launch template, instances, and unattached storage created for the challenge.

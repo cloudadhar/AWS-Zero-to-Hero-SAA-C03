@@ -1,20 +1,31 @@
-# 04: Storage (S3, EBS, EFS, FSx) - Hands-On Lab
+# Challenge 04: Secure and Lifecycle-Aware Object Storage
 
-> The CloudAdhar way: build every concept yourself, hands-on. Session **S4, S6**.
+## Objective
 
-## Goal
-Host a static site on S3 and prove lifecycle + security.
+Deliver private Amazon S3 content through CloudFront while demonstrating version recovery, encryption, and lifecycle management.
 
-## Steps
-1. Create a bucket, upload an index.html, enable static website hosting.
-2. Keep Block Public Access ON; serve via CloudFront + Origin Access Control.
-3. Enable Versioning; overwrite the file and restore a previous version.
-4. Add a lifecycle rule: Standard -> Standard-IA (30d) -> Glacier (90d).
-5. Enable SSE-KMS and confirm new objects are encrypted.
+## Use
 
-## Cleanup (avoid charges)
-Empty + delete the bucket and CloudFront distribution.
+- Amazon S3
+- S3 Block Public Access
+- Versioning and lifecycle policies
+- CloudFront with Origin Access Control
+- AWS KMS encryption
 
-## Deliverable
-- Screenshot the working result and (where relevant) push IaC/notes to your GitHub.
-- Note one Well-Architected trade-off you made.
+## Constraints
+
+- The S3 origin must not be public.
+- New objects must be encrypted.
+- A previous object version must be recoverable.
+- Lifecycle choices must be justified by an access pattern.
+
+## Proof of completion
+
+- Working CloudFront delivery with a private origin
+- Sanitized evidence of Block Public Access and encryption
+- Version recovery result
+- Lifecycle policy and cost rationale
+
+## Cleanup targets
+
+Remove the CloudFront distribution, test objects and versions, bucket, and challenge-only KMS resources when safe to do so.
