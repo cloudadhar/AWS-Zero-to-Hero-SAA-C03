@@ -66,4 +66,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Security & Encryption](../07-Security/README.md)  |  [Main](../README.md)  |  [Next: Monitoring & Observability ->](../09-Monitoring/README.md)
+[<- Previous: Migration, Transfer & Hybrid](../07-Migration/README.md)  |  [Main](../README.md)  |  [Next: Analytics & AI/ML ->](../09-Analytics/README.md)

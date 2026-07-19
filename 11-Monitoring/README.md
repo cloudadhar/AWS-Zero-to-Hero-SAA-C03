@@ -1,4 +1,4 @@
-# Module 09: Monitoring & Observability
+# Module 11: Monitoring & Observability
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
 > Curriculum track: **Operate and optimize** | Exam area: **Domain 2 - Resilient (26%)** | Difficulty: ** | Study time: 3-4 hrs
@@ -58,4 +58,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Application Integration & Serverless](../08-Application-Integration/README.md)  |  [Main](../README.md)  |  [Next: Migration, Transfer & Hybrid ->](../10-Migration/README.md)
+[<- Previous: Security & Encryption](../10-Security/README.md)  |  [Main](../README.md)  |  [Next: Cost Optimization & FinOps ->](../12-Cost-Optimization/README.md)

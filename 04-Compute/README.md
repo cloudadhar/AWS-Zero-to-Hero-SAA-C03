@@ -1,4 +1,4 @@
-# Module 03: Compute (EC2, Lambda, Containers)
+# Module 04: Compute (EC2, Lambda, Containers)
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
 > Curriculum track: **Network and compute** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 8-10 hrs
@@ -71,4 +71,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Identity & Access Management](../02-IAM/README.md)  |  [Main](../README.md)  |  [Next: Storage (S3, EBS, EFS, FSx) ->](../04-Storage/README.md)
+[<- Previous: Networking (VPC, Route 53, CloudFront)](../03-Networking/README.md)  |  [Main](../README.md)  |  [Next: Storage (S3, EBS, EFS, FSx) ->](../05-Storage/README.md)

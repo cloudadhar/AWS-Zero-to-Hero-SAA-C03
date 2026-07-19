@@ -38,7 +38,7 @@ Ready to book?
 | Scored 65% on a mock | Re-study the weakest domain, retake |
 | Scored 82% twice | Book the exam |
 | Time pressure in practice | Drill first-pass + flag technique |
-| Keep missing cost questions | Re-do Module 13 + cost scenarios |
+| Keep missing cost questions | Re-do Module 12 + cost scenarios |
 | Exam nerves | Simulate full timed conditions in S13 |
 
 ## Key Points to Remember
@@ -58,4 +58,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Cost Optimization & FinOps](../13-Cost-Optimization/README.md)  |  [Main](../README.md)
+[<- Previous: Architecture Patterns](../13-Architecture-Patterns/README.md)  |  [Main](../README.md)

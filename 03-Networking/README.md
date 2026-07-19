@@ -1,4 +1,4 @@
-# Module 06: Networking (VPC, Route 53, CloudFront)
+# Module 03: Networking (VPC, Route 53, CloudFront)
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
 > Curriculum track: **Network and compute** | Exam area: **Domain 1/2/3/4** | Difficulty: *** | Study time: 8-10 hrs
@@ -71,4 +71,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Databases (RDS, Aurora, DynamoDB)](../05-Database/README.md)  |  [Main](../README.md)  |  [Next: Security & Encryption ->](../07-Security/README.md)
+[<- Previous: Identity & Access Management](../02-IAM/README.md)  |  [Main](../README.md)  |  [Next: Compute (EC2, Lambda, Containers) ->](../04-Compute/README.md)

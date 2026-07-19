@@ -1,4 +1,4 @@
-# Module 13: Cost Optimization & FinOps
+# Module 12: Cost Optimization & FinOps
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
 > Curriculum track: **Operate and optimize** | Exam area: **Domain 4 - Cost (20%)** | Difficulty: ** | Study time: 3-4 hrs
@@ -62,4 +62,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Architecture Patterns](../12-Architecture-Patterns/README.md)  |  [Main](../README.md)  |  [Next: Practice & Exam Prep ->](../14-Practice/README.md)
+[<- Previous: Monitoring & Observability](../11-Monitoring/README.md)  |  [Main](../README.md)  |  [Next: Architecture Patterns ->](../13-Architecture-Patterns/README.md)

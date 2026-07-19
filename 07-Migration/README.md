@@ -1,4 +1,4 @@
-# Module 10: Migration, Transfer & Hybrid
+# Module 07: Migration, Transfer & Hybrid
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
 > Curriculum track: **Delivery and integration** | Exam area: **Domain 2/4** | Difficulty: ** | Study time: 3-4 hrs
@@ -69,4 +69,4 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 - `LAB.md` - the hands-on lab for this module
 
 ---
-[<- Previous: Monitoring & Observability](../09-Monitoring/README.md)  |  [Main](../README.md)  |  [Next: Analytics & AI/ML ->](../11-Analytics/README.md)
+[<- Previous: Databases (RDS, Aurora, DynamoDB)](../06-Database/README.md)  |  [Main](../README.md)  |  [Next: Application Integration & Serverless ->](../08-Application-Integration/README.md)
