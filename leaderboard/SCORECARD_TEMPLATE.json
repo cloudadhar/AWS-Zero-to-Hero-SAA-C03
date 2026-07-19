@@ -2,7 +2,7 @@
   "github": "learner-github-username",
   "displayName": "Learner display name",
   "submission": {
-    "challenge": "week-01-challenge-name",
+    "challenge": "module-challenge-name",
     "evidenceUrl": "https://github.com/learner/repository/pull/1",
     "reviewedBy": "reviewer-github-username",
     "scores": {

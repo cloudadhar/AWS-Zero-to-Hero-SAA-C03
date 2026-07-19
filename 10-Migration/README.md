@@ -1,7 +1,7 @@
 # Module 10: Migration, Transfer & Hybrid
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
-> Roadmap coverage: **Week 8** | Exam area: **Domain 2/4** | Difficulty: ** | Study time: 3-4 hrs
+> Curriculum track: **Delivery and integration** | Exam area: **Domain 2/4** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
 DR strategies (RTO/RPO), AWS Backup, Snow family, DataSync, DMS, Storage Gateway and hybrid connectivity.

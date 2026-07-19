@@ -1,13 +1,13 @@
 # Contributing
 
-This is a public #10WeeksOfAWS learning repository maintained by the **Gangadhar Ure (CloudAdhar) x TrainWithShubham** community.
+This is the public AWS Zero to Hero SAA-C03 learning repository maintained by the **Gangadhar Ure (CloudAdhar) x TrainWithShubham** community.
 
 ## Ways to contribute
 
 - Fix an error or unclear explanation.
 - Improve a lab, cleanup step, diagram, or accessibility.
 - Add an original learner example or sanitized troubleshooting note.
-- Submit completed weekly proof of work using [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md).
+- Submit completed challenge proof using [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md).
 
 Quiz files are published only after the corresponding curriculum topic is completed. Please do not add quizzes for future topics in learner pull requests.
 

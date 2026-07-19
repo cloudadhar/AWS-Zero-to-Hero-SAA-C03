@@ -1,7 +1,7 @@
 # Module 04: Storage (S3, EBS, EFS, FSx)
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
-> Roadmap coverage: **Weeks 4 and 6** | Exam area: **Domain 1/2/4** | Difficulty: *** | Study time: 6-8 hrs
+> Curriculum track: **Storage and data** | Exam area: **Domain 1/2/4** | Difficulty: *** | Study time: 6-8 hrs
 
 ## Overview
 S3 classes, lifecycle, security & durability; EBS volume types; EFS vs FSx; and data-transfer options. Storage is everywhere on the exam.

@@ -1,6 +1,6 @@
-# Learner Leaderboard
+# Learner Skillboard
 
-The leaderboard is ready for reviewed #10WeeksOfAWS submissions. No learner has a reviewed score yet.
+The Skillboard is ready for reviewed AWS Zero to Hero challenge submissions. No learner has a reviewed score yet.
 
 [Scoring rubric](#scoring-rubric) | [Submission guide](../SUBMISSION_GUIDE.md) | [Reviewer guide](MAINTAINER_GUIDE.md) | [Copilot review](COPILOT_REVIEW.md) | [Interactive dashboard](index.html)
 

@@ -1,7 +1,7 @@
 # Curriculum Session Map
 
 > **Gangadhar Ure (CloudAdhar) x TrainWithShubham**
-> Topic order for the #10WeeksOfAWS SAA-C03 learning path. Calendar dates are intentionally omitted so learners can follow it live or self-paced.
+> Topic order for the AWS Zero to Hero SAA-C03 learning path. Calendar dates are intentionally omitted so learners can follow the guided sequence or work self-paced.
 
 ## Completed foundation blocks
 
@@ -36,4 +36,4 @@
 | 17 | Observability and audit | CloudWatch, Logs Insights, alarms, Synthetics, CloudTrail, Config, X-Ray, ServiceLens, and OpenTelemetry | Monitoring and audit evidence |
 | 18 | Cost and architecture review | Cost Explorer, Budgets, CUR, Savings Plans, Spot, Trusted Advisor, Compute Optimizer, Storage Lens, and Well-Architected | Cost-refactor project and full mock |
 
-Return to the [ten-week roadmap](../README.md#ten-week-roadmap).
+Return to the [curriculum tracks](../README.md#curriculum-tracks).

@@ -1,7 +1,7 @@
 # Module 13: Cost Optimization & FinOps
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
-> Roadmap coverage: **Week 10** | Exam area: **Domain 4 - Cost (20%)** | Difficulty: ** | Study time: 3-4 hrs
+> Curriculum track: **Operate and optimize** | Exam area: **Domain 4 - Cost (20%)** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
 Pricing models, right-sizing, S3 lifecycle, Savings Plans, Cost Explorer, Budgets and the Well-Architected cost pillar.

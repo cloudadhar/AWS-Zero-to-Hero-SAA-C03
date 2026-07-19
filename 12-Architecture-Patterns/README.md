@@ -1,7 +1,7 @@
 # Module 12: Architecture Patterns
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
-> Roadmap coverage: **Weeks 5, 8, and 10** | Exam area: **All Domains** | Difficulty: *** | Study time: 4-6 hrs
+> Curriculum track: **Operate and optimize** | Exam area: **All Domains** | Difficulty: *** | Study time: 4-6 hrs
 
 ## Overview
 Reference architectures: 3-tier, serverless, microservices, event-driven and multi-Region - how the services combine on the exam.

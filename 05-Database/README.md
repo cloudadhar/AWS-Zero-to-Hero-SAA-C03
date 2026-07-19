@@ -1,7 +1,7 @@
 # Module 05: Databases (RDS, Aurora, DynamoDB)
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
-> Roadmap coverage: **Week 7** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 6-8 hrs
+> Curriculum track: **Storage and data** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 6-8 hrs
 
 ## Overview
 RDS Multi-AZ vs read replicas, Aurora, DynamoDB, ElastiCache and when to pick relational vs NoSQL vs cache.

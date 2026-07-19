@@ -1,6 +1,6 @@
 # Project 2 - Highly Available Web App
 
-> #10WeeksOfAWS portfolio challenge by Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> AWS Zero to Hero portfolio challenge by Gangadhar Ure (CloudAdhar) x TrainWithShubham
 
 ## Brief
 S3 + CloudFront frontend with an ALB + ASG + RDS backend, fully encrypted.

@@ -21,7 +21,7 @@ Each learner appears once and can contain multiple reviewed submissions:
   "displayName": "Learner Name",
   "submissions": [
     {
-      "challenge": "week-01-cloud-foundations",
+      "challenge": "iam-least-privilege",
       "evidenceUrl": "https://github.com/learner/repository/pull/1",
       "reviewedBy": "mentor-username",
       "scores": {

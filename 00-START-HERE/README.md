@@ -1,4 +1,4 @@
-# Start Here - #10WeeksOfAWS
+# Start Here — AWS Zero to Hero SAA-C03
 
 **Gangadhar Ure (CloudAdhar) x TrainWithShubham**
 
@@ -11,14 +11,14 @@
 5. Create a GitHub account and fork this repository.
 6. Read the [submission and sanitization guide](../SUBMISSION_GUIDE.md).
 
-## Weekly learning loop
+## Learning loop
 
 1. **Understand:** Read the module notes and connect the topic to an SAA-C03 domain.
 2. **Build:** Complete the hands-on lab in your own account.
 3. **Validate:** Test the expected success and failure paths.
 4. **Clean up:** Delete billable resources as soon as the lab is complete.
 5. **Document:** Save a diagram, sanitized evidence, decisions, and lessons learned.
-6. **Share:** Post your work using `#10WeeksOfAWS` and open a pull request if you want review.
+6. **Share:** Post your work using `#CloudAdhar`, `#TrainWithShubham`, and `#AWSSAAC03`, then open a pull request if you want review.
 
 ## Safety checklist
 
@@ -32,4 +32,4 @@
 
 Book the certification exam only when you score at least **80% on two consecutive timed mocks** and can explain every incorrect answer.
 
-Next: [Week 1 - AWS Fundamentals](../01-AWS-Fundamentals/README.md)
+Next: [AWS Fundamentals](../01-AWS-Fundamentals/README.md)

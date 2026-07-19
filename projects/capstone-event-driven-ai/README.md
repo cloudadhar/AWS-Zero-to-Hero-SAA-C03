@@ -1,6 +1,6 @@
 # Capstone - Event-Driven Data + AI Pipeline
 
-> #10WeeksOfAWS portfolio challenge by Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> AWS Zero to Hero portfolio challenge by Gangadhar Ure (CloudAdhar) x TrainWithShubham
 
 ## Brief
 S3 -> EventBridge/SNS/SQS -> Lambda -> DynamoDB + an AI API (Rekognition/Comprehend), with Athena/QuickSight analytics.

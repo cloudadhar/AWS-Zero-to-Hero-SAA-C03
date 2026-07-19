@@ -1,4 +1,4 @@
-# #10WeeksOfAWS Study Roadmap
+# AWS Zero to Hero SAA-C03 Study Roadmap
 
 | Phase | Weeks | Focus |
 |---|---|---|
@@ -7,4 +7,4 @@
 | Resilience and modern applications | 8-9 | Edge, hybrid, DR, messaging, streaming, and serverless |
 | Certification and portfolio sprint | 10 | Containers, security, analytics, observability, cost, projects, and full mock |
 
-See the [ten-week roadmap](../../README.md#ten-week-roadmap) and [curriculum session map](../../sessions/README.md).
+See the [curriculum tracks](../../README.md#curriculum-tracks) and [curriculum session map](../../sessions/README.md).

@@ -1,7 +1,7 @@
 # Module 14: Practice & Exam Prep
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
-> Roadmap coverage: **Weeks 5 and 10** | Exam area: **All Domains** | Difficulty: *** | Study time: Ongoing
+> Curriculum track: **Operate and optimize** | Exam area: **All Domains** | Difficulty: *** | Study time: Ongoing
 
 ## Overview
 The mock-test engine: per-session 10 MCQs, weekly domain quizzes, mini-mocks, the full timed mock and the exam-day strategy.

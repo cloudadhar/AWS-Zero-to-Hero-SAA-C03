@@ -1,7 +1,7 @@
 # Module 09: Monitoring & Observability
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
-> Roadmap coverage: **Week 10** | Exam area: **Domain 2 - Resilient (26%)** | Difficulty: ** | Study time: 3-4 hrs
+> Curriculum track: **Operate and optimize** | Exam area: **Domain 2 - Resilient (26%)** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
 CloudWatch metrics/alarms/logs, CloudTrail, AWS Config and X-Ray - how you operate and recover systems.

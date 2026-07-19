@@ -1,7 +1,7 @@
 # Module 06: Networking (VPC, Route 53, CloudFront)
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
-> Roadmap coverage: **Weeks 3 and 8** | Exam area: **Domain 1/2/3/4** | Difficulty: *** | Study time: 8-10 hrs
+> Curriculum track: **Network and compute** | Exam area: **Domain 1/2/3/4** | Difficulty: *** | Study time: 8-10 hrs
 
 ## Overview
 VPC design, subnets, route tables, IGW/NAT, SG vs NACL, endpoints, peering, Transit Gateway, plus Route 53 and CloudFront. The exam backbone.

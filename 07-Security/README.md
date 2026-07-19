@@ -1,7 +1,7 @@
 # Module 07: Security & Encryption
 
 > **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
-> Roadmap coverage: **Weeks 2, 8, and 10** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: *** | Study time: 5-7 hrs
+> Curriculum track: **Operate and optimize** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: *** | Study time: 5-7 hrs
 
 ## Overview
 KMS & encryption, Secrets Manager, GuardDuty, Macie, Inspector, Security Hub, WAF & Shield. The highest-weighted exam domain.

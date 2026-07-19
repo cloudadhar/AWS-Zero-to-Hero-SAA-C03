@@ -2,14 +2,15 @@
 
 <img src="assets/aws-saa-badge.png" width="120" alt="AWS Certified Solutions Architect - Associate"/>
 
-# #10WeeksOfAWS
+# AWS Zero to Hero — SAA-C03 Learning Hub
 
-### Learn AWS the way you will actually use it - one week at a time, in public.
+### Learn the architecture. Build the outcome. Prove the decision.
 
-**Gangadhar Ure (CloudAdhar) x TrainWithShubham**
-Community challenge for **AWS Certified Solutions Architect - Associate (SAA-C03)**
+**Gangadhar Ure (CloudAdhar) × TrainWithShubham**<br>
+Public learning platform for **AWS Certified Solutions Architect – Associate (SAA-C03)**
 
 [![AWS SAA-C03](https://img.shields.io/badge/AWS-SAA--C03-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
+[![Challenge Style](https://img.shields.io/badge/Format-Outcome--Based-00A4EF?style=for-the-badge)](SUBMISSION_GUIDE.md)
 [![License](https://img.shields.io/badge/License-MIT-FFD93D?style=for-the-badge)](LICENSE)
 
 [![CloudAdhar Website](https://img.shields.io/badge/CloudAdhar-Website-0A66C2?style=flat-square&logo=googlechrome&logoColor=white)](https://trainwithcloudadhar.com)
@@ -17,100 +18,88 @@ Community challenge for **AWS Certified Solutions Architect - Associate (SAA-C03
 [![TrainWithShubham Website](https://img.shields.io/badge/TrainWithShubham-Website-FF6F00?style=flat-square&logo=googlechrome&logoColor=white)](https://trainwithshubham.com)
 [![TrainWithShubham YouTube](https://img.shields.io/badge/YouTube-TrainWithShubham-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@TrainWithShubham)
 
-**Understand -> Build -> Practice -> Certify -> Apply**
+**Understand → Architect → Validate → Document → Improve**
 
 </div>
 
-## What this is
+## Purpose
 
-**#10WeeksOfAWS** is a free, community-driven learning challenge that takes you from AWS foundations to SAA-C03 readiness. Each week groups related services so you can understand the concepts, build in your own AWS account, practise exam decisions, and explain what you learned in public.
+This repository is a public, session-based learning hub for SAA-C03 preparation and practical AWS architecture. It follows the course syllabus while giving learners room to make their own implementation decisions, test the result, and explain the trade-offs.
 
-The challenge is inspired by [#90DaysOfDevOps](https://github.com/TrainWithShubham/90DaysOfDevOps), with a weekly rhythm that gives you enough room to learn deeply and produce proof of work.
+It is not a click-by-click lab manual. Every hands-on file defines the **outcome, services to consider, constraints, evidence, and cleanup expectation**. Learners decide how to reach the outcome using the AWS Console, CLI, SDK, or infrastructure as code.
 
-## How each week works
+## Learning model
 
-| Section | What it gives you |
+| Stage | Learner outcome |
 |---|---|
-| Theory and concepts | The must-know ideas and why they matter for the exam and the job |
-| Hands-on challenges | The objective, AWS services, constraints, proof, and cleanup targets - without implementation walkthroughs |
-| Carry-forward | Security, observability, reliability, and cost habits used across later weeks |
-| Exam mapping | The SAA-C03 domains covered by the topic |
-| Learn in public | A GitHub, LinkedIn, or X post you can adapt and share |
+| **Understand** | Explain the service, architecture problem, and SAA-C03 decision point |
+| **Architect** | Select AWS services and document trade-offs |
+| **Validate** | Prove both a success path and a failure or resilience path |
+| **Document** | Submit sanitized diagrams, evidence, and observations |
+| **Improve** | Use reviewer feedback to strengthen security, reliability, performance, and cost |
 
-## How to take part
+## Curriculum tracks
 
-1. Star and fork this repository.
-2. Start with the [learner setup guide](00-START-HERE/README.md).
-3. Study the weekly theme and solve the linked challenges in your own AWS account.
-4. Save sanitized notes, diagrams, commands, and screenshots in your fork.
-5. Open a pull request when you want community review.
-6. Share what you learned with `#10WeeksOfAWS`, `#CloudAdhar`, and `#TrainWithShubham`.
+| Track | Coverage | Study modules |
+|---|---|---|
+| **Foundation and identity** | Cloud concepts, IAM, roles, STS, Organizations, SCPs, and Identity Center | [AWS Fundamentals](01-AWS-Fundamentals/README.md), [IAM](02-IAM/README.md) |
+| **Network and compute** | VPC, routing, security controls, endpoints, EC2, EBS, Auto Scaling, and load balancing | [Networking](06-Networking/README.md), [Compute](03-Compute/README.md) |
+| **Storage and data** | S3, EFS, FSx, RDS, Aurora, DynamoDB, and caching | [Storage](04-Storage/README.md), [Databases](05-Database/README.md) |
+| **Delivery and integration** | Route 53, CloudFront, hybrid connectivity, DR, messaging, streaming, and serverless | [Application Integration](08-Application-Integration/README.md), [Migration and Hybrid](10-Migration/README.md) |
+| **Operate and optimize** | Containers, security services, observability, analytics, cost, architecture review, and exam practice | [Security](07-Security/README.md), [Monitoring](09-Monitoring/README.md), [Analytics](11-Analytics/README.md), [Cost](13-Cost-Optimization/README.md), [Practice](14-Practice/README.md) |
 
-Read [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md) before submitting work.
+The [curriculum session map](sessions/README.md) contains the topic-level syllabus sequence without calendar dates. SAA-C03 domain weights are **Secure 30%**, **Resilient 26%**, **High-Performing 24%**, and **Cost-Optimized 20%**.
 
-## Learner leaderboard
+## Start learning
 
-Reviewed challenge submissions can earn up to 100 points for documentation, architecture, validation evidence, security and sanitization, cleanup, and reflection. Learner rankings and community contributor recognition are kept separate.
+1. Read [Start Here](00-START-HERE/README.md) for account safety, tools, and evidence rules.
+2. Select the current topic from the [session map](sessions/README.md).
+3. Study the module concepts and diagrams.
+4. Solve the outcome-based challenge in your own AWS account.
+5. Submit sanitized proof using [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md).
+6. Clean up billable resources immediately after validation.
 
-[View the top-five learner leaderboard, scoring rubric, and Copilot review model](leaderboard/README.md)
+## Published quizzes
 
-## Ten-week roadmap
+Quizzes exist only for topics that have been completed:
 
-| Week | Theme | SAA-C03 domain | Modules |
-|---|---|---|---|
-| 1 | Cloud foundations and IAM users, groups, policies, MFA, billing, and account safety | D1 - Secure | [Fundamentals](01-AWS-Fundamentals/README.md), [IAM](02-IAM/README.md) |
-| 2 | IAM roles, STS, temporary credentials, Organizations, SCPs, and IAM Identity Center | D1 - Secure | [IAM](02-IAM/README.md), [Security](07-Security/README.md) |
-| 3 | VPC fundamentals, CIDR, subnets, routing, NAT, Security Groups, NACLs, endpoints, peering, Transit Gateway, and Flow Logs | D1 / D2 / D3 / D4 | [Networking](06-Networking/README.md), [Secure VPC project](projects/project-1-secure-vpc/README.md) |
-| 4 | EC2 essentials, AMIs, IMDSv2, pricing models, EBS, snapshots, instance store, and placement groups | D2 / D4 | [Compute](03-Compute/README.md), [Storage](04-Storage/README.md) |
-| 5 | Auto Scaling, launch templates, ALB, NLB, GWLB, health checks, and the first mini-mock | D2 / D3 | [Compute](03-Compute/README.md), [Architecture](12-Architecture-Patterns/README.md) |
-| 6 | S3 foundations, storage classes, lifecycle, security, encryption, replication, EFS, and FSx | D1 / D3 / D4 | [Storage](04-Storage/README.md) |
-| 7 | RDS, Aurora, DynamoDB, DAX, ElastiCache, backup, failover, and scaling decisions | D2 / D3 | [Databases](05-Database/README.md) |
-| 8 | Route 53, CloudFront, Global Accelerator, edge security, hybrid connectivity, backup, and disaster recovery | D2 / D3 | [Networking](06-Networking/README.md), [Migration and hybrid](10-Migration/README.md) |
-| 9 | SQS, SNS, EventBridge, Kinesis, Lambda, API Gateway, Step Functions, and App Runner | D2 / D3 | [Application integration](08-Application-Integration/README.md), [Compute](03-Compute/README.md) |
-| 10 | Containers, security services, analytics, observability, cost optimization, Well-Architected review, projects, and the full mock | D1-D4 | [Security](07-Security/README.md), [Analytics](11-Analytics/README.md), [Monitoring](09-Monitoring/README.md), [Cost](13-Cost-Optimization/README.md), [Practice](14-Practice/README.md) |
+- [AWS Foundations](01-AWS-Fundamentals/PRACTICE-QUESTIONS.md)
+- [IAM, roles/STS, Organizations, SCPs, and Identity Center](02-IAM/PRACTICE-QUESTIONS.md)
 
-SAA-C03 domain weights: **Design Secure Architectures 30%**, **Design Resilient Architectures 26%**, **Design High-Performing Architectures 24%**, and **Design Cost-Optimized Architectures 20%**.
+VPC is part of the merged networking learning block and does not have a separate quiz. Future-topic quizzes will be published only after their learning block is complete.
 
-See the [curriculum session map](sessions/README.md) for the topic-level sequence.
+## Learner Skillboard
 
-## Quiz availability
+Accepted challenge submissions can be reviewed against a 100-point evidence rubric covering documentation, architecture, validation, security, cleanup, and reflection.
 
-Quizzes are published only for completed topics:
+[Open the Skillboard guide and scoring rubric](leaderboard/README.md) · [View the live top-five dashboard](https://cloudadhar.github.io/AWS-Zero-to-Hero-SAA-C03/)
 
-- [AWS Foundations quiz](01-AWS-Fundamentals/PRACTICE-QUESTIONS.md)
-- [IAM, roles/STS, Organizations, SCPs, and Identity Center quiz](02-IAM/PRACTICE-QUESTIONS.md)
-
-There is no standalone VPC quiz because VPC Parts 1 and 2 were merged into the completed networking block. Quizzes for future topics will be added only after those topics are completed.
+Automated review is advisory: the repository’s GitHub Copilot reviewer proposes a score, and a maintainer approves or adjusts it before publication.
 
 ## Repository map
 
 ```text
-AWS-Zero-to-Hero-SAA-C03/
-  00-START-HERE/        Learner orientation and safety setup
-  01..14/               Topic modules, diagrams, notes, and labs
-  sessions/             Curriculum sequence without calendar dates
-  projects/             Portfolio projects and capstone
-  mock-tests/           Readiness tracker and exam strategy
-  docs/                 Study guides and official references
-  assets/               Repository images
+00-START-HERE/        Account safety and learner orientation
+01..14/               Service modules, diagrams, concepts, and challenges
+sessions/             Syllabus-aligned session sequence
+projects/             Architecture portfolio projects and capstone
+mock-tests/           Readiness tracking and exam practice
+leaderboard/          Reviewed learner Skillboard and top five
+docs/                 Study guides and official references
 ```
 
-## Guided learning
+## Cost and public-repository safety
 
-This public challenge is a community companion to the guided [AWS Zero to Hero - Solutions Architect Associate course](https://www.trainwithshubham.com/courses/AWS--Zero-To-Hero-2026-Solutions-Architect-Level-691452a5c26d79058b6982e6), taught by **Gangadhar Ure (CloudAdhar)** and **TrainWithShubham**.
+- Prefer Free Tier eligible resources, but verify pricing before creating anything.
+- Enable a budget alert before starting challenges.
+- Never commit credentials, tokens, private keys, full account identifiers, Organization IDs, portal URLs, billing information, or unredacted console output.
+- Pay special attention to cleanup for NAT Gateways, Elastic IPs, load balancers, databases, Interface Endpoints, EC2 instances, and EBS volumes.
+- Confirm the active identity before CLI work with `aws sts get-caller-identity`.
+
+## Guided learning and community
+
+This learning hub supports the guided [AWS Zero to Hero – Solutions Architect Associate course](https://www.trainwithshubham.com/courses/AWS--Zero-To-Hero-2026-Solutions-Architect-Level-691452a5c26d79058b6982e6), with **Gangadhar Ure (CloudAdhar)** and **TrainWithShubham**.
 
 [Join the guided cohort](https://bit.ly/aws-saa-live)
 
-## Cost and safety
-
-- Use AWS Free Tier eligible resources wherever possible, but remember that Free Tier does not make every service free.
-- Create a budget alert before starting labs.
-- Never commit account IDs, access keys, secret keys, session tokens, private keys, MFA details, billing data, or unmasked console screenshots.
-- Run every cleanup step. Pay special attention to NAT Gateways, Elastic IPs, load balancers, databases, Interface Endpoints, EC2 instances, and EBS volumes.
-- Use a sandbox account and verify the active identity with `aws sts get-caller-identity` before running CLI commands.
-
-## Community and license
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CONTENT-POLICY.md](CONTENT-POLICY.md), and [GOVERNANCE.md](GOVERNANCE.md). This repository contains original educational content and no exam dumps.
-
-Licensed under the [MIT License](LICENSE). Built by the **Gangadhar Ure (CloudAdhar) x TrainWithShubham** community.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CONTENT-POLICY.md](CONTENT-POLICY.md), and [GOVERNANCE.md](GOVERNANCE.md) before contributing. Licensed under the [MIT License](LICENSE).

@@ -1,6 +1,6 @@
 # Learner Submission Guide
 
-Use this process to share your #10WeeksOfAWS work safely.
+Use this process to share your AWS Zero to Hero challenge work safely.
 
 ## What to submit
 
@@ -17,7 +17,7 @@ Explain what you built and why. Do not turn the submission into a console click-
 
 ```text
 submissions/
-  week-XX/
+  challenge-id/
     README.md
     diagrams/
     code/
@@ -37,7 +37,7 @@ Use placeholders such as `<ACCOUNT_ID>`, `<ROLE_ARN>`, `<BUCKET_NAME>`, and `<RE
 
 ## Pull request process
 
-1. Fork the repository and create a branch for your weekly work.
+1. Fork the repository and create a branch for one challenge submission.
 2. Add only original notes and sanitized evidence.
 3. Confirm every lab cleanup step is complete.
 4. Review the [content policy](CONTENT-POLICY.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
