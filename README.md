@@ -18,6 +18,8 @@ Public learning platform for **AWS Certified Solutions Architect – Associate (
 [![TrainWithShubham Website](https://img.shields.io/badge/TrainWithShubham-Website-FF6F00?style=flat-square&logo=googlechrome&logoColor=white)](https://trainwithshubham.com)
 [![TrainWithShubham YouTube](https://img.shields.io/badge/YouTube-TrainWithShubham-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@TrainWithShubham)
 
+<img src="assets/gangadhar-ure-cloudadhar.jpg" width="900" alt="Gangadhar Ure, CloudAdhar founder and AWS Zero to Hero mentor"/>
+
 **Understand → Architect → Validate → Document → Improve**
 
 </div>
@@ -27,6 +29,20 @@ Public learning platform for **AWS Certified Solutions Architect – Associate (
 This repository is a public, session-based learning hub for SAA-C03 preparation and practical AWS architecture. It follows the course syllabus while giving learners room to make their own implementation decisions, test the result, and explain the trade-offs.
 
 It is not a click-by-click lab manual. Every hands-on file defines the **outcome, services to consider, constraints, evidence, and cleanup expectation**. Learners decide how to reach the outcome using the AWS Console, CLI, SDK, or infrastructure as code.
+
+## Current cohort: in progress
+
+The guided AWS Zero to Hero cohort has already started. This repository intentionally follows the **live session sequence** instead of displaying an outdated promotional start date.
+
+| If you are... | Continue here |
+|---|---|
+| Joining the active learning flow | [Open the current batch guide](CURRENT-BATCH.md) |
+| Looking for the latest class topic | [Check the syllabus-aligned session map](sessions/README.md) |
+| Starting AWS from the beginning | [Complete account safety and prerequisites](00-START-HERE/README.md) |
+| Preparing for the certification | [Use the SAA-C03 exam-readiness path](14-Practice/README.md) |
+| Building portfolio evidence | [Choose an architecture project](projects/README.md) |
+
+> **Cohort status:** Learning is in progress. New notes, diagrams, challenges, and quizzes are published according to completed sessions—not a fixed calendar banner.
 
 ## Learning model
 
@@ -121,6 +137,6 @@ docs/                 Study guides and official references
 
 This learning hub supports the guided [AWS Zero to Hero – Solutions Architect Associate course](https://www.trainwithshubham.com/courses/AWS--Zero-To-Hero-2026-Solutions-Architect-Level-691452a5c26d79058b6982e6), with **Gangadhar Ure (CloudAdhar)** and **TrainWithShubham**.
 
-[Join the guided cohort](https://bit.ly/aws-saa-live)
+[Open the current cohort page](https://bit.ly/aws-saa-live) · [Follow the active batch guide](CURRENT-BATCH.md)
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CONTENT-POLICY.md](CONTENT-POLICY.md), and [GOVERNANCE.md](GOVERNANCE.md) before contributing. Licensed under the [MIT License](LICENSE).
