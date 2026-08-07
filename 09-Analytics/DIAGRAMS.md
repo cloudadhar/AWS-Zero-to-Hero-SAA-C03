@@ -11,7 +11,7 @@ graph LR
     S3Lake --> Glue[AWS Glue ETL]
     Glue --> RS[(Redshift OLAP)]
     Sensors[Real-time sensors] --> KDS2[Kinesis Streams]
-    KDS2 --> KDF2[Kinesis Firehose]
+    KDS2 --> KDF2[Amazon Data Firehose]
     KDF2 --> S3Lake
     RS --> QS[QuickSight - BI dashboards]
     S3Lake --> EMR[EMR - Spark / Hadoop]
@@ -38,7 +38,7 @@ flowchart LR
     DW --> Red[Redshift - petabyte-scale OLAP]
     ETL --> Gl[AWS Glue - serverless ETL + Catalog]
     Viz --> QSb[QuickSight - serverless BI]
-    RT --> KFH[Kinesis Firehose to S3 or Redshift]
+    RT --> KFH[Amazon Data Firehose to S3 or Redshift]
     class AdHoc,DW,ETL,Viz,RT q
     class Ath,Red,Gl,QSb ans
     class KFH stream

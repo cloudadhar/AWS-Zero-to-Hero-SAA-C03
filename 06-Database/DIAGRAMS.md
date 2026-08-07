@@ -35,7 +35,7 @@ flowchart LR
     NoSQL --> DDB2[DynamoDB - single-digit ms]
     OLAP --> RS2[Redshift]
     ReadH --> RR2[RDS Read Replica]
-    Micro -->|Redis sessions| EC[ElastiCache Redis]
+    Micro -->|Sessions / rich data types| EC[ElastiCache Valkey or Redis OSS]
     Micro -->|DynamoDB speed| DAX2[DAX]
     class Relational,NoSQL,OLAP,ReadH,Micro q
     class Aurora2,RDS2,DDB2,RS2,RR2 ans

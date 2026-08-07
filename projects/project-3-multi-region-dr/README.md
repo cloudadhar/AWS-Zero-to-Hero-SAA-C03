@@ -1,6 +1,6 @@
 # Project 3 - Multi-Region DR
 
-> AWS Zero to Hero portfolio challenge by Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> AWS Zero to Hero portfolio challenge by Gangadhar Ure (CloudAdhar)
 
 ## Brief
 Aurora Global Database + Route 53 failover with an RTO under 5 minutes.

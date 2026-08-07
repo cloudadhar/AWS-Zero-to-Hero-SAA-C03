@@ -1,10 +1,8 @@
 # CloudAdhar Architect Scenarios - Exam + Real-World
 
-> **CloudAdhar original scenarios** - written for exam prep and real job use.
-> Each case gives you: the business problem, the architecture I'd build, why it wins on the exam,
-> and what I'd do differently in a real production system.
-> Source alignment: SAA-C03 Exam Guide (all 4 domain task areas) +
-> Solutions Architect's Handbook (Shrivastava & Srivastav).
+> **CloudAdhar original learning scenarios** - written for exam preparation and practical architecture thinking.
+> Each case gives you the business problem, the architecture decision, the exam connection,
+> and the production trade-offs. Coverage is aligned to all four domains in the official SAA-C03 exam guide.
 
 ---
 
@@ -25,9 +23,8 @@ Keys leaked in a public GitHub commit - bill jumped $40k overnight from crypto m
 - Enable AWS CloudTrail + GuardDuty - GuardDuty would have flagged the unusual mining activity.
 - Rotate all compromised keys via IAM, enable MFA delete on the S3 bucket.
 
-**Why this wins on the exam:**
-Exam always picks `IAM Role on EC2` over access keys. If you see 'application on EC2 needs
-access to AWS services' - role is the answer. Keys = wrong answer, always.
+**Why this is the preferred pattern:**
+For an application on EC2 that needs AWS access, an instance profile supplies temporary role credentials and avoids embedded long-term access keys. Still evaluate the permissions and trust-policy requirements in the question.
 
 **Real-world addition I'd add:**
 AWS Organizations SCP to deny `iam:CreateAccessKey` for non-admin accounts.
@@ -89,9 +86,9 @@ HIPAA requires encryption everywhere, key audit logs, and key rotation.
 - Secrets Manager: store DB credentials, enable automatic 30-day rotation.
 - ACM: TLS certificate on ALB - all traffic over HTTPS only.
 - CloudTrail: data events enabled on the S3 bucket - every GetObject logged.
-- KMS key rotation: enable automatic annual rotation on the CMK.
+- KMS key rotation: enable automatic rotation on the eligible customer managed symmetric key with a period that meets the documented policy (365 days is the default).
 
-**Exam trap:** SSE-S3 = AWS manages keys (no audit). SSE-KMS = you control + audit the key. HIPAA always wants SSE-KMS.
+**Decision point:** SSE-S3 uses Amazon S3 managed keys; SSE-KMS adds KMS key policies and KMS API audit events. Compliance frameworks such as HIPAA do not automatically mandate one S3 encryption option—choose controls from the workload's documented legal, risk, access-control, and audit requirements.
 
 ---
 
@@ -105,20 +102,18 @@ A fashion retailer runs a flash sale. 50,000 orders hit the checkout API simulta
 The checkout service crashes, orders are lost, customers are angry.
 
 **CloudAdhar architecture:**
-- Checkout API writes order to SQS queue (Standard) - never drops a message even under load.
+- Checkout API writes each order to an SQS Standard queue, which durably buffers the burst and uses at-least-once delivery.
 - SQS queue feeds a Lambda function (or ASG worker) that processes orders asynchronously.
-- Lambda auto-scales to 1000 concurrent executions instantly - no infrastructure to manage.
+- Lambda scales the consumer fleet within the account's concurrency and scaling limits; set reserved concurrency and request quota increases before a known event when required.
 - Add a DLQ (Dead Letter Queue) on SQS - failed orders go here for review, not lost.
 - Frontend ALB + ASG auto-scales on CPU. But the key resilience is the SQS decoupling.
-- DynamoDB for order state - on-demand capacity mode handles any write rate.
+- DynamoDB on-demand capacity can absorb changing traffic, subject to service quotas and partition/access-pattern design.
 
 **Exam trigger words:** 'spiky / burst traffic + don't lose messages' -> SQS decoupling.
-'at-least-once processing' -> SQS. 'exactly-once' -> SQS FIFO.
+'at-least-once delivery' -> SQS Standard. 'ordered delivery + deduplication' -> SQS FIFO.
 
-**Solutions Architect insight (from the handbook):**
-The handbook calls this the 'Queue-based Load Leveling' pattern.
-The producer (checkout) and consumer (order processor) scale independently.
-This is exactly the pattern the exam loves for resilience questions.
+**Architecture insight:**
+This queue-based load-leveling pattern lets the producer and consumer scale independently and absorbs traffic bursts without forcing both components to share the same capacity profile.
 
 ---
 
@@ -127,7 +122,7 @@ This is exactly the pattern the exam loves for resilience questions.
 
 **Business problem:**
 A SaaS product's single RDS MySQL instance crashes. No Multi-AZ. 4-hour recovery.
-Customers are down. SLA breach. They ask: how do we never have this again?
+Customers are down. SLA breach. They ask how to reduce the likelihood and recovery time of another failure.
 
 **CloudAdhar architecture:**
 - Enable RDS Multi-AZ: AWS maintains a synchronous standby in a different AZ.
@@ -165,7 +160,7 @@ and RPO of 1 hour after a full regional failure. Budget is moderate.
 | Warm Standby | Minutes | Seconds | Medium |
 | Multi-Site Active-Active | Near zero | Near zero | Highest |
 
-**Exam rule:** Exam always gives you RTO/RPO + budget. Match strategy to the tightest RTO/RPO
+**Decision rule:** Match the strategy to the required RTO/RPO
 within the budget. 'Minutes' + 'moderate cost' = Warm Standby.
 
 ---
@@ -181,13 +176,13 @@ Queries are timing out during breaking news events.
 
 **CloudAdhar architecture:**
 - Add RDS Read Replica(s) in the same Region - route all SELECT queries there.
-- Add ElastiCache Redis in front of the most-read articles - cache hit rate > 90%.
+- Add ElastiCache for Valkey or Redis OSS in front of the most-read articles and measure the resulting cache-hit rate.
 - Application: check cache first (cache-aside pattern). On miss: read from replica, populate cache.
 - If moving to Aurora: up to 15 read replicas with load balancing via reader endpoint.
 - CloudFront: cache the article HTML at edge for anonymous users - zero DB hit.
 
 **Exam trigger words:** 'read-heavy / offload reads' -> Read Replica.
-'sub-millisecond latency / session store / leaderboard' -> ElastiCache Redis.
+'sub-millisecond latency / session store / leaderboard' -> ElastiCache for Valkey or Redis OSS.
 'DynamoDB reads too slow' -> DAX (DynamoDB Accelerator).
 
 ---
@@ -223,12 +218,12 @@ They need: real-time alerting, 90-day queryable history, ML model retraining mon
 **CloudAdhar architecture:**
 - Kinesis Data Streams: ingest all sensor events (ordered, replayable for 7 days).
 - Kinesis Data Analytics (Flink): detect anomalies in real time, trigger SNS alert if temp > threshold.
-- Kinesis Firehose: buffer and deliver to S3 (Parquet format, partitioned by date/sensor).
+- Amazon Data Firehose: buffer and deliver to S3 (Parquet format, partitioned by date/sensor).
 - AWS Glue Crawler: auto-catalog the S3 data lake. Athena: ad-hoc SQL queries on history.
 - SageMaker: pull from S3 monthly to retrain the anomaly detection model.
 
 **Exam trigger words:** 'real-time streaming ordered data' -> Kinesis Data Streams.
-'deliver to S3 / Redshift with no code' -> Kinesis Firehose.
+'managed delivery to S3 / Redshift' -> Amazon Data Firehose.
 'ad-hoc SQL on S3 with no server' -> Athena.
 
 ---
@@ -288,18 +283,18 @@ doesn't want to manage EC2 nodes or replication manually.
 - Partition by `device_id + date`, cluster by timestamp for efficient time-series queries.
 - Use **DynamoDB** if the requirement is simpler key-value access, massive scale, and
   TTL-based item expiry.
-- Use **Amazon ElastiCache Redis** for hot aggregates, counters, or session-like reads.
+- Use **Amazon ElastiCache for Valkey or Redis OSS** for hot aggregates, counters, or session-like reads.
 - Use **CloudWatch** and **Amazon Managed Service for Prometheus/Grafana** for metrics
   visibility and alerting.
 
 **Exam alignment (Domain 3 - Performance):**
 - Cassandra-compatible workload on AWS → Amazon Keyspaces.
 - Simple serverless NoSQL at scale → DynamoDB.
-- Hot-cache / sub-ms latency → ElastiCache Redis.
+- Hot-cache / sub-ms latency → ElastiCache for Valkey or Redis OSS.
 
 **Exam trigger words:** 'Cassandra-compatible on AWS' -> Amazon Keyspaces.
 'time-series with high write throughput' -> DynamoDB or Keyspaces depending on the query
-model. 'session store / leaderboard' -> Redis.
+model. 'session store / leaderboard' -> Valkey or Redis OSS.
 
 **Why not self-managed Cassandra on EC2?**
 The exam usually prefers managed services when operational overhead is a factor.
@@ -318,12 +313,12 @@ A data team runs a 3-hour ETL job every night using 50 x m5.2xlarge On-Demand in
 Monthly EC2 bill: $8,200. The job can tolerate interruptions (it checkpoints to S3).
 
 **CloudAdhar cost fix:**
-- Switch to Spot Instances: same m5.2xlarge, up to 90% cheaper = ~$820/month.
+- Evaluate Spot Instances for the interruption-tolerant capacity and diversify across current-generation instance types with similar resources.
 - Use a Spot Fleet with multiple instance types (m5.2xlarge, m4.2xlarge, m5a.2xlarge).
   Diversification reduces interruption probability dramatically.
 - Enable checkpointing to S3: on Spot interruption, job resumes from last checkpoint.
 - EMR on Spot: managed Spark cluster with Spot for core + task nodes, On-Demand for master.
-- Saving: ~$7,380/month = $88,560/year from one change.
+- Calculate expected savings from current Regional prices and measured job duration; Spot prices and availability change over time.
 
 **Exam trigger words:** 'fault-tolerant / can handle interruption / batch' -> Spot.
 'steady 24/7 workload' -> Reserved or Savings Plans. 'flexible family/region' -> Savings Plans.
@@ -340,11 +335,11 @@ and accessed less than once per year. Monthly S3 bill: $11,500.
 **CloudAdhar cost fix:**
 - S3 Lifecycle Policy:
   - Day 0: S3 Standard (hot, < 30 days)
-  - Day 30: Transition to S3 Standard-IA (infrequent access, same durability, 40% cheaper)
-  - Day 90: Transition to S3 Glacier Instant Retrieval (ms retrieval, 68% cheaper than Standard)
-  - Day 365: Transition to S3 Glacier Deep Archive (lowest cost, 12hr retrieval, 95% cheaper)
+  - Day 30: Transition eligible objects to S3 Standard-IA (infrequent access; retrieval fees and minimum-duration charges apply)
+  - Day 90: Transition eligible objects to S3 Glacier Instant Retrieval (millisecond retrieval; minimum-duration charges apply)
+  - Day 365: Transition eligible objects to S3 Glacier Deep Archive (lowest-cost archival tier; retrieval is measured in hours)
 - Enable S3 Intelligent-Tiering for objects with unknown access patterns (auto-moves between tiers).
-- Estimated saving: 60-70% reduction in storage costs.
+- Estimate savings with the current AWS Pricing Calculator and real object size, retention, retrieval, request, and Regional data-transfer assumptions.
 
 **Exam S3 storage class cheat sheet:**
 | Class | Use case | Retrieval |
@@ -354,7 +349,7 @@ and accessed less than once per year. Monthly S3 bill: $11,500.
 | One Zone-IA | Infrequent, can lose one AZ | Instant |
 | Glacier Instant | Archive, 1x/quarter | Instant |
 | Glacier Flexible | Archive, 1x/year | Min - Hours |
-| Deep Archive | Compliance, 7yr+ | 12 Hours |
+| Deep Archive | Long-lived archive | Within 12 hours (standard retrieval) |
 | Intelligent-Tiering | Unknown pattern | Instant |
 
 ---
@@ -363,20 +358,18 @@ and accessed less than once per year. Monthly S3 bill: $11,500.
 > **Task 4.4:** Cost-optimized network architectures
 
 **Business problem:**
-A company's private EC2 fleet downloads S3 data via NAT Gateway.
-NAT Gateway data processing: 18 TB/month at $0.045/GB = $828 data charge + hourly = $1,800/month.
+A company's private EC2 fleet downloads 18 TB per month from S3 through a NAT gateway. The exact NAT hourly and data-processing cost depends on Region and current pricing; calculate it before and after the change.
 
 **CloudAdhar cost fix:**
 - Replace NAT Gateway S3 traffic with a VPC Gateway Endpoint for S3.
-  Gateway Endpoints are FREE - traffic stays inside AWS backbone, no data processing charge.
-- For DynamoDB traffic: add a VPC Gateway Endpoint for DynamoDB (also free).
+  Gateway endpoints have no additional hourly or data-processing charge, and in-Region traffic no longer requires the NAT gateway.
+- For in-Region DynamoDB traffic, add a DynamoDB gateway endpoint, which also has no additional endpoint charge.
 - Keep NAT Gateway only for external internet traffic (OS patches, external API calls).
 - S3 Transfer Acceleration: only needed for uploads from outside AWS - not a cost fix for VPC traffic.
 
-**Exam cost trap:** S3 and DynamoDB Gateway Endpoints are FREE.
-Interface Endpoints (PrivateLink) cost money. The exam will try to make you choose PrivateLink for S3 - don't.
+**Cost decision:** S3 and DynamoDB gateway endpoints have no additional endpoint charge. Interface endpoints have hourly and data-processing charges but support requirements that gateway endpoints do not, including some hybrid and cross-VPC access patterns. Match the endpoint type to the connectivity requirement.
 
-**Real saving: ~$1,200/month just by adding 2 Gateway Endpoints (5-minute console change).**
+**Validation:** Recalculate the saving for the selected Region, confirm route-table and endpoint-policy behavior, and verify that traffic no longer traverses the NAT gateway.
 
 ---
 
@@ -390,26 +383,20 @@ Traffic is 70% to us-east-1, 20% to eu-west-1, 10% to ap-southeast-1.
 Most workloads are fault-tolerant batch processing + web services.
 
 **CloudAdhar cost optimization:**
-- **Compute:** Use Spot instances for 80% of worker nodes (up to 90% savings vs On-Demand).
-  - Primary Region (us-east-1): 1x On-Demand master, 10x Spot workers.
-  - Secondary Regions: 1x On-Demand master, 5x Spot workers (lower traffic = smaller clusters).
+- **Compute:** Use Spot Instances for interruption-tolerant worker capacity and keep an On-Demand baseline for critical pods. EKS provides the managed Kubernetes control plane; you size worker capacity, not control-plane “master” instances.
+  - Primary Region: diversify Spot workers across suitable instance types and Availability Zones.
+  - Secondary Regions: right-size separate worker groups from measured traffic and resilience needs.
 - **Node Selection:** Mix instance types (t3.xlarge, t3a.xlarge, m5.xlarge) - Spot is more available.
-- **Scaling:** Cluster Autoscaler scales up Spot nodes first. If Spot unavailable, Spot Interruption Handler
-  gracefully drains pods before node termination.
+- **Scaling and interruption:** Use separate On-Demand and Spot managed node groups with explicit scheduling rules. EKS managed node groups automatically drain Spot nodes after an interruption notice, but applications must tolerate short notice and forced termination.
 - **Network:** Use VPC Gateway Endpoint for S3 (data-heavy logs). No NAT Gateway charges.
-- **Storage:** EBS gp3 instead of gp2 (30% cheaper, faster). EFS with Intelligent-Tiering.
-- **Database:** RDS Single-AZ in secondary Regions (not Multi-AZ). Multi-AZ only in primary.
-  Use Aurora Global DB read replicas (secondary Regions pay no data transfer for cross-region).
+- **Storage:** Prefer EBS gp3 where independent IOPS/throughput tuning fits the workload; compare current gp2/gp3 Regional prices. Use EFS lifecycle management for suitable shared-file workloads.
+- **Database:** Choose the secondary-Region database topology from the required RTO/RPO. Aurora Global Database can provide read-only secondary clusters; include instances, storage, I/O, backup, and data-transfer terms in the cost model.
 
-**Monthly cost impact:**
-- Spot for 70% of compute: saves $28k/month.
-- Single-AZ RDS in secondaries: saves $4k/month.
-- Gateway Endpoint vs NAT: saves $1.2k/month.
-**Total: $45k -> $12k/month (73% reduction!).**
+**Monthly cost impact:** Model each option with current Regional pricing, interruption history, utilization, data transfer, support, and resilience requirements. Do not use the illustrative starting bill as a savings guarantee.
 
 **Exam alignment:**
 - 'Minimize cost for batch workloads' -> Spot Instances.
-- 'Multi-region low-cost' -> Single-AZ in secondary + Aurora Global (read-only replicas free cross-region).
+- 'Multi-Region with cost constraints' -> right-size secondary capacity without violating the required RTO/RPO.
 - 'Kubernetes on AWS with cost control' -> EKS on Spot + Cluster Autoscaler.
 
 ---
@@ -475,15 +462,15 @@ Also need: auto-scaling pod replicas with data available to all replicas.
 
 **When NOT to use EFS:**
 - Single pod, single AZ -> use EBS volume (faster, cheaper).
-- High-frequency random I/O (database) -> use EBS gp3 or io1.
+- High-frequency random I/O (database) -> evaluate EBS gp3 or Provisioned IOPS SSD (io2) against required IOPS, throughput, latency, durability, and cost.
 - Temporary scratch space -> use emptyDir (local pod storage, no persistence).
 
 ---
 
-## Domain 1 - From the Field: Real Security Architectures (Gangadhar Ure)
+## Domain 1 - CloudAdhar Security Architecture Scenarios
 
 ### Scenario 1.6 - OIDC Federation for External CI/CD
-> **Task 1.1:** Secure access to AWS resources | *Source: external CI/CD pattern*
+> **Task 1.1:** Secure access to AWS resources
 
 **Business problem:**
 An external CI/CD system needs to deploy to AWS without storing long-lived access keys.
@@ -510,21 +497,21 @@ The exam will offer both — pick OIDC every time for external access from a tru
 
 ---
 
-### Scenario 1.7 - AWS Cognito for Application SSO (Volkswagen Pattern)
-> **Task 1.1 + 1.2:** Secure app access + identity federation | *Source: Volkswagen production*
+### Scenario 1.7 - Amazon Cognito for Application SSO
+> **Task 1.1 + 1.2:** Secure app access + identity federation
 
 **Business problem:**
 An enterprise application suite has multiple internal apps and needs one login,
 LDAP/AD integration, MFA, audit trail, and no per-app user management.
 
-**CloudAdhar architecture (Volkswagen production):**
+**CloudAdhar architecture:**
 - **Cognito User Pool:** Acts as the identity store + IdP. Federate with corporate AD
   via SAML or OIDC. Users log in with corporate credentials and receive JWT tokens.
 - **Cognito Identity Pool:** Exchanges JWT for temporary AWS credentials (STS).
   Used when apps need direct AWS access from the browser or mobile app.
 - **SAML 2.0 integration:** Cognito can federate enterprise apps and centralize login.
 - **MFA:** Enforce TOTP MFA at the user-pool level — applies to all apps automatically.
-- **Audit:** CloudTrail logs every Cognito authentication event.
+- **Audit:** Configure CloudTrail for supported Cognito management and managed-login events, enable identity-pool data-event selectors where required, and use Cognito threat-protection event history for detailed sign-in risk signals.
 
 **Cognito quick reference (must-know for exam):**
 | Feature | User Pool | Identity Pool |
@@ -544,7 +531,7 @@ IAM Identity Center = for your AWS account admin access. Different tools, differ
 ---
 
 ### Scenario 1.8 - SSM Session Manager: Kill the Bastion Host
-> **Task 1.2:** Secure workloads | *Source: Accenture + Wolters Kluwer production*
+> **Task 1.2:** Secure workloads
 
 **Business problem:**
 Ops team SSHs into 50+ EC2 instances via a bastion host in a public subnet.
@@ -567,21 +554,21 @@ Audit requirement: log every command run on prod servers. Current setup: no audi
 'run script on many EC2s' → SSM Run Command.
 
 **Key exam trap:** Some options offer 'bastion host in public subnet' as an answer.
-SSM Session Manager is always preferred: fewer attack surfaces, built-in audit, no key management.
+Session Manager is often preferable when the workload supports it because it can remove inbound administration ports and SSH-key distribution; validate agent, endpoint, IAM, logging, and break-glass requirements.
 
 ---
 
-## Domain 2 - From the Field: Blue/Green + Migration Resilience
+## Domain 2 - CloudAdhar Deployment Resilience Scenarios
 
 ### Scenario 2.7 - Blue/Green on ECS + ALB
-> **Task 2.1 + 2.2:** Scalable + fault-tolerant | *Source: generic exam pattern*
+> **Task 2.1 + 2.2:** Scalable + fault-tolerant
 
 **Business problem:**
 SaaS platform serves global enterprise customers (Oil & Gas, Chemicals, Energy).
 Monthly releases cause 5-10 minute downtime. Customers in EU timezone affected.
 Need: zero-downtime deployments with instant rollback capability.
 
-**CloudAdhar production architecture (Wolters Kluwer):**
+**CloudAdhar architecture:**
 - ECS Service with 2 target groups registered to one ALB (Blue = current, Green = new).
 - Deploy new version to Green ECS service (traffic weight: Blue=100%, Green=0%).
 - Run smoke tests against Green target group directly (health check endpoint).
@@ -589,7 +576,7 @@ Need: zero-downtime deployments with instant rollback capability.
 - If errors detected: flip back to Blue=100% instantly (< 10 seconds, no redeploy).
 - The traffic shift can be performed by switching the ALB target group or by using
   Route 53 weighted routing at the DNS layer.
-- Combined with RDS Multi-AZ (DB is always HA) and versioned config for rollback safety.
+- Combine with RDS Multi-AZ for automatic database failover and use version-compatible schema and configuration changes for rollback safety.
 
 **When to use which zero-downtime strategy:**
 | Strategy | Rollback speed | Cost | Best for |
@@ -607,10 +594,10 @@ at DNS level for entire-stack switches (not just ECS).
 
 ---
 
-## Domain 3 - From the Field: Hybrid Connectivity
+## Domain 3 - CloudAdhar Hybrid Connectivity Scenarios
 
 ### Scenario 3.6 - On-Premises to AWS: Direct Connect with VPN Failover
-> **Task 3.4:** High-performing and scalable network architectures | *Source: AWS hybrid pattern*
+> **Task 3.4:** High-performing and scalable network architectures
 
 **Business problem:**
 A company has on-premises applications that must access AWS privately with low latency.
@@ -639,10 +626,10 @@ direct circuit fails. DNS must resolve both on-prem and AWS names cleanly.
 
 ---
 
-## Domain 4 - From the Field: Real Cost Wins
+## Domain 4 - CloudAdhar Cost-Optimization Scenarios
 
-### Scenario 4.5 - RDS SQL Server → Aurora MySQL Migration (Pitney Bowes)
-> **Task 4.1 + 4.2:** Cost-optimized database | *Source: Pitney Bowes production*
+### Scenario 4.5 - RDS SQL Server to Aurora MySQL Migration
+> **Task 4.1 + 4.2:** Cost-optimized database
 
 **Business problem:**
 Company runs 6 x RDS SQL Server Enterprise instances (Multi-AZ).
@@ -650,16 +637,16 @@ SQL Server license cost via AWS: ~$15,000/month on top of EC2 costs.
 Performance issues: single-AZ failover takes 3-4 minutes. Read queries impact OLTP.
 Goal: cut licensing cost, improve failover, add read scaling.
 
-**CloudAdhar migration (Pitney Bowes pattern):**
+**CloudAdhar migration architecture:**
 - **Assessment:** AWS Schema Conversion Tool (SCT) to identify incompatible SQL Server
   stored procedures, functions, data types. SCT converts ~80%, manual work for the rest.
 - **Migration:** AWS DMS (Database Migration Service) in Full Load + CDC mode.
-  CDC = Change Data Capture: captures inserts/updates/deletes during migration (zero downtime).
+  CDC = Change Data Capture: replicates ongoing inserts, updates, and deletes to support a low-downtime cutover.
 - **Target:** Aurora MySQL (Multi-AZ by default, 6 copies across 3 AZs).
 - **Cutover:** When DMS lag < 1 second, update app connection string to Aurora endpoint.
   Failover with Aurora: < 30 seconds (vs 3-4 minutes with SQL Server Multi-AZ).
 - **Add Read Replicas:** Aurora reader endpoint auto load-balances across up to 15 replicas.
-- **Result:** Licensing eliminated, failover 6x faster, read scaling added.
+- **Expected outcome:** Remove the SQL Server license dependency, improve tested failover time, and add read scaling. Validate application compatibility and performance before cutover.
 
 **Exam alignment:**
 - 'Migrate on-prem Oracle/SQL Server to AWS with minimal downtime' → DMS + SCT.
@@ -673,10 +660,10 @@ Goal: cut licensing cost, improve failover, add read scaling.
 
 ---
 
-## Domain 4 - From AWS Solutions: Instance Scheduler Pattern
+## Domain 4 - CloudAdhar Scheduled-Capacity Pattern
 
 ### Scenario 4.6 - EC2 + RDS Running 24/7: $14k/month Wasted on Dev/Test
-> **Task 4.2:** Cost-optimized compute | *Source: aws-solutions/instance-scheduler-on-aws*
+> **Task 4.2:** Cost-optimized compute
 
 **Business problem:**
 A company has 80 dev/test EC2 instances and 15 RDS databases running 24/7.
@@ -710,14 +697,14 @@ Monthly bill: $14,000. At least $8,500 of that is pure overnight/weekend waste.
 
 **Exam trigger words:** 'reduce cost of dev/test / instances not needed at night'
 → EventBridge scheduled rules + Lambda. 'no instances running when nobody is working'
-→ same pattern. Never use EC2 Instance Stop as the answer; always Lambda + schedule.
+→ EventBridge Scheduler plus automation such as Lambda. Select the simplest option that meets the scope, tagging, cross-account, retry, and audit requirements.
 
 ---
 
-## Domain 1 - From AWS Solutions: Automated Security Response Pattern
+## Domain 1 - CloudAdhar Automated Security Response Pattern
 
 ### Scenario 1.9 - 200 Security Hub Findings, Team Has 3 Days to Fix Them All
-> **Task 1.2:** Automate security response | *Source: aws-solutions/automated-security-response-on-aws*
+> **Task 1.2:** Automate security response
 
 **Business problem:**
 Security Hub shows 200+ critical findings: open S3 buckets, disabled CloudTrail,
@@ -756,17 +743,17 @@ Security Hub → EventBridge → Step Functions → SSM Automation → IAM cross
 'automatically remediate on finding' → EventBridge rule on Security Hub event.
 'run SSM document on resource' → SSM Automation. 'no manual intervention' → same chain.
 
-**Shared Responsibility reminder (Solutions Architect Handbook Ch. 8):**
+**Shared Responsibility reminder:**
 AWS secures the cloud (hardware, hypervisor, network). YOU secure what's in the cloud:
 OS patches, app code, IAM, encryption, VPC rules, S3 bucket policies. This is
 exactly what Security Hub checks — the customer's half of the responsibility model.
 
 ---
 
-## Domain 2 - From AWS Solutions: Multi-Account Quota Monitoring
+## Domain 2 - CloudAdhar Multi-Account Quota Monitoring Pattern
 
 ### Scenario 2.8 - Service Quota Breach at 2 AM Took Production Down
-> **Task 2.2:** Resilient multi-account architecture | *Source: aws-solutions/quota-monitor-for-aws*
+> **Task 2.2:** Resilient multi-account architecture
 
 **Business problem:**
 Company hit the Lambda concurrent executions limit (1,000 default) during a marketing
@@ -803,10 +790,10 @@ No one knew the limit was being approached. By the time on-call responded: 45 mi
 
 ---
 
-## Domain 2 - From Handbook: SNS Fan-Out → SQS Pattern (Ch. 6 Pub/Sub)
+## Domain 2 - CloudAdhar SNS Fan-Out to SQS Pattern
 
 ### Scenario 2.9 - One Event Must Trigger Multiple Independent Downstream Systems
-> **Task 2.1:** Loosely coupled scalable architecture | *Source: Solutions Architect Handbook Ch.6 Pub/Sub*
+> **Task 2.1:** Loosely coupled scalable architecture
 
 **Business problem:**
 E-commerce order placed → 5 things must happen simultaneously:
@@ -820,7 +807,7 @@ E-commerce order placed → 5 things must happen simultaneously:
 Lambda calls Email API → Inventory API → Fraud API → Analytics API → Logistics API in sequence.
 If Logistics API is slow (3s), all 5 steps add up to 15s. If any one fails, the chain breaks.
 
-**CloudAdhar architecture (SNS Fan-Out, Handbook Ch.6 Pub/Sub model):**
+**CloudAdhar architecture:**
 - Order service publishes ONE message to **SNS topic** `order-placed`.
 - SNS fans out to 5 independent **SQS queues** (one per downstream system).
 - Each SQS queue has its own **Lambda consumer** processing at its own rate.
@@ -830,7 +817,7 @@ If Logistics API is slow (3s), all 5 steps add up to 15s. If any one fails, the 
 - Analytics Lambda: batches 100 messages at a time (BatchSize=100).
 - Logistics Lambda: has DLQ → failed deliveries go to DLQ for retry.
 - **Result:** If Logistics is slow, it does NOT affect Email. Each consumer scales independently.
-- **S3 trigger variant (from handbook example):** S3 `s3:ObjectCreated` → SNS → [SQS, Lambda, Email]
+- **S3 trigger variant:** S3 `s3:ObjectCreated` → SNS → [SQS, Lambda, Email]
   Same fan-out pattern. Used for image processing pipelines.
 
 **SNS vs SQS - exam must-know:**
@@ -842,16 +829,16 @@ If Logistics API is slow (3s), all 5 steps add up to 15s. If any one fails, the 
 | Use case | Fan-out, notify many | Decouple, buffer, retry |
 
 **Exam trigger words:** 'one event → multiple systems simultaneously' → SNS fan-out.
-'order of messages matters + exactly once' → SQS FIFO.
+'ordered delivery + deduplication' → SQS FIFO; keep consumers idempotent.
 'message must not be lost if consumer is down' → SQS (not SNS alone).
 'SNS + SQS together' → fan-out pattern = most resilient combo.
 
 ---
 
-## Domain 3 - From Handbook: Stateless Architecture + ElastiCache Session Store (Ch. 6)
+## Domain 3 - CloudAdhar Stateless Architecture with an ElastiCache Session Store
 
 ### Scenario 3.5 - Stateful App Can't Scale: Sticky Sessions Causing Uneven Load
-> **Task 3.1:** High-performing compute + **Task 3.3:** High-performing database | *Source: Handbook Ch.6*
+> **Task 3.1:** High-performing compute + **Task 3.3:** High-performing database
 
 **Business problem:**
 A financial portal stores user sessions in-memory on EC2 servers.
@@ -860,24 +847,24 @@ During market open (9:30 AM), some EC2s are at 100% CPU, others at 20%.
 Scaling up adds new EC2s but sticky sessions mean new users go there, not overflow from hot servers.
 One EC2 crash = all users on that server lose their session (logout).
 
-**CloudAdhar fix (Handbook Ch. 6 stateless architecture pattern):**
-- **Externalize the session store:** Remove session from EC2 memory → move to **ElastiCache Redis**.
+**CloudAdhar architecture fix:**
+- **Externalize the session store:** Remove session from EC2 memory → move to **Amazon ElastiCache for Valkey or Redis OSS**.
   Each EC2 reads/writes session by session ID stored in browser cookie.
   Any EC2 can serve any user → ALB can use round-robin (no sticky sessions needed).
-- **ElastiCache Redis (Multi-AZ):** In-memory, sub-millisecond reads, TTL on sessions.
-  If EC2 crashes: user hits any other EC2, reads session from Redis → seamless.
+- **ElastiCache for Valkey or Redis OSS (Multi-AZ):** In-memory, sub-millisecond reads, TTL on sessions.
+  If EC2 crashes: the user can reach another EC2 instance and read the shared session from the cache.
 - **ALB without sticky sessions:** Load evenly distributed, new EC2s from ASG immediately
   carry full traffic load. Horizontal scaling now works correctly.
-- **DynamoDB as alternative:** If session data > Redis sweet spot, use DynamoDB
+- **DynamoDB as alternative:** When durable, serverless key-value storage better fits the access pattern, use DynamoDB
   on-demand (also sub-10ms reads via DAX accelerator).
 
 **Exam alignment (Domain 3 - Performance):**
-- 'Sub-millisecond latency session store / leaderboard / counter' → ElastiCache Redis.
-- 'Remove sticky sessions to enable proper horizontal scaling' → externalize to Redis.
-- 'Shared session state for stateless app' → ElastiCache (Redis preferred) or DynamoDB.
+- 'Sub-millisecond latency session store / leaderboard / counter' → ElastiCache for Valkey or Redis OSS.
+- 'Remove sticky sessions to enable proper horizontal scaling' → externalize session state.
+- 'Shared session state for stateless app' → ElastiCache or DynamoDB, based on durability, latency, and access requirements.
 
-**Memcached vs Redis (must-know):**
-| Feature | Memcached | Redis |
+**Memcached vs Valkey/Redis OSS (must-know):**
+| Feature | Memcached | Valkey / Redis OSS |
 |---|---|---|
 | Data structures | Simple key-value | Rich (lists, sets, sorted sets, hashes) |
 | Persistence | No | Yes (snapshot + AOF) |
@@ -885,9 +872,7 @@ One EC2 crash = all users on that server lose their session (logout).
 | Pub/Sub | No | Yes |
 | Use cases | Simple caching | Sessions, leaderboards, queues, pub/sub |
 
-**Exam trap:** Memcached = simple, no persistence, no HA. Redis = sessions, sorted sets, HA.
-The exam question will say 'leaderboard / gaming score / session store' → Redis.
-'Simple object caching, multi-threaded, horizontal scale' → Memcached.
+**Decision point:** Memcached is a simple, partitioned cache without replication or persistence. Valkey and Redis OSS support richer data structures, replication, persistence options, and Multi-AZ failover. Use the detailed requirements—not a single trigger word—to choose.
 
 ---
 

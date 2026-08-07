@@ -1,6 +1,6 @@
 # Project 4 - Cost-Optimized Serverless Refactor
 
-> AWS Zero to Hero portfolio challenge by Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> AWS Zero to Hero portfolio challenge by Gangadhar Ure (CloudAdhar)
 
 ## Brief
 Re-engineer Project 2 to serverless and cut cost by >= 40%.

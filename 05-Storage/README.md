@@ -1,6 +1,6 @@
 # Module 05: Storage (S3, EBS, EFS, FSx)
 
-> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar)
 > Curriculum track: **Storage and data** | Exam area: **Domain 1/2/4** | Difficulty: *** | Study time: 6-8 hrs
 
 ## Overview
@@ -64,8 +64,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 
 ## Files in this module
 - `README.md` - this comprehensive guide
-- `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
-- `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
 - `LAB.md` - the hands-on lab for this module
 

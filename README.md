@@ -6,17 +6,17 @@
 
 ### Learn the architecture. Build the outcome. Prove the decision.
 
-**Gangadhar Ure (CloudAdhar) × TrainWithShubham**<br>
+**Created and maintained by Gangadhar Ure (CloudAdhar)**<br>
 Public learning platform for **AWS Certified Solutions Architect – Associate (SAA-C03)**
 
 [![AWS SAA-C03](https://img.shields.io/badge/AWS-SAA--C03-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
+[![Content verified](https://img.shields.io/badge/Official_AWS_sources-verified_August_2026-1F883D?style=for-the-badge)](docs/reference/CURRENT-STATUS.md)
 [![Challenge Style](https://img.shields.io/badge/Format-Outcome--Based-00A4EF?style=for-the-badge)](SUBMISSION_GUIDE.md)
 [![License](https://img.shields.io/badge/License-MIT-FFD93D?style=for-the-badge)](LICENSE)
 
 [![CloudAdhar Website](https://img.shields.io/badge/CloudAdhar-Website-0A66C2?style=flat-square&logo=googlechrome&logoColor=white)](https://trainwithcloudadhar.com)
 [![CloudAdhar YouTube](https://img.shields.io/badge/YouTube-CloudAdhar-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@cloudadhar)
-[![TrainWithShubham Website](https://img.shields.io/badge/TrainWithShubham-Website-FF6F00?style=flat-square&logo=googlechrome&logoColor=white)](https://trainwithshubham.com)
-[![TrainWithShubham YouTube](https://img.shields.io/badge/YouTube-TrainWithShubham-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@TrainWithShubham)
+[![CloudAdhar Instagram](https://img.shields.io/badge/Instagram-@cloudadhar-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/cloudadhar/)
 
 **Understand → Architect → Validate → Document → Improve**
 
@@ -25,6 +25,10 @@ Public learning platform for **AWS Certified Solutions Architect – Associate (
 ## Purpose
 
 This repository is a public, session-based learning hub for SAA-C03 preparation and practical AWS architecture. It follows the course syllabus while giving learners room to make their own implementation decisions, test the result, and explain the trade-offs.
+
+Each module has one detailed learning path: the module `README.md`, architecture diagrams, a hands-on challenge, and original practice questions where published. There are no duplicate fast/cram versions.
+
+The exam code, blueprint, registration details, and AWS Free Tier guidance were last checked against official AWS sources on **7 August 2026**. See [Current certification and account status](docs/reference/CURRENT-STATUS.md) for the verification record and update policy.
 
 It is not a click-by-click lab manual. Every hands-on file defines the **outcome, services to consider, constraints, evidence, and cleanup expectation**. Learners decide how to reach the outcome using the AWS Console, CLI, SDK, or infrastructure as code.
 
@@ -111,16 +115,17 @@ docs/                 Study guides and official references
 
 ## Cost and public-repository safety
 
-- Prefer Free Tier eligible resources, but verify pricing before creating anything.
+- New AWS customers can choose a **Free plan** or **Paid plan** and may receive up to **$200 USD in credits**. The Free plan lasts up to six months or until credits are exhausted; service access is limited. Accounts created before 15 July 2025 remain on the legacy Free Tier model.
+- Offers, eligibility, credits, and pricing change. Check the [AWS Free Tier page](https://aws.amazon.com/free/) and each service's pricing page before creating resources.
 - Enable a budget alert before starting challenges.
 - Never commit credentials, tokens, private keys, full account identifiers, Organization IDs, portal URLs, billing information, or unredacted console output.
 - Pay special attention to cleanup for NAT Gateways, Elastic IPs, load balancers, databases, Interface Endpoints, EC2 instances, and EBS volumes.
 - Confirm the active identity before CLI work with `aws sts get-caller-identity`.
 
-## Guided learning and community
+## Live learning and community
 
-This learning hub supports the guided [AWS Zero to Hero – Solutions Architect Associate course](https://www.trainwithshubham.com/courses/AWS--Zero-To-Hero-2026-Solutions-Architect-Level-691452a5c26d79058b6982e6), with **Gangadhar Ure (CloudAdhar)** and **TrainWithShubham**.
+For live video sessions and detailed learning with real-world scenarios and architecture discussions, contact **[@cloudadhar on Instagram](https://www.instagram.com/cloudadhar/)** and follow the **[CloudAdhar YouTube channel](https://youtube.com/@cloudadhar)**.
 
-[Join the guided cohort](https://bit.ly/aws-saa-live)
+[Join the guided live cohort](https://bit.ly/aws-saa-live)
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CONTENT-POLICY.md](CONTENT-POLICY.md), and [GOVERNANCE.md](GOVERNANCE.md) before contributing. Licensed under the [MIT License](LICENSE).

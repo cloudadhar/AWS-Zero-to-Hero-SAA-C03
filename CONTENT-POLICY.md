@@ -1,6 +1,6 @@
 # Content Policy
 
-- All content is original or derived from public AWS documentation.
+- Learning explanations, scenarios, diagrams, labs, and practice questions are original CloudAdhar educational content, informed and fact-checked with official AWS documentation.
 - **No real exam questions or dumps** are included.
 - No copyrighted material from paid courses/books is reproduced.
 - Complies with the AWS Certification Program Agreement.

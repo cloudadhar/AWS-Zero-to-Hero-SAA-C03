@@ -9,6 +9,15 @@ Always study against official AWS sources because service behaviour, pricing, co
 - [Official sample questions](https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions.pdf)
 - [AWS Skill Builder](https://skillbuilder.aws/)
 - [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/)
+
+## Account and cost safety
+
+- [AWS Free Tier](https://aws.amazon.com/free/)
+- [AWS Free Tier FAQs](https://aws.amazon.com/free/free-tier-faqs/)
+- [AWS Pricing](https://aws.amazon.com/pricing/)
+- [AWS Pricing Calculator](https://calculator.aws/)
+- [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/)
 
 ## Stay current
 
