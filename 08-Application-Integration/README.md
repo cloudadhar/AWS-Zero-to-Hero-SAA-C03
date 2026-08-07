@@ -55,6 +55,21 @@ Integration need?
 - Kinesis Data Streams for real-time streaming and replay; Amazon Data Firehose for managed delivery.
 - Step Functions add retries/branching without custom glue code.
 
+## Learning Outcomes
+- Select queues, topics, event buses, and streams from delivery and consumption needs.
+- Design idempotent consumers with retries, visibility timeouts, and dead-letter queues.
+- Use Step Functions for multi-step orchestration, branching, and controlled failure handling.
+- Combine API Gateway and Lambda without tightly coupling synchronous and asynchronous work.
+
+## Real-World Architecture Walkthrough
+An order API validates a request, stores the order, and publishes an event. SQS buffers independent worker tasks, SNS fans notifications to multiple subscribers, and EventBridge routes business events to interested systems. Step Functions coordinates payment and fulfillment with explicit retries and compensating paths, while dead-letter queues isolate messages that need investigation.
+
+## Official AWS Resources
+- [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
+- [Amazon EventBridge](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)
+- [AWS Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-08---application-integration-and-serverless)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

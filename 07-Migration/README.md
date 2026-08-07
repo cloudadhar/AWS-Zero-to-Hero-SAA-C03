@@ -58,6 +58,21 @@ Move/protect data?
 - Snowball offline vs DataSync online vs DMS for databases.
 - Direct Connect for consistent private bandwidth; VPN as backup.
 
+## Learning Outcomes
+- Translate business recovery requirements into RTO, RPO, and a DR strategy.
+- Choose online, offline, file, object, and database migration services.
+- Plan heterogeneous database migrations with schema conversion and validation.
+- Combine AWS Backup, replication, and tested runbooks into a recovery plan.
+
+## Real-World Architecture Walkthrough
+An organization inventories dependencies before migration, connects its data center with VPN or Direct Connect, transfers file data with DataSync, and moves databases with AWS DMS. Recovery copies are managed centrally with AWS Backup. The target design is exercised through failover and failback tests instead of treating replication alone as a complete DR plan.
+
+## Official AWS Resources
+- [AWS DataSync](https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html)
+- [AWS Database Migration Service](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html)
+- [Disaster recovery options on AWS](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-07---migration-transfer-and-hybrid)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

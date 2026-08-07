@@ -59,6 +59,21 @@ Storage choice?
 - EFS = multi-AZ Linux; One Zone-IA = single-AZ cheap.
 - Encrypt with SSE-KMS when you need audit + key control.
 
+## Learning Outcomes
+- Choose object, block, and file storage from access and sharing requirements.
+- Select S3 storage classes from access frequency, retrieval time, and resilience needs.
+- Protect S3 data with least privilege, encryption, versioning, and Block Public Access.
+- Design lifecycle, replication, backup, and recovery controls for stored data.
+
+## Real-World Architecture Walkthrough
+Static assets and durable objects live in private S3 buckets and are delivered through CloudFront. EC2 boot and database volumes use EBS, a multi-AZ Linux fleet shares EFS, and Windows workloads use the appropriate FSx file system. Lifecycle rules move older objects to colder S3 storage classes based on business retention and retrieval requirements.
+
+## Official AWS Resources
+- [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
+- [Amazon EBS](https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html)
+- [Amazon EFS](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-05---storage)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

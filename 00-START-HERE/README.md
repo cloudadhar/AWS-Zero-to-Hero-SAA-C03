@@ -10,6 +10,7 @@
 4. Install AWS CLI v2, Git, and a code editor.
 5. Create a GitHub account and fork this repository.
 6. Read the [submission and sanitization guide](../SUBMISSION_GUIDE.md).
+7. Bookmark the [module-by-module official AWS resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md).
 
 ## Learning loop
 

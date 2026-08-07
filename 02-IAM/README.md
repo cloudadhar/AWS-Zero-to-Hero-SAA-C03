@@ -59,6 +59,21 @@ Granting access?
 - Explicit deny always wins.
 - Root user: MFA + lock away; create an admin IAM user instead.
 
+## Learning Outcomes
+- Read an IAM policy and identify its principal, actions, resources, and conditions.
+- Choose roles and temporary credentials instead of long-lived workload keys.
+- Distinguish identity policies, resource policies, permissions boundaries, and SCPs.
+- Design centralized workforce access across multiple AWS accounts.
+
+## Real-World Architecture Walkthrough
+An organization separates production, development, security, and logging into different accounts. Workforce users sign in through IAM Identity Center, permission sets grant job-based access, and workloads assume roles for AWS API calls. SCPs provide organization guardrails while account roles still grant the permissions needed for each task.
+
+## Official AWS Resources
+- [IAM security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
+- [Temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html)
+- [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-02---identity-and-access-management)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

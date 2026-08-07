@@ -58,6 +58,21 @@ Security need?
 - GuardDuty/Macie/Inspector/Security Hub - know what each one finds.
 - WAF = L7 rules; Shield Advanced = managed DDoS + cost protection.
 
+## Learning Outcomes
+- Design encryption at rest and in transit with appropriate key ownership and access controls.
+- Select secure storage and rotation for credentials, secrets, and configuration values.
+- Distinguish threat detection, sensitive-data discovery, vulnerability scanning, and posture management.
+- Apply defense in depth across identity, network, application, data, logging, and recovery layers.
+
+## Real-World Architecture Walkthrough
+An internet application uses TLS, AWS WAF, private origins, and least-privilege roles. Data services encrypt with KMS keys whose policies are reviewed separately from IAM policies, and application credentials live in Secrets Manager. GuardDuty, Inspector, Macie, and Security Hub provide different security signals that flow into a documented investigation and response process.
+
+## Official AWS Resources
+- [AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)
+- [AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html)
+- [Amazon GuardDuty](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-10---security)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

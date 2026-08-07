@@ -47,6 +47,21 @@ Designing for...?
 - Stateless tiers scale horizontally; externalise session state.
 - Multi-Region = Route 53 + replicated data.
 
+## Learning Outcomes
+- Derive an architecture from business requirements, constraints, RTO, RPO, and traffic patterns.
+- Explain service choices and trade-offs across all six Well-Architected pillars.
+- Identify single points of failure, synchronous coupling, scaling limits, and costly data paths.
+- Evolve a design from one Region to multi-AZ or multi-Region only when requirements justify it.
+
+## Real-World Architecture Walkthrough
+Start with a multi-AZ web architecture: Route 53, CloudFront, an Application Load Balancer, stateless compute, and a managed database. Add queues where spikes or downstream failure require buffering, caches where repeated reads dominate, and observability at every boundary. Multi-Region failover is the final step, after data replication behavior and recovery operations are understood and tested.
+
+## Official AWS Resources
+- [AWS Architecture Center](https://aws.amazon.com/architecture/)
+- [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+- [AWS Prescriptive Guidance](https://aws.amazon.com/prescriptive-guidance/)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-13---architecture-patterns)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 
