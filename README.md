@@ -95,7 +95,7 @@ The module numbering follows the syllabus sequence. Topics that return later in 
 
 1. Read [Start Here](00-START-HERE/README.md) for account safety, tools, and evidence rules.
 2. Select the current topic from the [session map](sessions/README.md).
-3. Study the module concepts and diagrams.
+3. Study the module concepts, architecture walkthrough, diagrams, and [official AWS references](docs/reference/AWS-OFFICIAL-RESOURCES.md).
 4. Solve the outcome-based challenge in your own AWS account.
 5. Submit sanitized proof using [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md).
 6. Clean up billable resources immediately after validation.

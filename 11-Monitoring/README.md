@@ -47,6 +47,21 @@ Observability need?
 - CloudTrail is on by default for 90 days of management events; trail to S3 for more.
 - X-Ray is the microservices latency answer.
 
+## Learning Outcomes
+- Separate metrics, logs, traces, API audit history, and configuration history.
+- Build actionable alarms from workload symptoms rather than noisy infrastructure signals alone.
+- Centralize operational evidence with appropriate retention and access controls.
+- Use events and automation to detect, notify, and safely remediate known conditions.
+
+## Real-World Architecture Walkthrough
+A production workload publishes service and business metrics to CloudWatch, centralizes application logs, and traces distributed requests. CloudTrail records account activity, while AWS Config evaluates resource configuration and drift. Alarms notify responders or invoke tested automation, and dashboards connect technical health to customer impact.
+
+## Official AWS Resources
+- [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
+- [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)
+- [AWS Config](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-11---monitoring-and-observability)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

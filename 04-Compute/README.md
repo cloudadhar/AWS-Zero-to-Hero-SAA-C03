@@ -60,6 +60,21 @@ Need compute?
 - ALB = L7 routing; NLB = L4 performance + static IP.
 - Lambda hard limit is 15 minutes - long jobs need Fargate/Batch/Step Functions.
 
+## Learning Outcomes
+- Match EC2 instance families and purchase options to workload behavior.
+- Build a self-healing fleet with launch templates, Auto Scaling, and load balancing.
+- Choose between EC2, Lambda, ECS, EKS, Fargate, and Elastic Beanstalk.
+- Separate stateless compute from durable storage and external session state.
+
+## Real-World Architecture Walkthrough
+A web tier runs in an Auto Scaling group across multiple Availability Zones behind an Application Load Balancer. Health checks replace failed instances, target tracking adjusts capacity, and session state lives outside the instances. Event-driven image processing moves to Lambda, while long-running container jobs use ECS on Fargate.
+
+## Official AWS Resources
+- [Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)
+- [Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html)
+- [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-04---compute)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

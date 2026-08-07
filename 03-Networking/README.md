@@ -60,6 +60,21 @@ Networking question?
 - Peering is non-transitive; Transit Gateway scales.
 - CloudFront OAC = the modern way to keep S3 origins private.
 
+## Learning Outcomes
+- Design public and private subnets across multiple Availability Zones.
+- Trace traffic through route tables, gateways, security groups, and network ACLs.
+- Choose among VPC endpoints, peering, Transit Gateway, VPN, and Direct Connect.
+- Select Route 53 and edge services for availability, latency, and controlled failover.
+
+## Real-World Architecture Walkthrough
+Internet traffic resolves in Route 53 and reaches CloudFront before an Application Load Balancer in public subnets. Application instances run in private subnets across two or more Availability Zones, databases stay private, and gateway endpoints provide private S3 and DynamoDB access. NAT gateways are used only where private resources truly need outbound internet access.
+
+## Official AWS Resources
+- [Amazon VPC](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
+- [Amazon Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html)
+- [Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-03---networking)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

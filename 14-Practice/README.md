@@ -47,6 +47,21 @@ Ready to book?
 - Trigger words map scenarios to services - drill them.
 - No dumps - protect your certification.
 
+## Learning Outcomes
+- Map practice results to the four official SAA-C03 content domains.
+- Explain why the best answer meets every stated requirement and why alternatives fail.
+- Manage a timed attempt with a first pass, flagged questions, and a final review.
+- Maintain an error log that separates knowledge gaps, misreads, and weak decision patterns.
+
+## Real-World Architecture Walkthrough
+Treat each scenario as a design review. Extract the functional need, availability target, security boundary, performance constraint, operational burden, and cost signal before reading the choices. Select the option that satisfies all explicit requirements with the fewest unsupported assumptions, then verify weak topics against current AWS documentation.
+
+## Official AWS Resources
+- [SAA-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html)
+- [Official sample questions](https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions.pdf)
+- [AWS Skill Builder](https://skillbuilder.aws/)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-14---practice-and-exam-readiness)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

@@ -9,6 +9,8 @@
 - Simplified every module to one detailed learning path by removing duplicate Fast Learn and Ultra-Fast Learn files.
 - Standardized CloudAdhar authorship, branding, and scenario headings throughout the learning experience.
 - Added CloudAdhar Instagram and YouTube links for live video sessions, real-world scenarios, and detailed architecture learning.
+- Expanded all 14 module READMEs with learning outcomes and real-world architecture walkthroughs.
+- Added a module-by-module index of current official AWS documentation and linked it throughout the learning path.
 
 ## Public learner release
 

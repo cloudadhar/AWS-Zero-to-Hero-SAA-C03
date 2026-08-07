@@ -51,6 +51,21 @@ Reduce cost?
 - Cost Explorer (analyse) vs Budgets (alert) vs Trusted Advisor (checks).
 - Right-size + delete idle resources first - quick wins.
 
+## Learning Outcomes
+- Read a workload's usage pattern before choosing pricing or commitment options.
+- Use allocation tags, Cost Explorer, budgets, and forecasts to make spend visible.
+- Optimize architecture through elasticity, managed services, lifecycle policies, and right-sizing.
+- Treat cost as an ongoing engineering metric without weakening reliability or security requirements.
+
+## Real-World Architecture Walkthrough
+A team tags workloads by owner, environment, and product, then uses Cost Explorer to establish a baseline. Budgets provide early warnings, Compute Optimizer supports right-sizing reviews, and schedules remove idle non-production capacity. Commitments are considered only after usage is stable and understood; storage lifecycle policies handle predictable data aging.
+
+## Official AWS Resources
+- [Cost Optimization Pillar](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html)
+- [AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)
+- [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-12---cost-optimization)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

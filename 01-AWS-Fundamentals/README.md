@@ -57,6 +57,21 @@ Where does this exam question live?
 - Know the Shared Responsibility split cold - it shows up everywhere.
 - Free Tier is not a blanket promise that labs cost nothing. Confirm plan access, credit eligibility, usage limits, and Regional pricing before building.
 
+## Learning Outcomes
+- Explain Regions, Availability Zones, edge locations, and why failure boundaries matter.
+- Separate AWS responsibilities from customer responsibilities for EC2 and managed services.
+- Review a workload against all six Well-Architected pillars.
+- Set a budget, inspect service pricing, and clean up resources after a lab.
+
+## Real-World Architecture Walkthrough
+A learner sandbox starts in one Region, uses two Availability Zones for resilient workloads, and keeps public entry points separate from private application resources. IAM controls access, CloudWatch provides visibility, and AWS Budgets warns about unexpected spend. Evaluate every later design against this baseline before selecting services.
+
+## Official AWS Resources
+- [AWS global infrastructure](https://aws.amazon.com/about-aws/global-infrastructure/)
+- [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)
+- [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-01---aws-fundamentals)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 

@@ -56,6 +56,21 @@ Database choice?
 - DynamoDB for serverless, predictable low latency at any scale.
 - DAX = microseconds; ElastiCache = relational/session caching.
 
+## Learning Outcomes
+- Choose relational, key-value, document, and in-memory data services from access patterns.
+- Separate high availability, read scaling, backup, and disaster recovery requirements.
+- Compare RDS Multi-AZ, read replicas, Aurora, and Aurora Global Database.
+- Design DynamoDB keys, capacity, and caching around predictable request patterns.
+
+## Real-World Architecture Walkthrough
+A transactional application stores relational data in RDS or Aurora across multiple Availability Zones and sends read-heavy reporting queries to replicas. Session data and hot query results use ElastiCache. A high-scale serverless component uses DynamoDB with carefully selected partition keys, while backups and cross-Region recovery are designed from the required RPO and RTO.
+
+## Official AWS Resources
+- [Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)
+- [Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
+- [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)
+- [Full official resource index](../docs/reference/AWS-OFFICIAL-RESOURCES.md#module-06---databases)
+
 ## CloudAdhar 6-Pillar Lens
 Map this module to the Well-Architected pillars - ask *why, when, where, how* for every service, then build it yourself (see **LAB.md**).
 
