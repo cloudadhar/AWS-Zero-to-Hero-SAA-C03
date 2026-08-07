@@ -18,6 +18,8 @@ Public learning platform for **AWS Certified Solutions Architect – Associate (
 [![CloudAdhar YouTube](https://img.shields.io/badge/YouTube-CloudAdhar-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@cloudadhar)
 [![CloudAdhar Instagram](https://img.shields.io/badge/Instagram-@cloudadhar-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/cloudadhar/)
 
+<img src="assets/gangadhar-ure-cloudadhar.jpg" width="900" alt="Gangadhar Ure, CloudAdhar founder and AWS Zero to Hero mentor"/>
+
 **Understand → Architect → Validate → Document → Improve**
 
 </div>
@@ -31,6 +33,20 @@ Each module has one detailed learning path: the module `README.md`, architecture
 The exam code, blueprint, registration details, and AWS Free Tier guidance were last checked against official AWS sources on **7 August 2026**. See [Current certification and account status](docs/reference/CURRENT-STATUS.md) for the verification record and update policy.
 
 It is not a click-by-click lab manual. Every hands-on file defines the **outcome, services to consider, constraints, evidence, and cleanup expectation**. Learners decide how to reach the outcome using the AWS Console, CLI, SDK, or infrastructure as code.
+
+## Current cohort: in progress
+
+The guided AWS Zero to Hero cohort has already started. This repository intentionally follows the **live session sequence** instead of displaying an outdated promotional start date.
+
+| If you are... | Continue here |
+|---|---|
+| Joining the active learning flow | [Open the current batch guide](CURRENT-BATCH.md) |
+| Looking for the latest class topic | [Check the syllabus-aligned session map](sessions/README.md) |
+| Starting AWS from the beginning | [Complete account safety and prerequisites](00-START-HERE/README.md) |
+| Preparing for the certification | [Use the SAA-C03 exam-readiness path](14-Practice/README.md) |
+| Building portfolio evidence | [Choose an architecture project](projects/README.md) |
+
+> **Cohort status:** Learning is in progress. New notes, diagrams, challenges, and quizzes are published according to completed sessions—not a fixed calendar banner.
 
 ## Learning model
 
@@ -126,6 +142,6 @@ docs/                 Study guides and official references
 
 For live video sessions and detailed learning with real-world scenarios and architecture discussions, contact **[@cloudadhar on Instagram](https://www.instagram.com/cloudadhar/)** and follow the **[CloudAdhar YouTube channel](https://youtube.com/@cloudadhar)**.
 
-[Join the guided live cohort](https://bit.ly/aws-saa-live)
+[Open the current cohort page](https://bit.ly/aws-saa-live) · [Follow the active batch guide](CURRENT-BATCH.md)
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CONTENT-POLICY.md](CONTENT-POLICY.md), and [GOVERNANCE.md](GOVERNANCE.md) before contributing. Licensed under the [MIT License](LICENSE).
