@@ -1,6 +1,6 @@
 # Module 02: Identity & Access Management
 
-> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar)
 > Curriculum track: **Foundation and identity** | Exam area: **Domain 1 - Secure (30%)** | Difficulty: ** | Study time: 4-5 hrs
 
 ## Overview
@@ -64,8 +64,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 
 ## Files in this module
 - `README.md` - this comprehensive guide
-- `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
-- `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
 - `PRACTICE-QUESTIONS.md` - exam-style questions + explanations
 - `LAB.md` - the hands-on lab for this module

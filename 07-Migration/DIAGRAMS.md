@@ -33,7 +33,7 @@ flowchart TD
     Q --> DBM{Migrate database?}
     Q --> Hybrid{Permanent hybrid link?}
     Q --> Lift{Lift-and-shift VMs?}
-    DataM -->|good bandwidth - online| DS[DataSync - up to 10x faster]
+    DataM -->|good bandwidth - managed online transfer| DS[AWS DataSync]
     DataM -->|poor bandwidth - TB to PB offline| Snow[Snowball Edge]
     DBM -->|same engine| DMS2[DMS only]
     DBM -->|different engine| SCT2[DMS + Schema Conversion Tool]

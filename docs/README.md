@@ -6,3 +6,4 @@
 - [reference/TRIGGER-WORDS.md](reference/TRIGGER-WORDS.md)
 - [reference/EXAM-OVERVIEW.md](reference/EXAM-OVERVIEW.md)
 - [reference/AWS-OFFICIAL-RESOURCES.md](reference/AWS-OFFICIAL-RESOURCES.md)
+- [reference/CURRENT-STATUS.md](reference/CURRENT-STATUS.md)

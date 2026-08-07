@@ -15,7 +15,7 @@ graph LR
     SNS --> SQS2[(SQS fan-out)]
     SQS2 --> Lambda2[Lambda processor]
     Sensor[IoT Sensors] --> KDS[Kinesis Data Streams]
-    KDS --> KDF[Kinesis Firehose]
+    KDS --> KDF[Amazon Data Firehose]
     KDF --> S3[(S3 Data Lake)]
     class SQS,SQS2,SNS integration
     class KDS,KDF stream

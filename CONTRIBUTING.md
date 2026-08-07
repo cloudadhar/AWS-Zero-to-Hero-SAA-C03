@@ -1,6 +1,6 @@
 # Contributing
 
-This is the public AWS Zero to Hero SAA-C03 learning repository maintained by the **Gangadhar Ure (CloudAdhar) x TrainWithShubham** community.
+This is the public AWS Zero to Hero SAA-C03 learning repository created and maintained by **Gangadhar Ure (CloudAdhar)**.
 
 ## Ways to contribute
 

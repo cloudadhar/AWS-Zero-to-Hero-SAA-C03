@@ -1,6 +1,6 @@
 # Module 06: Databases (RDS, Aurora, DynamoDB)
 
-> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar)
 > Curriculum track: **Storage and data** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: *** | Study time: 6-8 hrs
 
 ## Overview
@@ -12,7 +12,7 @@ RDS Multi-AZ vs read replicas, Aurora, DynamoDB, ElastiCache and when to pick re
 - **Amazon RDS** - Managed relational (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server).
 - **Amazon Aurora** - Cloud-native MySQL/PostgreSQL, 6 copies across 3 AZs.
 - **DynamoDB** - Serverless key-value/document NoSQL, single-digit ms.
-- **ElastiCache** - Redis/Memcached in-memory caching.
+- **Amazon ElastiCache** - Managed Valkey, Memcached, and Redis OSS in-memory caching.
 - **DynamoDB Accelerator (DAX)** - Microsecond cache for DynamoDB.
 
 ### Multi-AZ vs Read Replica
@@ -61,8 +61,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 
 ## Files in this module
 - `README.md` - this comprehensive guide
-- `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
-- `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
 - `LAB.md` - the hands-on lab for this module
 

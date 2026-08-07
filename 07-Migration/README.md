@@ -1,6 +1,6 @@
 # Module 07: Migration, Transfer & Hybrid
 
-> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar)
 > Curriculum track: **Delivery and integration** | Exam area: **Domain 2/4** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
@@ -10,7 +10,7 @@ DR strategies (RTO/RPO), AWS Backup, Snow family, DataSync, DMS, Storage Gateway
 
 ## Key Services
 - **AWS Backup** - Centralised backup across services.
-- **Snow Family** - Snowcone/Snowball/Snowmobile for offline bulk transfer.
+- **AWS Snowball Edge** - Rugged storage and compute devices for offline bulk transfer and disconnected or edge workloads; verify device configuration and Regional availability before planning.
 - **DataSync** - Online data transfer to AWS at scale.
 - **DMS** - Database Migration Service (homogeneous/heterogeneous).
 - **Storage Gateway** - Hybrid file/volume/tape gateway.
@@ -63,8 +63,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 
 ## Files in this module
 - `README.md` - this comprehensive guide
-- `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
-- `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
 - `LAB.md` - the hands-on lab for this module
 

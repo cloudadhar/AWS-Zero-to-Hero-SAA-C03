@@ -1,6 +1,6 @@
 # Module 08: Application Integration & Serverless
 
-> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar)
 > Curriculum track: **Delivery and integration** | Exam area: **Domain 2 - Resilient (26%)** | Difficulty: ** | Study time: 4-6 hrs
 
 ## Overview
@@ -27,7 +27,7 @@ Decoupling with SQS, SNS, EventBridge, Kinesis, Step Functions and API Gateway -
 | Service | Use |
 |---|---|
 | Kinesis Data Streams | Real-time, replayable |
-| Kinesis Firehose | Near-real-time load to S3/Redshift |
+| Amazon Data Firehose | Managed delivery of streaming data to S3, Redshift, OpenSearch Service, and other destinations |
 
 ## Exam Decision Tree
 ```
@@ -51,8 +51,8 @@ Integration need?
 
 ## Key Points to Remember
 - SQS decouples + buffers; SNS fans out; EventBridge routes events.
-- FIFO when order/exactly-once matters (lower throughput).
-- Kinesis for real-time streaming/replay; Firehose for delivery.
+- Use FIFO when ordering and deduplication matter; consumers must still be idempotent for end-to-end correctness.
+- Kinesis Data Streams for real-time streaming and replay; Amazon Data Firehose for managed delivery.
 - Step Functions add retries/branching without custom glue code.
 
 ## CloudAdhar 6-Pillar Lens
@@ -60,8 +60,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 
 ## Files in this module
 - `README.md` - this comprehensive guide
-- `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
-- `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
 - `LAB.md` - the hands-on lab for this module
 

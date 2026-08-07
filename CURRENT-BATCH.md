@@ -61,11 +61,11 @@ Repository content follows completed learning blocks:
 - The [session map](sessions/README.md) is the source of truth for learning order.
 - Calendar dates are not embedded in this guide or the repository banner.
 
-## Mentors and community
+## Live learning and community
 
-The guided course is supported by **Gangadhar Ure (CloudAdhar)** and **TrainWithShubham**.
+For live video sessions and detailed learning with real-world scenarios and architecture discussions, connect with **Gangadhar Ure (CloudAdhar)**.
 
 - [CloudAdhar website](https://trainwithcloudadhar.com)
 - [CloudAdhar YouTube](https://youtube.com/@cloudadhar)
+- [CloudAdhar Instagram](https://www.instagram.com/cloudadhar/)
 - [Current cohort page](https://bit.ly/aws-saa-live)
-- [Cloud DevOps AI/ML Learning Hub](https://github.com/cloudadhar/Cloud-Devops-AI-ML-Learning-Hub)

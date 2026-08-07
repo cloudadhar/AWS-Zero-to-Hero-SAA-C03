@@ -1,6 +1,6 @@
 # Curriculum Session Map
 
-> **Gangadhar Ure (CloudAdhar) x TrainWithShubham**
+> **Created and maintained by Gangadhar Ure (CloudAdhar)**
 > Topic order for the AWS Zero to Hero SAA-C03 learning path. Calendar dates are intentionally omitted so learners can follow the guided sequence or work self-paced.
 
 ## Completed foundation blocks
@@ -24,7 +24,7 @@
 | 5 | S3 foundations | Buckets, storage classes, lifecycle, Object Lock, Transfer Acceleration, multipart upload, and cost | Lifecycle-enabled versioned bucket |
 | 6 | S3 security and shared storage | Bucket policies, Block Public Access, pre-signed URLs, encryption, replication, EFS, and FSx | Highly available encrypted web project |
 | 7 | RDS and Aurora | Multi-AZ, read replicas, backups, PITR, snapshots, Aurora architecture, Global Database, and RDS Proxy | Failover and read-scaling lab |
-| 8 | DynamoDB and caching | Keys, indexes, capacity, Streams, TTL, Global Tables, transactions, DAX, Redis, and Memcached | E-commerce access-pattern model |
+| 8 | DynamoDB and caching | Keys, indexes, capacity, Streams, TTL, Global Tables, transactions, DAX, and ElastiCache engines (Valkey, Redis OSS, Memcached) | E-commerce access-pattern model |
 | 9 | Route 53 | Hosted zones, record types, routing policies, health checks, DNSSEC, and private DNS | Weighted and failover routing lab |
 | 10 | Edge delivery and protection | CloudFront, OAC, signed URLs/cookies, edge compute, Global Accelerator, and WAF | Private origin and edge-security lab |
 | 11 | Hybrid networking | VPN, Direct Connect, VIFs, Direct Connect Gateway, Transit Gateway, peering, and PrivateLink | Hybrid architecture decision guide |

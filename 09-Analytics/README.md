@@ -1,6 +1,6 @@
 # Module 09: Analytics & AI/ML
 
-> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> **AWS Zero-to-Hero (SAA-C03)** - Gangadhar Ure (CloudAdhar)
 > Curriculum track: **Operate and optimize** | Exam area: **Domain 3 - High-Performing (24%)** | Difficulty: ** | Study time: 3-4 hrs
 
 ## Overview
@@ -44,7 +44,7 @@ Analytics need?
 |---|---|
 | Ad-hoc SQL over S3 logs | Athena (+ Parquet) |
 | Nightly ETL into a warehouse | Glue -> Redshift |
-| Real-time load to S3/Redshift | Kinesis Firehose |
+| Managed streaming delivery to S3/Redshift | Amazon Data Firehose |
 | Full-text + log dashboards | OpenSearch |
 | Self-serve BI dashboards | QuickSight |
 | Detect labels in images | Rekognition (AI API) |
@@ -60,8 +60,6 @@ Map this module to the Well-Architected pillars - ask *why, when, where, how* fo
 
 ## Files in this module
 - `README.md` - this comprehensive guide
-- `ULTRA-FAST-LEARN.md` - 15-minute cram bullets
-- `FAST-LEARN.md` - 45-minute condensed essentials
 - `DIAGRAMS.md` - architecture diagrams (Mermaid)
 - `LAB.md` - the hands-on lab for this module
 

@@ -1,6 +1,6 @@
 # Project 1 - Secure 2-Tier VPC
 
-> AWS Zero to Hero portfolio challenge by Gangadhar Ure (CloudAdhar) x TrainWithShubham
+> AWS Zero to Hero portfolio challenge by Gangadhar Ure (CloudAdhar)
 
 ## Brief
 A production-style network: public ALB -> private EC2 (ASG) -> private RDS Multi-AZ.
